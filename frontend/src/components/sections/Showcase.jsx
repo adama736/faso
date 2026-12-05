@@ -46,7 +46,7 @@ export default function Showcase() {
                 <a className="btn small" href={s.cta.href}>{s.cta.label}</a>
               </div>
               {s.showTeam ? (
-                <div className="pf">
+                <div className={'pf' + (team.length > 3 ? ' many' : '')} style={{ '--n': team.length }}>
                   {team.map((m) => (
                     <figure key={m.id}>
                       <img src={m.photo_url} width="400" height="500" alt={`Portrait de ${m.full_name}, ${m.role}`} loading="lazy" />

@@ -76,6 +76,8 @@ export const FALLBACK = {
       photo_url: '/images/team/bande-hamadoum-yidi-gani.jpg', avatar_url: '/images/team/bande-hamadoum-yidi-gani-avatar.jpg' },
     { id: 3, full_name: 'Sikirou Cherif', role: 'Directeur technique',
       photo_url: '/images/team/sikirou-cherif.jpg', avatar_url: '/images/team/sikirou-cherif-avatar.jpg' },
+    { id: 4, full_name: 'Darame Bassekou', role: 'Chief Digital Officer (CDO)',
+      photo_url: '/images/team/darame-bassekou.jpg', avatar_url: '/images/team/darame-bassekou-avatar.jpg' },
   ],
 
   faq: [

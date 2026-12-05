@@ -90,7 +90,9 @@ INSERT INTO team_members (full_name, role, photo_url, avatar_url, position) VALU
   ('Bandé Hamadoum Yidi Gani', 'Directeur Exécutif',
      '/images/team/bande-hamadoum-yidi-gani.jpg', '/images/team/bande-hamadoum-yidi-gani-avatar.jpg', 2),
   ('Sikirou Cherif', 'Directeur technique',
-     '/images/team/sikirou-cherif.jpg', '/images/team/sikirou-cherif-avatar.jpg', 3);
+     '/images/team/sikirou-cherif.jpg', '/images/team/sikirou-cherif-avatar.jpg', 3),
+  ('Darame Bassekou', 'Chief Digital Officer (CDO)',
+     '/images/team/darame-bassekou.jpg', '/images/team/darame-bassekou-avatar.jpg', 4);
 
 -- ---------- FAQ ----------
 INSERT INTO faq_items (question, answer, position) VALUES
