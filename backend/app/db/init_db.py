@@ -3,6 +3,7 @@
 - tables absentes      → exécute 01_schema.sql puis 02_seed.sql
 - tables vides         → exécute seulement 02_seed.sql
 - contenu déjà présent → ne fait rien
+Puis, à chaque démarrage : les autres scripts (03_updates.sql…), qui doivent être rejouables.
 
 Les scripts SQL de database/init/ restent la référence unique du schéma et du contenu.
 """
@@ -38,10 +39,13 @@ def init_database(engine: Engine, sql_dir: Path) -> None:
         logger.info("Base vide : création des tables et insertion du contenu.")
         _run_sql_file(engine, sql_dir / SCHEMA_FILE)
         _run_sql_file(engine, sql_dir / SEED_FILE)
-        return
+    else:
+        with engine.connect() as conn:
+            has_content = conn.execute(text("SELECT EXISTS (SELECT 1 FROM divisions)")).scalar()
+        if not has_content:
+            logger.info("Tables présentes mais vides : insertion du contenu.")
+            _run_sql_file(engine, sql_dir / SEED_FILE)
 
-    with engine.connect() as conn:
-        has_content = conn.execute(text("SELECT EXISTS (SELECT 1 FROM divisions)")).scalar()
-    if not has_content:
-        logger.info("Tables présentes mais vides : insertion du contenu.")
-        _run_sql_file(engine, sql_dir / SEED_FILE)
+    for path in sorted(sql_dir.glob("*.sql")):
+        if path.name not in (SCHEMA_FILE, SEED_FILE):
+            _run_sql_file(engine, path)

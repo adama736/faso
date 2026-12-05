@@ -25,7 +25,7 @@ _RULES: list[tuple[re.Pattern[str], str]] = [
      "(Docker, Kubernetes, CI/CD), cybersécurité, data, BI et IA générative, ainsi que maintenance et support."),
     (re.compile(r"[ée]quipe|direction|directeur|dirigeant|ing[ée]nieur|qui ", re.I),
      "SDS compte 20 ingénieurs, chacun avec une spécialité. La direction : Adama Coulibaly (Directeur Général), "
-     "Bandé Hamadoum Yidi Gani (Directeur Exécutif du projet) et Sikirou Cherif (Directeur technique)."),
+     "Bandé Hamadoum Yidi Gani (Directeur Exécutif) et Sikirou Cherif (Directeur technique)."),
     (re.compile(r"m[ée]thode|[ée]tape|d[ée]marche|comment travaill", re.I),
      "Cinq étapes, validées avec l’institution : cadrage, conception, développement, déploiement, exploitation."),
     (re.compile(r"pays|international|afrique|ivoire|cap-vert|comores|mozambique|mali|burkina", re.I),

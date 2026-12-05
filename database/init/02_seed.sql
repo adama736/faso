@@ -87,7 +87,7 @@ INSERT INTO countries (name, description, is_headquarters, position) VALUES
 INSERT INTO team_members (full_name, role, photo_url, avatar_url, position) VALUES
   ('Adama Coulibaly', 'Directeur Général',
      '/images/team/adama-coulibaly.jpg', '/images/team/adama-coulibaly-avatar.jpg', 1),
-  ('Bandé Hamadoum Yidi Gani', 'Directeur Exécutif du projet',
+  ('Bandé Hamadoum Yidi Gani', 'Directeur Exécutif',
      '/images/team/bande-hamadoum-yidi-gani.jpg', '/images/team/bande-hamadoum-yidi-gani-avatar.jpg', 2),
   ('Sikirou Cherif', 'Directeur technique',
      '/images/team/sikirou-cherif.jpg', '/images/team/sikirou-cherif-avatar.jpg', 3);
