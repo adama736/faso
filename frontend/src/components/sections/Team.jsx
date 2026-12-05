@@ -1,11 +1,11 @@
-import { PARTNERS } from '../../content/static';
+import { PARTNERS, TEAM_FALLBACK } from '../../content/static';
 import { useApi } from '../../hooks/useApi';
 import { api } from '../../services/api';
-import ApiStatus from '../common/ApiStatus';
 import Heading from '../common/Heading';
 
 export default function Team() {
-  const { data: team, loading, error } = useApi(api.team);
+  const { data } = useApi(api.team);
+  const team = data?.length ? data : TEAM_FALLBACK;
 
   return (
     <section id="equipe" className="alt">
@@ -13,9 +13,8 @@ export default function Team() {
         <Heading eyebrow="Équipe" title="20 ingénieurs, 20 spécialités"
           sub="Une équipe pluridisciplinaire pour concevoir des plateformes nationales, des solutions FinTech, des applications mobiles et des infrastructures numériques pour les administrations et les entreprises." />
         <h3 style={{ fontFamily: 'var(--font-d)' }}>Direction</h3>
-        <ApiStatus loading={loading} error={error} />
         <div className="people">
-          {(team || []).map((m) => (
+          {team.map((m) => (
             <div className="person" key={m.id}>
               <div className="av ph">
                 <img src={m.avatar_url} width="360" height="360" alt={`Portrait de ${m.full_name}, ${m.role}`} loading="lazy" />

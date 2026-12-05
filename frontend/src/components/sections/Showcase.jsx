@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { SLIDES } from '../../content/static';
+import { SLIDES, TEAM_FALLBACK } from '../../content/static';
 import { useApi } from '../../hooks/useApi';
 import { api } from '../../services/api';
 
 /** Diaporama « SDS en un coup d'œil ». */
 export default function Showcase() {
-  const { data: team } = useApi(api.team);
+  const { data } = useApi(api.team);
+  const team = data?.length ? data : TEAM_FALLBACK;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hold, setHold] = useState(false);
@@ -48,7 +49,7 @@ export default function Showcase() {
               </div>
               {s.showTeam ? (
                 <div className="pf">
-                  {(team || []).map((m) => (
+                  {team.map((m) => (
                     <figure key={m.id}>
                       <img src={m.photo_url} width="400" height="500" alt={`Portrait de ${m.full_name}, ${m.role}`} loading="lazy" />
                       <figcaption><b>{m.full_name}</b><span>{m.role}</span></figcaption>

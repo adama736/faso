@@ -96,4 +96,14 @@ export const PARTNERS = [
   'Google Cloud', 'Institutions publiques', 'Investisseurs',
 ];
 
-export const CHAT_SUGGESTIONS = ['Vos services', 'Projets réalisés', 'Demander un devis', 'Contacter SDS'];
+/** Équipe de direction affichée si l'API est injoignable ou la base vide. */
+export const TEAM_FALLBACK = [
+  { id: 1, full_name: 'Adama Coulibaly', role: 'Directeur Général',
+    photo_url: '/images/team/adama-coulibaly.jpg', avatar_url: '/images/team/adama-coulibaly-avatar.jpg' },
+  { id: 2, full_name: 'Bandé Hamadoum Yidi Gani', role: 'Directeur Exécutif du projet',
+    photo_url: '/images/team/bande-hamadoum-yidi-gani.jpg', avatar_url: '/images/team/bande-hamadoum-yidi-gani-avatar.jpg' },
+  { id: 3, full_name: 'Sikirou Cherif', role: 'Directeur technique',
+    photo_url: '/images/team/sikirou-cherif.jpg', avatar_url: '/images/team/sikirou-cherif-avatar.jpg' },
+];
+
+export const CHAT_SUGGESTIONS =['Vos services', 'Projets réalisés', 'Demander un devis', 'Contacter SDS'];
