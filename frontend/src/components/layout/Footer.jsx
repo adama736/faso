@@ -29,6 +29,8 @@ export default function Footer({ onOpenChat }) {
         <div style={{ width: '100%', opacity: 0.7, paddingRight: '4.2rem' }}>
           © {new Date().getFullYear()} Sahel Digital Système. Tous droits réservés.{' '}
           <a href="#top" style={{ display: 'inline-block', marginLeft: '.8rem' }}>Haut de page ↑</a>
+          {/* accès discret à l'espace d'administration, protégé par le jeton ADMIN_TOKEN */}
+          <a href="#/admin" className="admin-link" rel="nofollow">Administration</a>
         </div>
       </div>
     </footer>
