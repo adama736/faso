@@ -3,7 +3,8 @@ import { NAV_LINKS } from '../../config/site';
 import { usePreferences } from '../../hooks/usePreferences';
 import Logo from '../common/Logo';
 
-const TRACKED = ['vitrine', 'divisions', 'approche', 'technologies', 'equipe', 'contact'];
+// dans l'ordre de la page : la dernière section passée l'emporte
+const TRACKED = ['expertises', 'vitrine', 'divisions', 'approche', 'equipe', 'contact'];
 
 export default function Header() {
   const { decreaseFont, increaseFont, toggleTheme } = usePreferences();

@@ -62,8 +62,8 @@ export default function Projects() {
               </button>
             ))}
           </div>
-          <h3 className="offers-title">Offres proposées pour l’Europe</h3>
-          <p className="note offers-note">Solutions que SDS propose aux organisations et représentations en Europe.</p>
+          <h3 className="offers-title">Offres proposées</h3>
+          <p className="note offers-note">Solutions que SDS propose aux organisations et représentations.</p>
           <div className="mini offers">
             {EUROPE_OFFERS.map((o) => (
               <div className="card" key={o.title}>

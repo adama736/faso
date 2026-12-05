@@ -27,8 +27,9 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;backgroun
 .brand{font-family:var(--font-d);font-weight:800;text-decoration:none;line-height:1.1;font-size:1.05rem;display:flex;flex-direction:column;margin-right:auto}
 .brand small{font-family:var(--font-b);font-weight:500;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
 .links{display:flex;gap:1.1rem;font-size:.9rem}
-.links a{text-decoration:none;opacity:.8;padding:.2rem 0;border-bottom:2px solid transparent}
+.links a{text-decoration:none;opacity:.92;padding:.2rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
 .links a:hover,.links a.on{opacity:1;border-color:var(--accent)}
+.links a:hover{color:var(--accent)}
 .tools{display:flex;gap:.35rem}
 .tools button{background:transparent;color:inherit;border:1px solid rgba(255,255,255,.28);border-radius:8px;min-width:2.3rem;height:2.3rem;cursor:pointer;font:600 .8rem var(--font-b)}
 .tools button:hover{border-color:var(--accent)}
@@ -304,7 +305,7 @@ footer a.tel{display:inline-block}
 .brand .logo{width:54px;height:54px}
 .brand .bt{font-size:1.12rem;letter-spacing:-.025em}
 .brand small{font-size:.64rem;letter-spacing:.16em;margin-top:.25rem}
-.links{gap:1.25rem;font-size:.88rem}
+.links{gap:1.25rem;font-size:.94rem;font-weight:500}
 .nav-cta{display:inline-flex;align-items:center;gap:.55rem;white-space:nowrap;text-decoration:none;background:#F0A53A;color:#0B1B33;padding:.68rem 1rem;border-radius:10px;font-weight:700;font-size:.88rem;box-shadow:0 7px 20px #0002}
 .nav-cta:hover{background:#ffc15b;transform:translateY(-1px)}
 .hero{isolation:isolate;background:radial-gradient(ellipse at 82% 30%,#174b7a 0,transparent 42%),linear-gradient(115deg,#06172b 0%,#0b1b33 56%,#071426 100%)}

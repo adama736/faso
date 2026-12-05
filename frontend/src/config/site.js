@@ -12,11 +12,12 @@ export const OFFICES = [
   { city: 'Bamako', phones: ['+223 73 00 88 82'] },
 ];
 
+// dans l'ordre des sections de la page
 export const NAV_LINKS = [
+  { href: '#expertises', label: 'Expertises' },
   { href: '#vitrine', label: 'Projets' },
   { href: '#divisions', label: 'Divisions' },
   { href: '#approche', label: 'Méthode' },
-  { href: '#technologies', label: 'Technologies' },
   { href: '#equipe', label: 'Équipe' },
 ];
 
