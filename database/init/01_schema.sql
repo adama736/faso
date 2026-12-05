@@ -75,6 +75,18 @@ CREATE TABLE documents (
     position  SMALLINT     NOT NULL DEFAULT 0
 );
 
+CREATE TABLE publications (
+    id            SERIAL PRIMARY KEY,
+    title         VARCHAR(200) NOT NULL,
+    published_on  DATE         NOT NULL,
+    summary       TEXT         NOT NULL,
+    link_url      VARCHAR(500),
+    image_url     VARCHAR(500),
+    is_published  BOOLEAN      NOT NULL DEFAULT TRUE,
+    created_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+CREATE INDEX ix_publications_date ON publications(published_on DESC);
+
 -- ---------- Demandes entrantes ----------
 
 CREATE TABLE contact_requests (

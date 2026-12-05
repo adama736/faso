@@ -14,6 +14,7 @@ import Hero from './components/sections/Hero';
 import International from './components/sections/International';
 import Legal from './components/sections/Legal';
 import Projects from './components/sections/Projects';
+import Publications from './components/sections/Publications';
 import Showcase from './components/sections/Showcase';
 import Team from './components/sections/Team';
 import Technologies from './components/sections/Technologies';
@@ -39,6 +40,7 @@ export default function App() {
         <International />
         <Technologies />
         <Team />
+        <Publications />
         <Documents />
         <Faq />
         <Contact />

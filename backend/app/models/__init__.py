@@ -7,6 +7,7 @@ from app.models.content import (
     FaqItem,
     Project,
     ProjectHighlight,
+    Publication,
     TeamMember,
 )
 
@@ -19,5 +20,6 @@ __all__ = [
     "FaqItem",
     "Project",
     "ProjectHighlight",
+    "Publication",
     "TeamMember",
 ]

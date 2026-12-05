@@ -28,7 +28,7 @@ async function request(path, { headers, timeout = 20000, ...options } = {}) {
     const body = await res.json().catch(() => ({}));
     throw new ApiError(res.status, typeof body.detail === 'string' ? body.detail : undefined);
   }
-  return res.json();
+  return res.status === 204 ? null : res.json();
 }
 
 // Les lectures sont mises en cache : plusieurs composants peuvent demander
@@ -51,6 +51,7 @@ export const api = {
   team: () => cachedGet('/team'),
   faq: () => cachedGet('/faq'),
   documents: () => cachedGet('/documents'),
+  publications: () => cachedGet('/publications'),
   sendContact: (data) => request('/contact', { method: 'POST', body: JSON.stringify(data), timeout: 60000 }),
   chat: (message) => request('/chat', { method: 'POST', body: JSON.stringify({ message }), timeout: 60000 }),
 
@@ -59,5 +60,11 @@ export const api = {
       request('/admin/contacts' + (status ? `?status=${encodeURIComponent(status)}` : ''), { headers: auth(token), timeout: 60000 }),
     setStatus: (token, id, status) =>
       request(`/admin/contacts/${id}`, { method: 'PATCH', headers: auth(token), body: JSON.stringify({ status }) }),
+    publications: (token) => request('/admin/publications', { headers: auth(token), timeout: 60000 }),
+    savePublication: (token, pub, id) =>
+      request(id ? `/admin/publications/${id}` : '/admin/publications',
+        { method: id ? 'PUT' : 'POST', headers: auth(token), body: JSON.stringify(pub) }),
+    deletePublication: (token, id) =>
+      request(`/admin/publications/${id}`, { method: 'DELETE', headers: auth(token) }),
   },
 };

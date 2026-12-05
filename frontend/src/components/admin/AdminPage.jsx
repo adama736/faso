@@ -7,10 +7,22 @@ const STATUSES = [
   { value: 'en_cours', label: 'En cours' },
   { value: 'traite', label: 'Traité' },
 ];
+const TABS = [
+  { id: 'contacts', label: 'Demandes de contact' },
+  { id: 'publications', label: 'Publications' },
+];
 const TOKEN_KEY = 'sds-admin-token';
+const WAKE_HINT = 'Chargement… (le serveur peut mettre jusqu’à une minute à sortir de veille)';
 
 const formatDate = (iso) =>
   new Date(iso).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' });
+const formatDay = (iso) =>
+  new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const today = () => {
+  const d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 10);
+};
 
 function readToken() {
   try { return sessionStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; }
@@ -21,6 +33,8 @@ function storeToken(token) {
     else sessionStorage.removeItem(TOKEN_KEY);
   } catch { /* stockage indisponible : le jeton reste en mémoire */ }
 }
+
+/* ---------- Connexion ---------- */
 
 function LoginForm({ onLogin, error }) {
   const [value, setValue] = useState('');
@@ -39,6 +53,8 @@ function LoginForm({ onLogin, error }) {
   );
 }
 
+/* ---------- Demandes de contact ---------- */
+
 function RequestCard({ req, onChangeStatus, saving }) {
   return (
     <article className={'adm-req card st-' + req.status}>
@@ -55,7 +71,7 @@ function RequestCard({ req, onChangeStatus, saving }) {
         {req.preferred_at && <li>📅 Souhaité : <b>{formatDate(req.preferred_at)}</b></li>}
       </ul>
       <p className="adm-msg">{req.message}</p>
-      <footer>
+      <div className="adm-foot">
         <time dateTime={req.created_at}>{formatDate(req.created_at)}</time>
         <label>
           <span className="sr">Statut de la demande {req.id}</span>
@@ -63,47 +79,26 @@ function RequestCard({ req, onChangeStatus, saving }) {
             {STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
           </select>
         </label>
-      </footer>
+      </div>
     </article>
   );
 }
 
-export default function AdminPage() {
-  const [token, setToken] = useState(readToken);
+function ContactsPanel({ token, onError, reloadKey }) {
   const [requests, setRequests] = useState([]);
   const [filter, setFilter] = useState('');
-  const [state, setState] = useState('idle'); // idle | loading | error
-  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
   const [savingId, setSavingId] = useState(null);
 
-  const logout = useCallback((message = '') => {
-    storeToken('');
-    setToken('');
-    setRequests([]);
-    setError(message);
-  }, []);
-
-  const handleError = useCallback((e) => {
-    if (e.status === 401) logout('Jeton invalide.');
-    else if (e.status === 503) logout('L’administration est désactivée sur le serveur (ADMIN_TOKEN non défini).');
-    else { setState('error'); setError(e.message); }
-  }, [logout]);
-
-  const load = useCallback(async () => {
-    if (!token) return;
-    setState('loading');
-    try {
-      setRequests(await api.admin.contacts(token));
-      setState('idle');
-      setError('');
-    } catch (e) {
-      handleError(e);
-    }
-  }, [token, handleError]);
-
-  useEffect(() => { load(); }, [load]);
-
-  const login = (value) => { storeToken(value); setError(''); setToken(value); };
+  useEffect(() => {
+    let alive = true;
+    setLoading(true);
+    api.admin.contacts(token)
+      .then((data) => { if (alive) setRequests(data); })
+      .catch(onError)
+      .finally(() => { if (alive) setLoading(false); });
+    return () => { alive = false; };
+  }, [token, onError, reloadKey]);
 
   const changeStatus = async (id, status) => {
     setSavingId(id);
@@ -111,7 +106,7 @@ export default function AdminPage() {
       const updated = await api.admin.setStatus(token, id, status);
       setRequests((list) => list.map((r) => (r.id === id ? updated : r)));
     } catch (e) {
-      handleError(e);
+      onError(e);
     } finally {
       setSavingId(null);
     }
@@ -121,13 +116,191 @@ export default function AdminPage() {
   const visible = filter ? requests.filter((r) => r.status === filter) : requests;
 
   return (
+    <>
+      <div className="chips" role="group" aria-label="Filtrer par statut">
+        <button className="chip" aria-pressed={filter === ''} onClick={() => setFilter('')}>Toutes ({requests.length})</button>
+        {STATUSES.map((s) => (
+          <button key={s.value} className="chip" aria-pressed={filter === s.value} onClick={() => setFilter(s.value)}>
+            {s.label} ({counts[s.value]})
+          </button>
+        ))}
+      </div>
+      <p className="note" role="status">
+        {loading ? WAKE_HINT : visible.length === 0 && 'Aucune demande pour ce filtre.'}
+      </p>
+      <div className="adm-list">
+        {visible.map((r) => (
+          <RequestCard key={r.id} req={r} onChangeStatus={changeStatus} saving={savingId === r.id} />
+        ))}
+      </div>
+    </>
+  );
+}
+
+/* ---------- Publications ---------- */
+
+const emptyPublication = () => ({
+  title: '', published_on: today(), summary: '', link_url: '', image_url: '', is_published: true,
+});
+
+function PublicationForm({ initial, onSave, onCancel, saving, error }) {
+  const [pub, setPub] = useState(initial);
+  const set = (field) => (e) =>
+    setPub((p) => ({ ...p, [field]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
+
+  return (
+    <form className="adm-pubform" onSubmit={(e) => { e.preventDefault(); onSave(pub); }}>
+      <h2>{initial.id ? 'Modifier la publication' : 'Nouvelle publication'}</h2>
+      <label htmlFor="pt">Titre<input id="pt" required minLength={3} maxLength={200} value={pub.title} onChange={set('title')} /></label>
+      <div className="form-row">
+        <label htmlFor="pd">Date<input id="pd" type="date" required value={pub.published_on} onChange={set('published_on')} /></label>
+        <label className="adm-check" htmlFor="pv">
+          <input id="pv" type="checkbox" checked={pub.is_published} onChange={set('is_published')} />
+          Visible sur le site
+        </label>
+      </div>
+      <label htmlFor="ps">Texte<textarea id="ps" rows={5} required minLength={10} maxLength={2000} value={pub.summary} onChange={set('summary')} /></label>
+      <label htmlFor="pl">Lien « Lire la suite » (facultatif)
+        <input id="pl" type="url" placeholder="https://…" maxLength={500} value={pub.link_url || ''} onChange={set('link_url')} />
+      </label>
+      <label htmlFor="pi">Image (facultatif) : adresse https://… ou chemin /images/…
+        <input id="pi" maxLength={500} pattern="(https?://|/)\S+" value={pub.image_url || ''} onChange={set('image_url')} />
+      </label>
+      {error && <p className="form-status error" role="alert">{error}</p>}
+      <div className="adm-actions">
+        <button className="btn" type="submit" disabled={saving}>{saving ? 'Enregistrement…' : 'Enregistrer'}</button>
+        <button className="btn ghost" type="button" onClick={onCancel}>Annuler</button>
+      </div>
+    </form>
+  );
+}
+
+function PublicationsPanel({ token, onError, reloadKey }) {
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [editing, setEditing] = useState(null); // null | publication (avec ou sans id)
+  const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState('');
+  const [confirmId, setConfirmId] = useState(null);
+
+  useEffect(() => {
+    let alive = true;
+    setLoading(true);
+    api.admin.publications(token)
+      .then((data) => { if (alive) setItems(data); })
+      .catch(onError)
+      .finally(() => { if (alive) setLoading(false); });
+    return () => { alive = false; };
+  }, [token, onError, reloadKey]);
+
+  const save = async (pub) => {
+    setSaving(true);
+    setFormError('');
+    const { id, created_at: _c, ...body } = pub;
+    try {
+      const saved = await api.admin.savePublication(token, body, id);
+      setItems((list) => {
+        const others = list.filter((p) => p.id !== saved.id);
+        return [saved, ...others].sort((a, b) => b.published_on.localeCompare(a.published_on) || b.id - a.id);
+      });
+      setEditing(null);
+    } catch (e) {
+      if (e.status === 422) setFormError('Vérifiez les champs : titre (3 caractères min.), texte (10 min.), liens au format https://…');
+      else if (e.status === 401 || e.status === 503) onError(e);
+      else setFormError(e.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const remove = async (id) => {
+    try {
+      await api.admin.deletePublication(token, id);
+      setItems((list) => list.filter((p) => p.id !== id));
+    } catch (e) {
+      onError(e);
+    } finally {
+      setConfirmId(null);
+    }
+  };
+
+  if (editing) {
+    return (
+      <PublicationForm key={editing.id || 'new'} initial={editing} saving={saving} error={formError}
+        onSave={save} onCancel={() => { setEditing(null); setFormError(''); }} />
+    );
+  }
+
+  return (
+    <>
+      <div className="adm-actions">
+        <button className="btn" onClick={() => setEditing(emptyPublication())}>+ Nouvelle publication</button>
+      </div>
+      <p className="note" role="status">
+        {loading ? WAKE_HINT : items.length === 0 && 'Aucune publication. La section « Publications » reste masquée sur le site tant qu’il n’y en a pas.'}
+      </p>
+      <div className="adm-list">
+        {items.map((p) => (
+          <article key={p.id} className={'adm-req card ' + (p.is_published ? 'st-traite' : 'st-brouillon')}>
+            <header>
+              <b>{p.title}</b>
+              <span className="tag">{p.is_published ? 'Visible' : 'Masquée'}</span>
+            </header>
+            <p className="adm-msg">{p.summary}</p>
+            <div className="adm-foot">
+              <time dateTime={p.published_on}>{formatDay(p.published_on)}</time>
+              <div className="adm-actions">
+                {confirmId === p.id ? (
+                  <>
+                    <span>Supprimer définitivement ?</span>
+                    <button className="btn small adm-danger" onClick={() => remove(p.id)}>Oui, supprimer</button>
+                    <button className="btn small ghost" onClick={() => setConfirmId(null)}>Non</button>
+                  </>
+                ) : (
+                  <>
+                    <button className="btn small ghost" onClick={() => setEditing(p)}>Modifier</button>
+                    <button className="btn small ghost" onClick={() => setConfirmId(p.id)}>Supprimer</button>
+                  </>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </>
+  );
+}
+
+/* ---------- Page ---------- */
+
+export default function AdminPage() {
+  const [token, setToken] = useState(readToken);
+  const [tab, setTab] = useState('contacts');
+  const [error, setError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const logout = useCallback((message = '') => {
+    storeToken('');
+    setToken('');
+    setError(message);
+  }, []);
+
+  const handleError = useCallback((e) => {
+    if (e.status === 401) logout('Jeton invalide.');
+    else if (e.status === 503) logout('L’administration est désactivée sur le serveur (ADMIN_TOKEN non défini).');
+    else setError(`Erreur : ${e.message}`);
+  }, [logout]);
+
+  const login = (value) => { storeToken(value); setError(''); setToken(value); };
+
+  return (
     <div className="adm">
       <header className="adm-bar">
         <div className="wrap">
           <a href="#" className="adm-brand" aria-label="Retour au site"><Logo /></a>
           {token && (
             <div className="adm-actions">
-              <button className="btn small ghost" onClick={load} disabled={state === 'loading'}>Actualiser</button>
+              <button className="btn small ghost" onClick={() => { setError(''); setReloadKey((k) => k + 1); }}>Actualiser</button>
               <button className="btn small ghost" onClick={() => logout()}>Déconnexion</button>
             </div>
           )}
@@ -139,25 +312,15 @@ export default function AdminPage() {
           <LoginForm onLogin={login} error={error} />
         ) : (
           <>
-            <h1>Demandes de contact</h1>
-            <div className="chips" role="group" aria-label="Filtrer par statut">
-              <button className="chip" aria-pressed={filter === ''} onClick={() => setFilter('')}>Toutes ({requests.length})</button>
-              {STATUSES.map((s) => (
-                <button key={s.value} className="chip" aria-pressed={filter === s.value} onClick={() => setFilter(s.value)}>
-                  {s.label} ({counts[s.value]})
-                </button>
+            <div className="tabs" role="tablist" aria-label="Rubriques">
+              {TABS.map((t) => (
+                <button key={t.id} className="tab" role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}>{t.label}</button>
               ))}
             </div>
-            <p className="note" role="status">
-              {state === 'loading' && 'Chargement… (le serveur peut mettre jusqu’à une minute à sortir de veille)'}
-              {state === 'error' && `Erreur : ${error}`}
-              {state === 'idle' && visible.length === 0 && 'Aucune demande pour ce filtre.'}
-            </p>
-            <div className="adm-list">
-              {visible.map((r) => (
-                <RequestCard key={r.id} req={r} onChangeStatus={changeStatus} saving={savingId === r.id} />
-              ))}
-            </div>
+            {error && <p className="form-status error" role="alert">{error}</p>}
+            {tab === 'contacts'
+              ? <ContactsPanel token={token} onError={handleError} reloadKey={reloadKey} />
+              : <PublicationsPanel token={token} onError={handleError} reloadKey={reloadKey} />}
           </>
         )}
       </main>

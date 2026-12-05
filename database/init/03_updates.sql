@@ -6,6 +6,19 @@
 
 BEGIN;
 
+-- Publications (actualités gérées depuis l'espace d'administration)
+CREATE TABLE IF NOT EXISTS publications (
+    id            SERIAL PRIMARY KEY,
+    title         VARCHAR(200) NOT NULL,
+    published_on  DATE         NOT NULL,
+    summary       TEXT         NOT NULL,
+    link_url      VARCHAR(500),
+    image_url     VARCHAR(500),
+    is_published  BOOLEAN      NOT NULL DEFAULT TRUE,
+    created_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS ix_publications_date ON publications(published_on DESC);
+
 -- Formulaire de rendez-vous : coordonnées, date souhaitée, type « Rendez-vous »
 ALTER TABLE contact_requests ADD COLUMN IF NOT EXISTS email        VARCHAR(254);
 ALTER TABLE contact_requests ADD COLUMN IF NOT EXISTS phone        VARCHAR(40);

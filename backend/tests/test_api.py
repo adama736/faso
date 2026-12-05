@@ -110,6 +110,45 @@ def test_admin_lists_and_updates_requests(client, admin_headers):
     assert [d["id"] for d in done] == [first]
 
 
+PUBLICATION = {
+    "title": "SDS au salon du numérique", "published_on": "2026-11-20",
+    "summary": "Présentation de nos plateformes de paiement.", "link_url": "https://example.org/article",
+    "image_url": "", "is_published": True,
+}
+
+
+def test_publications_crud_and_public_list(client, admin_headers):
+    assert client.get("/api/publications").json() == []
+    assert client.post("/api/admin/publications", json=PUBLICATION).status_code == 401  # sans jeton
+
+    first = client.post("/api/admin/publications", json=PUBLICATION, headers=admin_headers).json()
+    assert first["image_url"] is None
+    client.post("/api/admin/publications", headers=admin_headers,
+                json={**PUBLICATION, "title": "Brouillon interne", "is_published": False})
+    client.post("/api/admin/publications", headers=admin_headers,
+                json={**PUBLICATION, "title": "Plus récente", "published_on": "2026-12-01"})
+
+    public = client.get("/api/publications").json()
+    assert [p["title"] for p in public] == ["Plus récente", "SDS au salon du numérique"]  # brouillon masqué
+    assert "is_published" not in public[0]
+    assert len(client.get("/api/admin/publications", headers=admin_headers).json()) == 3
+
+    r = client.put(f"/api/admin/publications/{first['id']}", headers=admin_headers,
+                   json={**PUBLICATION, "title": "Titre corrigé"})
+    assert r.status_code == 200 and r.json()["title"] == "Titre corrigé"
+
+    assert client.delete(f"/api/admin/publications/{first['id']}", headers=admin_headers).status_code == 204
+    assert client.delete(f"/api/admin/publications/{first['id']}", headers=admin_headers).status_code == 404
+    assert [p["title"] for p in client.get("/api/publications").json()] == ["Plus récente"]
+
+
+def test_publication_validation(client, admin_headers):
+    bad_link = {**PUBLICATION, "link_url": "javascript:alert(1)"}
+    assert client.post("/api/admin/publications", json=bad_link, headers=admin_headers).status_code == 422
+    assert client.post("/api/admin/publications", json={**PUBLICATION, "title": "x"},
+                       headers=admin_headers).status_code == 422
+
+
 def test_admin_update_validation(client, admin_headers):
     assert client.patch("/api/admin/contacts/999", json={"status": "traite"},
                         headers=admin_headers).status_code == 404

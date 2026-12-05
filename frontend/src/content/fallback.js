@@ -89,6 +89,9 @@ export const FALLBACK = {
       answer: 'Utilisez le formulaire de contact, écrivez-nous sur WhatsApp ou appelez-nous en précisant votre type de projet : informatique, FinTech ou partenariat.' },
   ],
 
+  // Les publications sont gérées depuis l'espace admin : rien à afficher sans l'API.
+  publications: [],
+
   documents: [
     { id: 1, title: 'Présentation de SDS' },
     { id: 2, title: 'Portfolio de projets' },

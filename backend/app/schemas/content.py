@@ -1,3 +1,5 @@
+from datetime import date, datetime
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
@@ -64,3 +66,39 @@ class FaqItemOut(ORMModel):
 class DocumentOut(ORMModel):
     id: int
     title: str
+
+
+# ---------- Publications ----------
+
+URL_PATTERN = r"^(https?://|/)\S+$"  # lien complet, ou chemin du site (/images/…)
+
+
+class PublicationIn(BaseModel):
+    title: str = Field(min_length=3, max_length=200)
+    published_on: date
+    summary: str = Field(min_length=10, max_length=2000)
+    link_url: str | None = Field(default=None, max_length=500, pattern=URL_PATTERN)
+    image_url: str | None = Field(default=None, max_length=500, pattern=URL_PATTERN)
+    is_published: bool = True
+
+    @field_validator("link_url", "image_url", mode="before")
+    @classmethod
+    def _blank_to_none(cls, v):
+        if isinstance(v, str):
+            v = v.strip()
+            return v or None
+        return v
+
+
+class PublicationOut(ORMModel):
+    id: int
+    title: str
+    published_on: date
+    summary: str
+    link_url: str | None
+    image_url: str | None
+
+
+class PublicationAdminOut(PublicationOut):
+    is_published: bool
+    created_at: datetime

@@ -1,16 +1,17 @@
 """Lecture du contenu affiché par le site (lecture seule)."""
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from app.db.session import get_db
-from app.models import Country, Division, Document, FaqItem, Project, TeamMember
+from app.models import Country, Division, Document, FaqItem, Project, Publication, TeamMember
 from app.schemas.content import (
     CountryOut,
     DivisionOut,
     DocumentOut,
     FaqItemOut,
     ProjectOut,
+    PublicationOut,
     TeamMemberOut,
 )
 
@@ -54,3 +55,14 @@ def list_faq(db: Session = Depends(get_db)):
 @router.get("/documents", response_model=list[DocumentOut])
 def list_documents(db: Session = Depends(get_db)):
     return db.scalars(select(Document).order_by(Document.position)).all()
+
+
+@router.get("/publications", response_model=list[PublicationOut])
+def list_publications(limit: int = Query(default=12, ge=1, le=50), db: Session = Depends(get_db)):
+    stmt = (
+        select(Publication)
+        .where(Publication.is_published.is_(True))
+        .order_by(Publication.published_on.desc(), Publication.id.desc())
+        .limit(limit)
+    )
+    return db.scalars(stmt).all()
