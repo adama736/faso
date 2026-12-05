@@ -1,0 +1,6 @@
+/* Ajouts propres à la version React (le reste vient tel quel de global.css) */
+.form-status{margin:0;font-size:.9rem;min-height:1.2em}
+.form-status.sent{color:var(--teal)}
+.form-status.error{color:#B5382A}
+form .btn{justify-content:center}
+form .btn[disabled]{opacity:.6;cursor:wait}
