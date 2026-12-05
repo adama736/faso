@@ -103,9 +103,14 @@ export const TECH_GROUPS = [
   { icon: '⛨', title: 'Sécurité', text: 'Authentification et normes', items: ['Keycloak', 'ISO 27001', 'Chiffrement', 'Zero Trust'] },
 ];
 
-export const PARTNERS = [
-  'Banques', 'Établissements de paiement', 'Mobile Money', 'Agrégateurs', 'AWS', 'Azure',
-  'Google Cloud', 'Institutions publiques', 'Investisseurs',
+// Types de partenaires (pas de noms de sociétés tant qu'aucun partenariat n'est signé et publiable)
+export const PARTNER_GROUPS = [
+  { icon: '◈', title: 'Finance et paiement', text: 'Pour intégrer paiements, comptes et transferts',
+    items: ['Banques', 'Établissements de paiement', 'Opérateurs Mobile Money', 'Agrégateurs'] },
+  { icon: '☁', title: 'Cloud et technologie', text: 'Pour héberger et sécuriser les plateformes',
+    items: ['AWS', 'Microsoft Azure', 'Google Cloud'] },
+  { icon: '⌂', title: 'Institutions et financement', text: 'Pour porter et financer les projets',
+    items: ['Institutions publiques', 'Investisseurs'] },
 ];
 
 export const CHAT_SUGGESTIONS =['Vos services', 'Projets réalisés', 'Demander un devis', 'Contacter SDS'];

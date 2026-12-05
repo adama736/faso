@@ -1,4 +1,4 @@
-import { PARTNERS } from '../../content/static';
+import { PARTNER_GROUPS } from '../../content/static';
 import { useContent } from '../../hooks/useContent';
 import Heading from '../common/Heading';
 
@@ -38,9 +38,21 @@ export default function Team() {
             </div>
           </>}
         </div>
-        <h3 style={{ fontFamily: 'var(--font-d)', marginTop: '2.5rem' }}>Partenaires institutionnels</h3>
-        <p className="sub" style={{ marginBottom: 0 }}>Nous collaborons avec les banques, établissements de paiement, opérateurs Mobile Money, agrégateurs, fournisseurs cloud, institutions publiques et investisseurs.</p>
-        <div className="partners">{PARTNERS.map((p) => <span key={p}>{p}</span>)}</div>
+        <div className="partners-head">
+          <h3>Partenaires institutionnels</h3>
+          <p>Un écosystème de partenaires pour relier vos services à la banque, au mobile et au cloud.</p>
+        </div>
+        <div className="tgrid partners">
+          {PARTNER_GROUPS.map((g) => (
+            <article className="tg" key={g.title}>
+              <div className="tgh">
+                <i aria-hidden="true">{g.icon}</i>
+                <div><h4>{g.title}</h4><p>{g.text}</p></div>
+              </div>
+              <div className="tech">{g.items.map((t) => <span key={t}>{t}</span>)}</div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
