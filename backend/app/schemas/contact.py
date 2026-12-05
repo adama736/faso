@@ -1,17 +1,37 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-RequestType = Literal["Informatique", "FinTech", "Partenariat", "Devis"]
+RequestType = Literal["Rendez-vous", "Informatique", "FinTech", "Partenariat", "Devis"]
 RequestStatus = Literal["nouveau", "en_cours", "traite"]
+
+EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
+PHONE_PATTERN = r"^\+?[0-9 ().-]{6,30}$"
 
 
 class ContactRequestIn(BaseModel):
     full_name: str = Field(min_length=2, max_length=120)
     organization: str | None = Field(default=None, max_length=160)
+    email: str | None = Field(default=None, max_length=254, pattern=EMAIL_PATTERN)
+    phone: str | None = Field(default=None, max_length=40, pattern=PHONE_PATTERN)
     request_type: RequestType
+    preferred_at: datetime | None = None
     message: str = Field(min_length=5, max_length=3000)
+
+    @field_validator("organization", "email", "phone", mode="before")
+    @classmethod
+    def _blank_to_none(cls, v):
+        if isinstance(v, str):
+            v = v.strip()
+            return v or None
+        return v
+
+    @model_validator(mode="after")
+    def _need_a_way_to_answer(self):
+        if not self.email and not self.phone:
+            raise ValueError("Indiquez un e-mail ou un téléphone pour être recontacté.")
+        return self
 
 
 class ContactRequestOut(BaseModel):
@@ -24,7 +44,10 @@ class ContactRequestOut(BaseModel):
 class ContactRequestAdminOut(ContactRequestOut):
     full_name: str
     organization: str | None
+    email: str | None
+    phone: str | None
     request_type: RequestType
+    preferred_at: datetime | None
     message: str
     status: RequestStatus
 

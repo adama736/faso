@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PORTFOLIO_MSG, waLink } from '../../config/site';
+import { EUROPE_OFFERS } from '../../content/static';
 import { useContent } from '../../hooks/useContent';
 import Heading from '../common/Heading';
 
@@ -59,6 +60,18 @@ export default function Projects() {
                 <p>{p.summary}</p>
                 <span className="more">Ouvrir la fiche →</span>
               </button>
+            ))}
+          </div>
+          <h3 className="offers-title">Offres proposées pour l’Europe</h3>
+          <p className="note offers-note">Solutions que SDS propose aux organisations et représentations en Europe.</p>
+          <div className="mini offers">
+            {EUROPE_OFFERS.map((o) => (
+              <div className="card" key={o.title}>
+                <span className="tag">Offre · Europe</span>
+                <h3>{o.title}</h3>
+                <p>{o.text}</p>
+                <div><a className="btn small" href="#contact">Prendre rendez-vous</a></div>
+              </div>
             ))}
           </div>
           <p className="note">Visuels d’illustration, sans capture d’un système en production. Ces projets relèvent du portefeuille de conception et de préparation de SDS ; leur état d’avancement et les références clients sont communiqués sur demande.</p>

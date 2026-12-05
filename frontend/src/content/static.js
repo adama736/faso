@@ -7,9 +7,21 @@ export const TICKER_WORDS = [
   'Data & IA', 'KYC / AML', 'Multidevises', 'Administration digitale',
 ];
 
-export const ZONES = [
-  { name: 'Burkina Faso', hq: true }, { name: 'Mali', hq: true }, { name: 'Côte d’Ivoire' },
-  { name: 'Cap-Vert' }, { name: 'Comores' }, { name: 'Mozambique' },
+// Ligne sous les boutons de l'accueil
+export const REACH = [
+  { text: 'Ancrés au Sahel', strong: true },
+  { text: 'Ouverts à l’Afrique, à l’Europe et à l’Asie' },
+];
+
+// Offres proposées pour l'Europe : ce sont des offres, pas des réalisations.
+// Ne garder que celles que SDS peut livrer ; remplacer par un projet réel dès qu'il y en a un.
+export const EUROPE_OFFERS = [
+  { title: 'Portail de services en ligne',
+    text: 'Démarches, suivi des dossiers et prise de rendez-vous pour des organisations et des représentations.' },
+  { title: 'Passerelle de paiement et de transfert',
+    text: 'Intégration avec des prestataires de paiement agréés, avec suivi et traçabilité des opérations.' },
+  { title: 'Gestion des identités et des accès',
+    text: 'Authentification forte, gestion des rôles et journal des accès.' },
 ];
 
 export const BUILDS = [

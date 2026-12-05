@@ -1,8 +1,8 @@
 from app.models import ContactRequest
 
 CONTACT = {
-    "full_name": "Awa Traoré", "organization": "Ministère", "request_type": "Devis",
-    "message": "Nous souhaitons un devis.",
+    "full_name": "Awa Traoré", "organization": "Ministère", "email": "awa@example.org",
+    "request_type": "Devis", "message": "Nous souhaitons un devis.",
 }
 
 
@@ -54,6 +54,24 @@ def test_contact_request_is_stored(client, db_session):
 def test_contact_request_rejects_unknown_type(client):
     r = client.post("/api/contact", json={**CONTACT, "request_type": "Autre"})
     assert r.status_code == 422
+
+
+def test_appointment_request_with_date_and_phone(client, db_session):
+    r = client.post("/api/contact", json={
+        **CONTACT, "email": "", "phone": "+226 70 26 46 70", "request_type": "Rendez-vous",
+        "preferred_at": "2026-12-15T10:30",
+    })
+    assert r.status_code == 201
+    with db_session() as s:
+        saved = s.get(ContactRequest, r.json()["id"])
+        assert saved.email is None and saved.phone == "+226 70 26 46 70"
+        assert saved.preferred_at.isoformat() == "2026-12-15T10:30:00"
+
+
+def test_contact_needs_email_or_phone(client):
+    r = client.post("/api/contact", json={**CONTACT, "email": None})
+    assert r.status_code == 422
+    assert client.post("/api/contact", json={**CONTACT, "email": "pas-un-email"}).status_code == 422
 
 
 def test_contact_is_rate_limited(client):

@@ -6,6 +6,14 @@
 
 BEGIN;
 
+-- Formulaire de rendez-vous : coordonnées, date souhaitée, type « Rendez-vous »
+ALTER TABLE contact_requests ADD COLUMN IF NOT EXISTS email        VARCHAR(254);
+ALTER TABLE contact_requests ADD COLUMN IF NOT EXISTS phone        VARCHAR(40);
+ALTER TABLE contact_requests ADD COLUMN IF NOT EXISTS preferred_at TIMESTAMP;
+ALTER TABLE contact_requests DROP CONSTRAINT IF EXISTS contact_requests_request_type_check;
+ALTER TABLE contact_requests ADD CONSTRAINT contact_requests_request_type_check
+    CHECK (request_type IN ('Rendez-vous', 'Informatique', 'FinTech', 'Partenariat', 'Devis'));
+
 UPDATE team_members SET role = 'Directeur Exécutif'
  WHERE full_name = 'Bandé Hamadoum Yidi Gani' AND role <> 'Directeur Exécutif';
 

@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { TICKER_WORDS, ZONES } from '../../content/static';
+import { REACH, TICKER_WORDS } from '../../content/static';
 import { prefersReducedMotion } from '../../hooks/usePageEffects';
 import HeroNetwork from './HeroNetwork';
 
@@ -61,18 +61,17 @@ export default function Hero() {
         {!reduce && <div className="spot" />}
         <div className="wrap">
           <div className="hero-copy">
-            <div className="eyebrow">Ouagadougou · Bamako · Afrique</div>
+            <div className="eyebrow">Technologie · Finance · Innovation</div>
             <h1>Le numérique et la finance, <em>construits pour le Sahel.</em></h1>
             <p className="lead">Nous concevons, intégrons et exploitons des solutions sécurisées pour les administrations, les institutions financières et les entreprises.</p>
             <div className="cta">
               <a className="btn" href="#contact">Prendre rendez-vous</a>
               <a className="btn ghost" href="#vitrine">Découvrir nos projets</a>
             </div>
-            <div className="zones-label" id="zones-label">Zones d’intervention</div>
-            {/* le conteneur masque le séparateur « · » placé en début de ligne quand la liste passe à la ligne */}
+            {/* le conteneur masque le séparateur « · » placé en début de ligne quand le texte passe à la ligne */}
             <div className="zones-line">
-              <ul aria-labelledby="zones-label">
-                {ZONES.map((z) => <li key={z.name} className={z.hq ? 'hq' : undefined}>{z.name}</li>)}
+              <ul>
+                {REACH.map((r) => <li key={r.text} className={r.strong ? 'hq' : undefined}>{r.text}</li>)}
               </ul>
             </div>
           </div>

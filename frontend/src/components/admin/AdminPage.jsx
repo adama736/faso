@@ -49,6 +49,11 @@ function RequestCard({ req, onChangeStatus, saving }) {
         </div>
         <span className="tag">{req.request_type}</span>
       </header>
+      <ul className="adm-meta">
+        {req.email && <li>✉ <a href={`mailto:${req.email}`}>{req.email}</a></li>}
+        {req.phone && <li>☎ <a href={`tel:${req.phone.replace(/\s/g, '')}`}>{req.phone}</a></li>}
+        {req.preferred_at && <li>📅 Souhaité : <b>{formatDate(req.preferred_at)}</b></li>}
+      </ul>
       <p className="adm-msg">{req.message}</p>
       <footer>
         <time dateTime={req.created_at}>{formatDate(req.created_at)}</time>

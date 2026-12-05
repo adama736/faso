@@ -4,6 +4,12 @@
 .form-status.error{color:#B5382A}
 form .btn{justify-content:center}
 form .btn[disabled]{opacity:.6;cursor:wait}
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:.8rem}
+.form-hint{margin-top:-.4rem}
+.offers-title{font-family:var(--font-d);margin:2.6rem 0 0}
+.offers-note{margin-top:.4rem}
+.offers{margin-top:1rem}
+.offers .card p{margin:0;color:var(--muted)}
 /* ---------- En-tête : outils d'affichage regroupés ---------- */
 .tools{align-items:center}
 .tool-group{display:flex;border:1px solid rgba(255,255,255,.28);border-radius:10px;overflow:hidden}
@@ -14,7 +20,7 @@ form .btn[disabled]{opacity:.6;cursor:wait}
 
 /* ---------- Première section ---------- */
 /* Pays : une ligne de texte, séparés par « · », retour à la ligne propre */
-.zones-line{overflow:hidden;margin-top:.6rem}
+.zones-line{overflow:hidden;margin-top:1.6rem}
 .zones-line ul{display:flex;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 0 -1.4rem;row-gap:.2rem}
 .zones-line li{position:relative;padding-left:1.4rem;white-space:nowrap;font-size:.95rem;color:#D5DFEC}
 .zones-line li::before{content:"·";position:absolute;left:.55rem;color:#F0A53A;font-weight:700}
@@ -65,4 +71,6 @@ form .btn[disabled]{opacity:.6;cursor:wait}
 .adm-req header span{color:var(--muted)}
 .adm-req footer{color:var(--muted);font-size:.85rem}
 .adm-req select{width:auto;min-width:9rem}
+.adm-meta{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;list-style:none;margin:0;padding:0;font-size:.9rem}
+.adm-meta a{color:inherit}
 .adm-msg{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}

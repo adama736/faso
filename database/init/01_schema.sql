@@ -81,8 +81,12 @@ CREATE TABLE contact_requests (
     id            SERIAL PRIMARY KEY,
     full_name     VARCHAR(120) NOT NULL,
     organization  VARCHAR(160),
+    email         VARCHAR(254),
+    phone         VARCHAR(40),
     request_type  VARCHAR(20)  NOT NULL
-        CHECK (request_type IN ('Informatique', 'FinTech', 'Partenariat', 'Devis')),
+        CONSTRAINT contact_requests_request_type_check
+        CHECK (request_type IN ('Rendez-vous', 'Informatique', 'FinTech', 'Partenariat', 'Devis')),
+    preferred_at  TIMESTAMP,                -- date et heure souhaitées (heure locale du visiteur)
     message       TEXT         NOT NULL,
     status        VARCHAR(20)  NOT NULL DEFAULT 'nouveau'
         CHECK (status IN ('nouveau', 'en_cours', 'traite')),
