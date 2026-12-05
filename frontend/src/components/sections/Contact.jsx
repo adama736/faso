@@ -8,7 +8,7 @@ const EMPTY = { full_name: '', organization: '', request_type: TYPES[0], message
 
 function ContactForm() {
   const [form, setForm] = useState(EMPTY);
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | limited | error
 
   const set = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
 
@@ -23,8 +23,8 @@ function ContactForm() {
       await api.sendContact({ ...form, organization: form.organization || null });
       setStatus('sent');
       setForm(EMPTY);
-    } catch {
-      setStatus('error');
+    } catch (err) {
+      setStatus(err.status === 429 ? 'limited' : 'error');
     }
   };
 
@@ -43,7 +43,8 @@ function ContactForm() {
         {status === 'sending' ? 'Envoi…' : 'Envoyer la demande'}
       </button>
       <a className="btn ghost" style={{ color: 'var(--ink)' }} href={waLink(whatsappText)}>Préparer le message WhatsApp</a>
-      <p className={'form-status ' + status} role="status">
+      <p className={'form-status ' + (status === 'limited' ? 'error' : status)} role="status">
+        {status === 'limited' && 'Trop de demandes envoyées en peu de temps. Réessayez dans quelques minutes ou écrivez-nous sur WhatsApp.'}
         {status === 'sent' && 'Merci, votre demande a bien été envoyée. L’équipe vous répond sous 24 h ouvrées.'}
         {status === 'error' && 'L’envoi a échoué. Réessayez ou écrivez-nous sur WhatsApp.'}
       </p>

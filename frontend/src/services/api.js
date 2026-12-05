@@ -1,16 +1,32 @@
 // Client HTTP unique pour parler au backend FastAPI.
 
-const BASE_URL = import.meta.env.VITE_API_URL || '/api';
+const BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
 
-async function request(path, options = {}) {
-  const res = await fetch(BASE_URL + path, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options,
-  });
+export class ApiError extends Error {
+  constructor(status, detail) {
+    super(detail || `Erreur API ${status}`);
+    this.status = status;
+  }
+}
+
+async function request(path, { headers, timeout = 20000, ...options } = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  let res;
+  try {
+    res = await fetch(BASE_URL + path, {
+      ...options,
+      headers: { 'Content-Type': 'application/json', ...headers },
+      signal: controller.signal,
+    });
+  } catch {
+    throw new ApiError(0, 'Serveur injoignable');
+  } finally {
+    clearTimeout(timer);
+  }
   if (!res.ok) {
-    const error = new Error(`Erreur API ${res.status}`);
-    error.status = res.status;
-    throw error;
+    const body = await res.json().catch(() => ({}));
+    throw new ApiError(res.status, typeof body.detail === 'string' ? body.detail : undefined);
   }
   return res.json();
 }
@@ -20,10 +36,13 @@ async function request(path, options = {}) {
 const cache = new Map();
 function cachedGet(path) {
   if (!cache.has(path)) {
-    cache.set(path, request(path).catch((e) => { cache.delete(path); throw e; }));
+    // Délai long : l'offre gratuite de Render peut mettre ~50 s à sortir de veille.
+    cache.set(path, request(path, { timeout: 60000 }).catch((e) => { cache.delete(path); throw e; }));
   }
   return cache.get(path);
 }
+
+const auth = (token) => ({ Authorization: `Bearer ${token}` });
 
 export const api = {
   projects: () => cachedGet('/projects'),
@@ -32,6 +51,13 @@ export const api = {
   team: () => cachedGet('/team'),
   faq: () => cachedGet('/faq'),
   documents: () => cachedGet('/documents'),
-  sendContact: (data) => request('/contact', { method: 'POST', body: JSON.stringify(data) }),
-  chat: (message) => request('/chat', { method: 'POST', body: JSON.stringify({ message }) }),
+  sendContact: (data) => request('/contact', { method: 'POST', body: JSON.stringify(data), timeout: 60000 }),
+  chat: (message) => request('/chat', { method: 'POST', body: JSON.stringify({ message }), timeout: 60000 }),
+
+  admin: {
+    contacts: (token, status) =>
+      request('/admin/contacts' + (status ? `?status=${encodeURIComponent(status)}` : ''), { headers: auth(token), timeout: 60000 }),
+    setStatus: (token, id, status) =>
+      request(`/admin/contacts/${id}`, { method: 'PATCH', headers: auth(token), body: JSON.stringify({ status }) }),
+  },
 };

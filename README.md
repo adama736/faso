@@ -26,10 +26,13 @@ BF/
 │   ├── app/
 │   │   ├── main.py             création de l'application FastAPI
 │   │   ├── core/config.py      configuration (variables d'environnement)
+│   │   ├── core/rate_limit.py  anti-spam (limite de requêtes par IP)
 │   │   ├── db/session.py       connexion PostgreSQL
+│   │   ├── db/init_db.py       création + remplissage automatique de la base vide
 │   │   ├── models/             tables SQLAlchemy
 │   │   ├── schemas/            validation des entrées / sorties (Pydantic)
-│   │   ├── api/routes/         routes HTTP
+│   │   ├── api/deps.py         protection de l'administration (ADMIN_TOKEN)
+│   │   ├── api/routes/         routes HTTP (contenu, contact, admin)
 │   │   └── services/           logique métier (assistant)
 │   └── tests/                  tests (SQLite en mémoire, sans PostgreSQL)
 ├── frontend/
@@ -41,13 +44,15 @@ BF/
 │       ├── main.jsx, App.jsx
 │       ├── config/site.js      téléphones, WhatsApp, menu
 │       ├── content/static.js   textes fixes (savoir-faire, méthode, technos…)
+│       ├── content/fallback.js contenu de secours si l'API est injoignable
 │       ├── services/api.js     client HTTP
-│       ├── hooks/              useApi, préférences, effets visuels
+│       ├── hooks/              useContent, préférences, effets visuels
 │       ├── components/
-│       │   ├── common/         Logo, Heading, ApiStatus, CopyButton
+│       │   ├── common/         Logo, Heading, CopyButton
 │       │   ├── layout/         Header, Footer, ScrollExtras
 │       │   ├── sections/       une section du site par fichier
-│       │   └── chat/           assistant
+│       │   ├── chat/           assistant
+│       │   └── admin/          espace d'administration (#/admin)
 │       └── styles/             global.css (styles d'origine), additions.css
 └── docs/
 ```
@@ -62,11 +67,25 @@ BF/
 | `GET  /api/team`      | `team_members`                          | Équipe + diaporama |
 | `GET  /api/faq`       | `faq_items`                             | FAQ |
 | `GET  /api/documents` | `documents`                             | Documents sur demande |
-| `POST /api/contact`   | `contact_requests`                      | Formulaire de contact |
-| `POST /api/chat`      | –                                       | Assistant (réponses par mots-clés) |
-| `GET  /api/health`    | –                                       | Vérification |
+| `POST /api/contact`   | `contact_requests`                      | Formulaire de contact (5 envois / 10 min / IP) |
+| `POST /api/chat`      | –                                       | Assistant (30 messages / min / IP) |
+| `GET  /api/health`    | –                                       | Vérification API + base |
+| `GET  /api/admin/contacts`        | `contact_requests`          | Admin : liste des demandes (`?status=`) |
+| `PATCH /api/admin/contacts/{id}`  | `contact_requests`          | Admin : changer le statut |
 
 Documentation interactive de l'API : http://localhost:8000/docs
+
+Le site affiche immédiatement un contenu de secours (`frontend/src/content/fallback.js`),
+remplacé par celui de l'API dès qu'il arrive : la vitrine reste complète même si l'API
+est en veille ou en panne.
+
+## Espace d'administration
+
+1. Définir `ADMIN_TOKEN` côté backend (une longue chaîne secrète).
+2. Ouvrir `http://localhost:5173/#/admin` (ou `https://<site>/#/admin`) et saisir ce jeton.
+3. Filtrer les demandes par statut et passer chacune en *En cours* puis *Traité*.
+
+Sans `ADMIN_TOKEN`, les routes `/api/admin/*` répondent 503 (administration désactivée).
 
 ## Démarrage
 
@@ -83,9 +102,11 @@ docker compose up --build
 ```bash
 psql -U postgres -c "CREATE USER sds WITH PASSWORD 'sds';"
 psql -U postgres -c "CREATE DATABASE sds OWNER sds;"
-psql -U sds -d sds -f database/init/01_schema.sql
-psql -U sds -d sds -f database/init/02_seed.sql
 ```
+
+Les tables et le contenu sont créés automatiquement au premier démarrage de l'API
+(`AUTO_INIT_DB=true`, scripts de `database/init/`). Pour le faire à la main :
+`psql -U sds -d sds -f database/init/01_schema.sql` puis `02_seed.sql`.
 
 ### 2. Backend (si pas lancé par Docker)
 
@@ -114,11 +135,18 @@ Build de production : `npm run build` (fichiers dans `frontend/dist/`).
 En production, définir `VITE_API_URL` (voir `frontend/.env.example`) et ajouter
 l'adresse du site dans `CORS_ORIGINS` côté backend.
 
+## Déploiement sur Render
+
+Le fichier `render.yaml` décrit toute l'infrastructure (base, API, site) :
+Dashboard Render → **New → Blueprint** → dépôt `faso`. La base est remplie
+automatiquement au premier démarrage de l'API ; le jeton d'administration est généré
+(visible dans *Environment* du service `sahel-digital`).
+
 ## Modifier le contenu
 
 - **Projets, équipe, FAQ, pays, divisions, documents** : directement en base
-  (ex. `INSERT INTO projects …`), sans toucher au code.
+  (ex. `INSERT INTO projects …`), sans toucher au code. Penser à reporter les changements
+  durables dans `database/init/02_seed.sql` et `frontend/src/content/fallback.js`.
 - **Textes fixes** (savoir-faire, méthode, technologies, chiffres) : `frontend/src/content/static.js`.
 - **Téléphones et WhatsApp** : `frontend/src/config/site.js`.
-- **Consulter les demandes de contact** :
-  `SELECT * FROM contact_requests ORDER BY created_at DESC;`
+- **Consulter les demandes de contact** : espace d'administration (`#/admin`).

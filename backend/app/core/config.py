@@ -1,7 +1,11 @@
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# backend/app/core/config.py → racine du dépôt
+_REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
 class Settings(BaseSettings):
@@ -10,6 +14,17 @@ class Settings(BaseSettings):
     app_name: str = "SDS API"
     database_url: str = "postgresql+psycopg://sds:sds@localhost:5432/sds"
     cors_origins: str = "http://localhost:5173"
+
+    # Crée les tables et insère le contenu au démarrage si la base est vide.
+    auto_init_db: bool = True
+    sql_init_dir: Path = _REPO_ROOT / "database" / "init"
+
+    # Jeton de l'espace d'administration. Vide = administration désactivée.
+    admin_token: str = ""
+
+    # Anti-spam : nombre de requêtes autorisées par adresse IP et par fenêtre.
+    contact_rate_limit: int = 5          # par 10 minutes
+    chat_rate_limit: int = 30            # par minute
 
     @field_validator("database_url")
     @classmethod
@@ -22,7 +37,7 @@ class Settings(BaseSettings):
 
     @property
     def cors_origin_list(self) -> list[str]:
-        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+        return [o.strip().rstrip("/") for o in self.cors_origins.split(",") if o.strip()]
 
 
 @lru_cache

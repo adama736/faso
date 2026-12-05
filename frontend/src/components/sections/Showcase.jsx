@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { SLIDES, TEAM_FALLBACK } from '../../content/static';
-import { useApi } from '../../hooks/useApi';
-import { api } from '../../services/api';
+import { SLIDES } from '../../content/static';
+import { useContent } from '../../hooks/useContent';
 
 /** Diaporama « SDS en un coup d'œil ». */
 export default function Showcase() {
-  const { data } = useApi(api.team);
-  const team = data?.length ? data : TEAM_FALLBACK;
+  const team = useContent('team');
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hold, setHold] = useState(false);

@@ -1,15 +1,35 @@
 """Les tests tournent sur SQLite en mémoire : pas besoin de PostgreSQL."""
-import pytest
-from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from sqlalchemy.pool import StaticPool
+import os
 
-from app.db.session import Base, get_db
-from app.main import app
-from app.models import (
+os.environ["AUTO_INIT_DB"] = "false"  # avant tout import de l'application
+os.environ["ADMIN_TOKEN"] = ""
+
+import pytest  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+from sqlalchemy import create_engine  # noqa: E402
+from sqlalchemy.orm import sessionmaker  # noqa: E402
+from sqlalchemy.pool import StaticPool  # noqa: E402
+
+from app.core.config import get_settings  # noqa: E402
+from app.core.rate_limit import RateLimiter  # noqa: E402
+from app.db.session import Base, get_db  # noqa: E402
+from app.main import app  # noqa: E402
+from app.models import (  # noqa: E402
     Country, Division, DivisionService, Document, FaqItem, Project, ProjectHighlight, TeamMember,
 )
+
+ADMIN_TOKEN = "jeton-de-test"
+
+
+@pytest.fixture(autouse=True)
+def _reset_rate_limits():
+    RateLimiter.reset_all()
+
+
+@pytest.fixture()
+def admin_headers(monkeypatch):
+    monkeypatch.setattr(get_settings(), "admin_token", ADMIN_TOKEN)
+    return {"Authorization": f"Bearer {ADMIN_TOKEN}"}
 
 
 @pytest.fixture()

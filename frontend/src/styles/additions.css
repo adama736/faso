@@ -4,3 +4,25 @@
 .form-status.error{color:#B5382A}
 form .btn{justify-content:center}
 form .btn[disabled]{opacity:.6;cursor:wait}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Espace administration (#/admin) ---------- */
+.adm{min-height:100vh;background:var(--bg);color:var(--ink)}
+.adm-bar{background:var(--hero);color:var(--hero-ink);padding-block:.8rem}
+.adm-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.adm-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.adm-actions .btn[disabled]{opacity:.6;cursor:wait}
+.adm-main{padding-block:2rem 4rem}
+.adm-main h1{font-family:var(--font-d);font-size:clamp(1.5rem,4vw,2.2rem);margin:0 0 1rem}
+.adm-login{max-width:420px;margin:3rem auto;border:1px solid var(--line)}
+.adm-login .sub{margin:0;color:var(--muted)}
+.adm-list{display:grid;gap:1rem;margin-top:1rem}
+.adm-req{border-left:4px solid var(--line)}
+.adm-req.st-nouveau{border-left-color:var(--accent)}
+.adm-req.st-en_cours{border-left-color:#2B5FA8}
+.adm-req.st-traite{border-left-color:var(--teal);opacity:.8}
+.adm-req header,.adm-req footer{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}
+.adm-req header span{color:var(--muted)}
+.adm-req footer{color:var(--muted);font-size:.85rem}
+.adm-req select{width:auto;min-width:9rem}
+.adm-msg{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}

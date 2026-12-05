@@ -1,11 +1,9 @@
-import { PARTNERS, TEAM_FALLBACK } from '../../content/static';
-import { useApi } from '../../hooks/useApi';
-import { api } from '../../services/api';
+import { PARTNERS } from '../../content/static';
+import { useContent } from '../../hooks/useContent';
 import Heading from '../common/Heading';
 
 export default function Team() {
-  const { data } = useApi(api.team);
-  const team = data?.length ? data : TEAM_FALLBACK;
+  const team = useContent('team');
 
   return (
     <section id="equipe" className="alt">

@@ -1,9 +1,22 @@
 from app.models import ContactRequest
 
+CONTACT = {
+    "full_name": "Awa Traoré", "organization": "Ministère", "request_type": "Devis",
+    "message": "Nous souhaitons un devis.",
+}
 
-def test_health(client):
-    assert client.get("/api/health").json() == {"status": "ok"}
 
+# ---------- Système ----------
+
+def test_root_points_to_docs(client):
+    assert client.get("/").json()["docs"] == "/docs"
+
+
+def test_health_checks_database(client):
+    assert client.get("/api/health").json() == {"status": "ok", "database": "ok"}
+
+
+# ---------- Contenu ----------
 
 def test_projects_only_published_with_highlights(client):
     data = client.get("/api/projects").json()
@@ -28,11 +41,10 @@ def test_other_content_endpoints(client):
         assert r.status_code == 200 and len(r.json()) == 1, path
 
 
+# ---------- Contact & assistant ----------
+
 def test_contact_request_is_stored(client, db_session):
-    r = client.post("/api/contact", json={
-        "full_name": "Awa Traoré", "organization": "Ministère", "request_type": "Devis",
-        "message": "Nous souhaitons un devis.",
-    })
+    r = client.post("/api/contact", json=CONTACT)
     assert r.status_code == 201
     with db_session() as s:
         saved = s.get(ContactRequest, r.json()["id"])
@@ -40,12 +52,49 @@ def test_contact_request_is_stored(client, db_session):
 
 
 def test_contact_request_rejects_unknown_type(client):
-    r = client.post("/api/contact", json={
-        "full_name": "Awa", "request_type": "Autre", "message": "Bonjour à vous",
-    })
+    r = client.post("/api/contact", json={**CONTACT, "request_type": "Autre"})
     assert r.status_code == 422
+
+
+def test_contact_is_rate_limited(client):
+    codes = [client.post("/api/contact", json=CONTACT).status_code for _ in range(6)]
+    assert codes == [201] * 5 + [429]
 
 
 def test_chat_rules(client):
     assert "devis" in client.post("/api/chat", json={"message": "Quel est le prix ?"}).json()["reply"]
     assert "Je n’ai pas" in client.post("/api/chat", json={"message": "météo"}).json()["reply"]
+
+
+# ---------- Administration ----------
+
+def test_admin_disabled_without_token(client):
+    assert client.get("/api/admin/contacts").status_code == 503
+
+
+def test_admin_rejects_wrong_token(client, admin_headers):
+    r = client.get("/api/admin/contacts", headers={"Authorization": "Bearer faux"})
+    assert r.status_code == 401
+    assert client.get("/api/admin/contacts").status_code == 401
+
+
+def test_admin_lists_and_updates_requests(client, admin_headers):
+    first = client.post("/api/contact", json=CONTACT).json()["id"]
+    client.post("/api/contact", json={**CONTACT, "full_name": "Moussa Diallo", "request_type": "FinTech"})
+
+    data = client.get("/api/admin/contacts", headers=admin_headers).json()
+    assert [d["full_name"] for d in data] == ["Moussa Diallo", "Awa Traoré"]  # plus récentes d'abord
+
+    r = client.patch(f"/api/admin/contacts/{first}", json={"status": "traite"}, headers=admin_headers)
+    assert r.status_code == 200 and r.json()["status"] == "traite"
+
+    done = client.get("/api/admin/contacts", params={"status": "traite"}, headers=admin_headers).json()
+    assert [d["id"] for d in done] == [first]
+
+
+def test_admin_update_validation(client, admin_headers):
+    assert client.patch("/api/admin/contacts/999", json={"status": "traite"},
+                        headers=admin_headers).status_code == 404
+    rid = client.post("/api/contact", json=CONTACT).json()["id"]
+    assert client.patch(f"/api/admin/contacts/{rid}", json={"status": "archive"},
+                        headers=admin_headers).status_code == 422

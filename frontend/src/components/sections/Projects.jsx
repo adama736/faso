@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PORTFOLIO_MSG, waLink } from '../../config/site';
-import { useApi } from '../../hooks/useApi';
-import { api } from '../../services/api';
-import ApiStatus from '../common/ApiStatus';
+import { useContent } from '../../hooks/useContent';
 import Heading from '../common/Heading';
 
 const ALL = 'Tous';
@@ -34,12 +32,12 @@ function ProjectDialog({ project, onClose }) {
 }
 
 export default function Projects() {
-  const { data: projects, loading, error } = useApi(api.projects);
+  const projects = useContent('projects');
   const [domain, setDomain] = useState(ALL);
   const [selected, setSelected] = useState(null);
 
-  const domains = useMemo(() => [ALL, ...new Set((projects || []).map((p) => p.domain))], [projects]);
-  const visible = (projects || []).filter((p) => domain === ALL || p.domain === domain);
+  const domains = useMemo(() => [ALL, ...new Set(projects.map((p) => p.domain))], [projects]);
+  const visible = projects.filter((p) => domain === ALL || p.domain === domain);
 
   return (
     <>
@@ -47,27 +45,22 @@ export default function Projects() {
         <div className="wrap">
           <Heading eyebrow="Portefeuille" title="Projets stratégiques de digitalisation"
             sub="Identité, paiements, administration, mobilité : filtrez par domaine et ouvrez chaque fiche pour le détail. Par engagement de confidentialité, les noms des clients et des pays ne sont pas communiqués ; détails fournis sur demande." />
-          <ApiStatus loading={loading} error={error} />
-          {projects && (
-            <>
-              <div className="chips" role="group" aria-label="Filtrer les projets">
-                {domains.map((d) => (
-                  <button key={d} className="chip" aria-pressed={d === domain} onClick={() => setDomain(d)}>{d}</button>
-                ))}
-              </div>
-              <div className="grid">
-                {visible.map((p) => (
-                  <button key={p.id} className="proj" onClick={() => setSelected(p)}>
-                    <div className="pic" data-k={p.code} style={{ '--c1': p.colors[0], '--c2': p.colors[1] }} />
-                    <span className="tag">{p.domain}</span>
-                    <h3>{p.name}</h3>
-                    <p>{p.summary}</p>
-                    <span className="more">Ouvrir la fiche →</span>
-                  </button>
-                ))}
-              </div>
-            </>
-          )}
+          <div className="chips" role="group" aria-label="Filtrer les projets">
+            {domains.map((d) => (
+              <button key={d} className="chip" aria-pressed={d === domain} onClick={() => setDomain(d)}>{d}</button>
+            ))}
+          </div>
+          <div className="grid">
+            {visible.map((p) => (
+              <button key={p.id} className="proj" onClick={() => setSelected(p)}>
+                <div className="pic" data-k={p.code} style={{ '--c1': p.colors[0], '--c2': p.colors[1] }} />
+                <span className="tag">{p.domain}</span>
+                <h3>{p.name}</h3>
+                <p>{p.summary}</p>
+                <span className="more">Ouvrir la fiche →</span>
+              </button>
+            ))}
+          </div>
           <p className="note">Visuels d’illustration, sans capture d’un système en production. Ces projets relèvent du portefeuille de conception et de préparation de SDS ; leur état d’avancement et les références clients sont communiqués sur demande.</p>
           <div className="cta">
             <a className="btn" href={waLink(PORTFOLIO_MSG)}>Demander le portfolio</a>

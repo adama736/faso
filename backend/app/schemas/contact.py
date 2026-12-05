@@ -4,6 +4,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 RequestType = Literal["Informatique", "FinTech", "Partenariat", "Devis"]
+RequestStatus = Literal["nouveau", "en_cours", "traite"]
 
 
 class ContactRequestIn(BaseModel):
@@ -18,6 +19,18 @@ class ContactRequestOut(BaseModel):
 
     id: int
     created_at: datetime
+
+
+class ContactRequestAdminOut(ContactRequestOut):
+    full_name: str
+    organization: str | None
+    request_type: RequestType
+    message: str
+    status: RequestStatus
+
+
+class ContactStatusIn(BaseModel):
+    status: RequestStatus
 
 
 class ChatIn(BaseModel):
