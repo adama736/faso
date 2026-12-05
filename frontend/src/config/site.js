@@ -18,7 +18,6 @@ export const NAV_LINKS = [
   { href: '#approche', label: 'Méthode' },
   { href: '#technologies', label: 'Technologies' },
   { href: '#equipe', label: 'Équipe' },
-  { href: '#contact', label: 'Contact' },
 ];
 
 export const PORTFOLIO_MSG = 'Bonjour SDS, je souhaite recevoir votre portfolio de projets.';

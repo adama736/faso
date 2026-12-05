@@ -44,14 +44,16 @@ export default function Header() {
         <div className="wrap">
           <a className="brand" href="#top" aria-label="Sahel Digital Système, accueil">
             <Logo size={44} />
-            <span className="bt">Sahel Digital Système<small>Technologie · Finance · Innovation</small></span>
+            <span className="bt">Sahel Digital Système</span>
           </a>
           <nav className="links" aria-label="Navigation principale">{links}</nav>
           <a className="nav-cta" href="#contact">✉ <span>Contactez-nous</span></a>
           <div className="tools">
-            <button onClick={decreaseFont} aria-label="Réduire la taille du texte">A−</button>
-            <button onClick={increaseFont} aria-label="Augmenter la taille du texte">A+</button>
-            <button onClick={toggleTheme} aria-label="Changer de thème clair ou sombre">◐</button>
+            <div className="tool-group" role="group" aria-label="Affichage">
+              <button onClick={decreaseFont} aria-label="Réduire la taille du texte">A−</button>
+              <button onClick={increaseFont} aria-label="Augmenter la taille du texte">A+</button>
+              <button onClick={toggleTheme} aria-label="Changer de thème clair ou sombre">◐</button>
+            </div>
             <button className="burger" aria-label="Ouvrir le menu" aria-expanded={menuOpen} aria-controls="mob"
               onClick={() => setMenuOpen((o) => !o)}>{menuOpen ? '✕' : '☰'}</button>
           </div>
@@ -60,6 +62,7 @@ export default function Header() {
       <nav className={'mob' + (menuOpen ? ' open' : '')} id="mob" aria-label="Menu mobile"
         onClick={(e) => { if (e.target.closest('a')) setMenuOpen(false); }}>
         {links}
+        <a className="mob-cta" href="#contact">✉ Contactez-nous</a>
       </nav>
     </>
   );

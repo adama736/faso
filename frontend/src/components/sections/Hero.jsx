@@ -1,5 +1,4 @@
 import { useRef } from 'react';
-import { PORTFOLIO_MSG, waLink } from '../../config/site';
 import { TICKER_WORDS, ZONES } from '../../content/static';
 import { prefersReducedMotion } from '../../hooks/usePageEffects';
 import HeroNetwork from './HeroNetwork';
@@ -8,16 +7,6 @@ function HeroVisual() {
   return (
     <div className="hero-visual" aria-label="Illustration d’une interface de pilotage numérique SDS">
       <div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" />
-      <div className="visual-map" aria-hidden="true">
-        <svg viewBox="0 0 420 300" role="img" aria-label="Réseau numérique reliant plusieurs territoires africains">
-          <defs><linearGradient id="mapGlow" x1="0" x2="1"><stop offset="0" stopColor="#F0A53A" /><stop offset="1" stopColor="#37C7D0" /></linearGradient></defs>
-          <path d="M105 34 145 22 179 36 207 30 233 47 269 44 292 68 324 75 342 101 330 126 345 148 322 166 311 193 286 211 272 241 247 260 226 250 210 222 190 205 177 179 151 166 136 139 112 127 95 101 78 79Z" fill="#123D69" stroke="#8AB6D9" strokeWidth="2" opacity=".8" />
-          <path d="M112 87 164 112 215 103 265 133 304 106M164 112 188 172 242 198 304 106M215 103 242 198 282 177" fill="none" stroke="url(#mapGlow)" strokeWidth="2" strokeDasharray="4 6" opacity=".9" />
-          <g fill="#F0A53A"><circle cx="112" cy="87" r="5" /><circle cx="164" cy="112" r="5" /><circle cx="215" cy="103" r="5" /><circle cx="265" cy="133" r="5" /><circle cx="304" cy="106" r="5" /><circle cx="188" cy="172" r="4" /><circle cx="242" cy="198" r="4" /></g>
-          <g fill="none" stroke="#37C7D0" opacity=".5"><circle cx="112" cy="87" r="15" /><circle cx="265" cy="133" r="15" /><circle cx="304" cy="106" r="15" /></g>
-        </svg>
-        <span className="map-label">Un réseau, des solutions</span>
-      </div>
       <div className="dashboard">
         <div className="dash-top"><span className="dash-brand"><i /> SDS <small> DIGITAL SERVICES</small></span><span className="dash-dots">● ● ●</span></div>
         <div className="dash-body">
@@ -43,7 +32,6 @@ function HeroVisual() {
         <b>Solutions<br />digitales<br />&amp; financières</b><div className="phone-line" />
         <small>Connecter · Simplifier · Sécuriser</small>
       </div>
-      <div className="visual-caption"><span /> Technologie · Finance · Digitalisation</div>
     </div>
   );
 }
@@ -75,15 +63,18 @@ export default function Hero() {
           <div className="hero-copy">
             <div className="eyebrow">Ouagadougou · Bamako · Afrique</div>
             <h1>Le numérique et la finance, <em>construits pour le Sahel.</em></h1>
-            <p className="lead">SDS conçoit, développe, intègre et exploite des solutions informatiques et financières pour les administrations publiques, les banques, les établissements financiers, les entreprises et les organisations.</p>
+            <p className="lead">Nous concevons, intégrons et exploitons des solutions sécurisées pour les administrations, les institutions financières et les entreprises.</p>
             <div className="cta">
-              <a className="btn" href={waLink(PORTFOLIO_MSG)}>↗ Demander le portfolio</a>
-              <a className="btn ghost" href="#contact">▣ Prendre rendez-vous</a>
+              <a className="btn" href="#contact">Prendre rendez-vous</a>
+              <a className="btn ghost" href="#vitrine">Découvrir nos projets</a>
             </div>
-            <div className="zones-label">Zones d’intervention</div>
-            <ul className="zones" style={{ marginTop: '.6rem' }}>
-              {ZONES.map((z) => <li key={z.name} className={z.hq ? 'hq' : undefined}>{z.name}</li>)}
-            </ul>
+            <div className="zones-label" id="zones-label">Zones d’intervention</div>
+            {/* le conteneur masque le séparateur « · » placé en début de ligne quand la liste passe à la ligne */}
+            <div className="zones-line">
+              <ul aria-labelledby="zones-label">
+                {ZONES.map((z) => <li key={z.name} className={z.hq ? 'hq' : undefined}>{z.name}</li>)}
+              </ul>
+            </div>
           </div>
           <HeroVisual />
         </div>

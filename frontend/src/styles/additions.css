@@ -4,6 +4,38 @@
 .form-status.error{color:#B5382A}
 form .btn{justify-content:center}
 form .btn[disabled]{opacity:.6;cursor:wait}
+/* ---------- En-tête : outils d'affichage regroupés ---------- */
+.tools{align-items:center}
+.tool-group{display:flex;border:1px solid rgba(255,255,255,.28);border-radius:10px;overflow:hidden}
+.tool-group button{border:0;border-radius:0;min-width:2.2rem}
+.tool-group button+button{border-left:1px solid rgba(255,255,255,.18)}
+.tool-group button:hover,.tool-group button:focus-visible{background:rgba(255,255,255,.1);color:var(--accent)}
+.mob .mob-cta{margin-top:.8rem;border:0;border-radius:10px;background:#F0A53A;color:#0B1B33;text-align:center}
+
+/* ---------- Première section ---------- */
+/* Pays : une ligne de texte, séparés par « · », retour à la ligne propre */
+.zones-line{overflow:hidden;margin-top:.6rem}
+.zones-line ul{display:flex;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 0 -1.4rem;row-gap:.2rem}
+.zones-line li{position:relative;padding-left:1.4rem;white-space:nowrap;font-size:.95rem;color:#D5DFEC}
+.zones-line li::before{content:"·";position:absolute;left:.55rem;color:#F0A53A;font-weight:700}
+.zones-line li.hq{color:#FFC15B;font-weight:600}
+
+/* Visuel : tableau de bord à gauche, téléphone à côté sans le recouvrir */
+.hero-visual{min-height:330px}
+.hero .dashboard{left:0;top:50%;bottom:auto;width:calc(100% - 150px);max-width:470px;
+  transform:translateY(-50%) perspective(900px) rotateY(-6deg) rotateX(2deg)}
+.hero .phone-card{right:4px;top:50%;bottom:auto;transform:translateY(-38%) rotate(5deg)}
+@media(max-width:900px){
+  .hero-visual{min-height:300px}
+  .hero .dashboard{left:0;width:calc(100% - 140px)}
+  .hero .phone-card{right:6px}
+}
+@media(max-width:520px){
+  .hero-visual{min-height:300px;margin-top:.6rem}
+  .hero .dashboard{width:calc(100% - 104px);min-height:185px;transform:translateY(-50%) perspective(700px) rotateY(-4deg) rotateX(2deg)}
+  .hero .phone-card{right:4px}
+}
+
 /* Diaporama : une colonne par membre de la direction (2 par ligne sur mobile au-delà de 3) */
 .pf{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
 .pf.many{gap:.6rem}
