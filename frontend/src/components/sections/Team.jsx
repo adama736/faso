@@ -4,7 +4,7 @@ import Heading from '../common/Heading';
 
 function OrgNode({ m, top = false }) {
   return (
-    <div className={'org-node' + (top ? ' top' : '')} role="listitem">
+    <div className={'org-node' + (top ? ' top' : '')}>
       <img src={m.avatar_url} width="360" height="360" alt={`Portrait de ${m.full_name}, ${m.role}`} loading="lazy" />
       <b>{m.full_name}</b>
       <span>{m.role}</span>
@@ -25,7 +25,7 @@ export default function Team() {
           <p>Organigramme de l’équipe dirigeante</p>
         </div>
         {/* organigramme : 1er = Directeur Exécutif, 2e = Directeur Général, les suivants lui sont rattachés */}
-        <div className="org" role="list" aria-label="Organigramme de la direction">
+        <div className="org">
           {team[0] && <OrgNode m={team[0]} top />}
           {team[1] && <>
             <span className="org-link" aria-hidden="true" />

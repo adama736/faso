@@ -121,8 +121,10 @@ dialog::backdrop{background:rgba(5,10,20,.65)}
 .av{flex:none;width:3.4rem;height:3.4rem;border-radius:50%;display:grid;place-items:center;font:800 1.1rem var(--font-d);background:var(--hero);color:var(--accent)}
 .person b{display:block;font-family:var(--font-d)}
 .person span{color:var(--muted);font-size:.9rem}
-.partners{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-.partners span{background:var(--soft);border-radius:999px;padding:.35rem .9rem;font-size:.9rem}
+/* 9 partenaires : grille 3 × 3, 2 colonnes sur mobile (le dernier, seul, prend toute la ligne) */
+.partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:1rem;max-width:900px}
+@media(max-width:640px){.partners{grid-template-columns:repeat(2,minmax(0,1fr))}.partners span:last-child:nth-child(odd){grid-column:1/-1}}
+.partners span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:2.6rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;font-size:.9rem;font-weight:500}
 /* faq */
 details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.6rem}
 summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
@@ -155,7 +157,7 @@ footer a:hover{opacity:1;color:var(--accent)}
 .js .rv.pre{opacity:0;transform:translateY(18px)}
 .js .rv{transition:opacity .6s,transform .6s}
 /* améliorations */
-html{scroll-padding-top:4.5rem}
+html{scroll-padding-top:6.5rem}
 header.nav{backdrop-filter:blur(14px);background:color-mix(in srgb,var(--hero) 88%,transparent);transition:box-shadow .3s}header.nav.sc{box-shadow:0 10px 30px rgba(0,0,0,.28)}
 #pg{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--teal),var(--accent));z-index:45}
 .burger{display:none}@media(max-width:900px){.burger{display:inline-block}}
@@ -292,7 +294,7 @@ footer a.tel{display:inline-block}
 .cn{font-size:.72rem;color:var(--muted);padding:0 1rem .8rem;background:var(--surface)}
 .show{padding-block:4rem 1rem}
 .sh-head{margin-bottom:1.4rem}
-.sh-stage{display:grid}
+.sh-stage{display:grid;overflow:hidden;overflow:clip;border-radius:24px}
 .sl{grid-area:1/1;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:2.4rem;border-radius:24px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));--accent:#F0A53A;--accent-ink:#0B1B33;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .6s,transform .6s,visibility .6s;position:relative;overflow:hidden}
 .sl::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 16px),radial-gradient(500px 300px at 90% 0,rgba(240,165,58,.22),transparent 65%);pointer-events:none}
 .sl.on{opacity:1;visibility:visible;transform:none}
