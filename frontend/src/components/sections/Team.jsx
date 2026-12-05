@@ -1,4 +1,7 @@
 import { PARTNER_GROUPS } from '../../content/static';
+
+// Tous les partenaires à la suite, chacun avec l'icône et le nom de sa famille
+const PARTNERS = PARTNER_GROUPS.flatMap((g) => g.items.map((name) => ({ name, icon: g.icon, family: g.title })));
 import { useContent } from '../../hooks/useContent';
 import Heading from '../common/Heading';
 
@@ -42,16 +45,20 @@ export default function Team() {
           <h3>Partenaires institutionnels</h3>
           <p>Un écosystème de partenaires pour relier vos services à la banque, au mobile et au cloud.</p>
         </div>
-        <div className="tgrid partners">
-          {PARTNER_GROUPS.map((g) => (
-            <article className="tg" key={g.title}>
-              <div className="tgh">
-                <i aria-hidden="true">{g.icon}</i>
-                <div><h4>{g.title}</h4><p>{g.text}</p></div>
-              </div>
-              <div className="tech">{g.items.map((t) => <span key={t}>{t}</span>)}</div>
-            </article>
-          ))}
+        {/* bandeau défilant : la liste est doublée pour une boucle sans à-coup ; la copie est ignorée des lecteurs d'écran */}
+        <div className="pmarq">
+          <div className="pmarq-track">
+            {[0, 1].map((copy) => (
+              <ul className="pmarq-list" key={copy} aria-hidden={copy === 1 || undefined}>
+                {PARTNERS.map((p) => (
+                  <li className="pcard" key={p.name}>
+                    <i aria-hidden="true">{p.icon}</i>
+                    <span><b>{p.name}</b><small>{p.family}</small></span>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
         </div>
       </div>
     </section>

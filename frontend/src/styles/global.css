@@ -125,8 +125,19 @@ dialog::backdrop{background:rgba(5,10,20,.65)}
 .partners-head{margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid var(--line);text-align:center}
 .partners-head h3{font-family:var(--font-d);font-size:1.6rem;margin:0 0 .3rem}
 .partners-head p{margin:0 auto;max-width:64ch;color:var(--muted);text-wrap:balance}
-.tgh h4{margin:0;font:700 1.05rem/1.2 var(--font-d)}
-.partners .tech span{font-weight:600}
+/* bandeau défilant des partenaires (pause au survol) */
+.pmarq{margin-top:1.6rem;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.pmarq-track{display:flex;width:max-content;animation:pmarq 38s linear infinite}
+.pmarq:hover .pmarq-track,.pmarq:focus-within .pmarq-track{animation-play-state:paused}
+.pmarq-list{display:flex;gap:1rem;margin:0;padding:.6rem 1rem .6rem 0;list-style:none}
+.pcard{flex:none;display:flex;align-items:center;gap:.8rem;min-width:15rem;padding:.9rem 1.2rem .9rem .9rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 18px rgba(11,27,51,.06);transition:border-color .25s,transform .25s}
+.pcard:hover{border-color:var(--accent);transform:translateY(-3px)}
+.pcard i{flex:none;width:2.8rem;height:2.8rem;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:1.3rem;background:var(--soft);color:var(--accent)}
+.pcard b{display:block;font:700 1rem/1.2 var(--font-d);white-space:nowrap}
+.pcard small{display:block;margin-top:.2rem;font-size:.78rem;color:var(--muted);white-space:nowrap}
+@keyframes pmarq{to{transform:translateX(-50%)}}
+/* mouvement réduit : pas de défilement, les cartes passent à la ligne et la copie est masquée */
+@media(prefers-reduced-motion:reduce){.pmarq{-webkit-mask-image:none;mask-image:none}.pmarq-track{width:auto}.pmarq-list{flex-wrap:wrap;justify-content:center;padding-right:0}.pmarq-list[aria-hidden]{display:none}}
 /* faq */
 details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.6rem}
 summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
