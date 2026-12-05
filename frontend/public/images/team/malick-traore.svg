@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
-  <!-- Portrait provisoire : remplacer par une photo (malick-traore.jpg) -->
-  <rect width="400" height="500" fill="#132B4F"/>
-  <circle cx="200" cy="230" r="140" fill="none" stroke="#F0A53A" stroke-width="6"/>
-  <text x="200" y="262" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="96" fill="#F5F7FA">MT</text>
-</svg>

@@ -95,7 +95,7 @@ INSERT INTO team_members (full_name, role, photo_url, avatar_url, position) VALU
   ('Darame Bassekou', 'Chef Digital (CDO)',
      '/images/team/darame-bassekou.jpg', '/images/team/darame-bassekou-avatar.jpg', 4),
   ('Malick Traoré', 'Responsable des contrats et partenariats',
-     '/images/team/malick-traore.svg', '/images/team/malick-traore-avatar.svg', 5);
+     '/images/team/malick-traore.jpg', '/images/team/malick-traore-avatar.jpg', 5);
 
 -- ---------- FAQ ----------
 INSERT INTO faq_items (question, answer, position) VALUES

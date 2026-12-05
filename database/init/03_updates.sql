@@ -44,8 +44,12 @@ UPDATE team_members SET role = 'Chef Digital (CDO)'
  WHERE full_name = 'Darame Bassekou' AND role <> 'Chef Digital (CDO)';
 INSERT INTO team_members (full_name, role, photo_url, avatar_url, position)
 SELECT 'Malick Traoré', 'Responsable des contrats et partenariats',
-       '/images/team/malick-traore.svg', '/images/team/malick-traore-avatar.svg', 5
+       '/images/team/malick-traore.jpg', '/images/team/malick-traore-avatar.jpg', 5
  WHERE NOT EXISTS (SELECT 1 FROM team_members WHERE full_name = 'Malick Traoré');
+-- remplace le portrait provisoire (initiales) par la photo
+UPDATE team_members
+   SET photo_url = '/images/team/malick-traore.jpg', avatar_url = '/images/team/malick-traore-avatar.jpg'
+ WHERE full_name = 'Malick Traoré' AND photo_url = '/images/team/malick-traore.svg';
 
 -- Pays : ajout du Niger comme zone d'intervention
 INSERT INTO countries (name, description, is_headquarters, position)
