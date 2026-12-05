@@ -1,6 +1,8 @@
 // Client HTTP unique pour parler au backend FastAPI.
 
-const BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
+// En production : frontend/.env.production. En développement : /api (proxy Vite vers le backend local).
+// (L'ancienne variable VITE_API_URL n'est plus lue : elle pointait vers une adresse sans serveur.)
+const BASE_URL = (import.meta.env.VITE_SDS_API_URL || '/api').replace(/\/+$/, '');
 
 export class ApiError extends Error {
   constructor(status, detail) {

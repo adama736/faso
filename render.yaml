@@ -1,6 +1,13 @@
-# Déploiement Render en un clic : Dashboard → New → Blueprint → dépôt faso.
-# Crée la base PostgreSQL, l'API (remplie automatiquement au démarrage) et le site.
-# Si les noms ci-dessous sont déjà pris sur Render, adaptez VITE_API_URL et CORS_ORIGINS.
+# Déploiement Render : Dashboard → New → Blueprint → dépôt faso → Apply.
+# Crée la base PostgreSQL et le serveur Python (API), remplis automatiquement au démarrage.
+#
+# Le site lui-même (React) est déjà en ligne sur Render en « Static Site » :
+#   sahel-digital-site.onrender.com et sahel-digital.onrender.com
+#   Root Directory : frontend · Build : npm ci && npm run build · Publish : dist
+#   Règle de réécriture : /*  →  /index.html
+# Il trouve l'API grâce à frontend/.env.production (aucune variable à régler sur Render).
+#
+# Si le nom sahel-digital-api est déjà pris, adaptez frontend/.env.production.
 
 databases:
   - name: sds-db
@@ -10,7 +17,7 @@ databases:
 
 services:
   - type: web
-    name: sahel-digital
+    name: sahel-digital-api
     runtime: python
     plan: free
     rootDir: backend
@@ -25,24 +32,6 @@ services:
           name: sds-db
           property: connectionString
       - key: CORS_ORIGINS
-        value: https://sahel-digital-site.onrender.com
+        value: https://sahel-digital-site.onrender.com,https://sahel-digital.onrender.com
       - key: ADMIN_TOKEN
         generateValue: true   # visible dans Environment ; à saisir sur site/#/admin
-
-  - type: web
-    name: sahel-digital-site
-    runtime: static
-    rootDir: frontend
-    buildCommand: npm ci && npm run build
-    staticPublishPath: dist
-    envVars:
-      - key: VITE_API_URL
-        value: https://sahel-digital.onrender.com/api
-    headers:
-      - path: /assets/*
-        name: Cache-Control
-        value: public, max-age=31536000, immutable
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html

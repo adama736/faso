@@ -132,15 +132,18 @@ npm run dev                      # http://localhost:5173
 ```
 
 Build de production : `npm run build` (fichiers dans `frontend/dist/`).
-En production, définir `VITE_API_URL` (voir `frontend/.env.example`) et ajouter
-l'adresse du site dans `CORS_ORIGINS` côté backend.
+L'adresse de l'API en production est dans `frontend/.env.production` (`VITE_SDS_API_URL`) ;
+l'adresse du site doit figurer dans `CORS_ORIGINS` côté backend.
 
 ## Déploiement sur Render
 
-Le fichier `render.yaml` décrit toute l'infrastructure (base, API, site) :
-Dashboard Render → **New → Blueprint** → dépôt `faso`. La base est remplie
-automatiquement au premier démarrage de l'API ; le jeton d'administration est généré
-(visible dans *Environment* du service `sahel-digital`).
+- **Site** (Static Site, déjà en ligne) : `sahel-digital-site.onrender.com`
+  (copie identique : `sahel-digital.onrender.com`). Root `frontend`, build `npm ci && npm run build`,
+  publication `dist`, réécriture `/*` → `/index.html`.
+- **API + base** : `render.yaml` → Dashboard Render → **New → Blueprint** → dépôt `faso`.
+  Crée la base `sds-db` et le serveur Python `sahel-digital-api`. La base est remplie
+  automatiquement au premier démarrage ; le jeton d'administration est généré
+  (visible dans *Environment* du service `sahel-digital-api`).
 
 ## Modifier le contenu
 
