@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <!-- Portrait provisoire : remplacer par une photo (malick-traore-avatar.jpg) -->
+  <rect width="360" height="360" fill="#132B4F"/>
+  <circle cx="180" cy="180" r="150" fill="none" stroke="#F0A53A" stroke-width="6"/>
+  <text x="180" y="212" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="96" fill="#F5F7FA">MT</text>
+</svg>

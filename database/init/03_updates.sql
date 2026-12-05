@@ -35,6 +35,18 @@ SELECT 'Darame Bassekou', 'Chief Digital Officer (CDO)',
        '/images/team/darame-bassekou.jpg', '/images/team/darame-bassekou-avatar.jpg', 4
  WHERE NOT EXISTS (SELECT 1 FROM team_members WHERE full_name = 'Darame Bassekou');
 
+-- Direction : ordre et intitulés de l'organigramme, ajout de Malick Traoré
+UPDATE team_members SET position = 1 WHERE full_name = 'Bandé Hamadoum Yidi Gani' AND position <> 1;
+UPDATE team_members SET position = 2 WHERE full_name = 'Adama Coulibaly' AND position <> 2;
+UPDATE team_members SET role = 'Directeur Technique'
+ WHERE full_name = 'Sikirou Cherif' AND role <> 'Directeur Technique';
+UPDATE team_members SET role = 'Chef Digital (CDO)'
+ WHERE full_name = 'Darame Bassekou' AND role <> 'Chef Digital (CDO)';
+INSERT INTO team_members (full_name, role, photo_url, avatar_url, position)
+SELECT 'Malick Traoré', 'Responsable des contrats et partenariats',
+       '/images/team/malick-traore.svg', '/images/team/malick-traore-avatar.svg', 5
+ WHERE NOT EXISTS (SELECT 1 FROM team_members WHERE full_name = 'Malick Traoré');
+
 -- Pays : ajout du Niger comme zone d'intervention
 INSERT INTO countries (name, description, is_headquarters, position)
 VALUES ('Niger', 'Zone d’intervention. Positionnement sur demande.', FALSE, 7)

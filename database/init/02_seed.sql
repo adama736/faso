@@ -86,14 +86,16 @@ INSERT INTO countries (name, description, is_headquarters, position) VALUES
 
 -- ---------- Équipe de direction ----------
 INSERT INTO team_members (full_name, role, photo_url, avatar_url, position) VALUES
-  ('Adama Coulibaly', 'Directeur Général',
-     '/images/team/adama-coulibaly.jpg', '/images/team/adama-coulibaly-avatar.jpg', 1),
   ('Bandé Hamadoum Yidi Gani', 'Directeur Exécutif',
-     '/images/team/bande-hamadoum-yidi-gani.jpg', '/images/team/bande-hamadoum-yidi-gani-avatar.jpg', 2),
-  ('Sikirou Cherif', 'Directeur technique',
+     '/images/team/bande-hamadoum-yidi-gani.jpg', '/images/team/bande-hamadoum-yidi-gani-avatar.jpg', 1),
+  ('Adama Coulibaly', 'Directeur Général',
+     '/images/team/adama-coulibaly.jpg', '/images/team/adama-coulibaly-avatar.jpg', 2),
+  ('Sikirou Cherif', 'Directeur Technique',
      '/images/team/sikirou-cherif.jpg', '/images/team/sikirou-cherif-avatar.jpg', 3),
-  ('Darame Bassekou', 'Chief Digital Officer (CDO)',
-     '/images/team/darame-bassekou.jpg', '/images/team/darame-bassekou-avatar.jpg', 4);
+  ('Darame Bassekou', 'Chef Digital (CDO)',
+     '/images/team/darame-bassekou.jpg', '/images/team/darame-bassekou-avatar.jpg', 4),
+  ('Malick Traoré', 'Responsable des contrats et partenariats',
+     '/images/team/malick-traore.svg', '/images/team/malick-traore-avatar.svg', 5);
 
 -- ---------- FAQ ----------
 INSERT INTO faq_items (question, answer, position) VALUES

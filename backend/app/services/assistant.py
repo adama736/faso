@@ -24,9 +24,9 @@ _RULES: list[tuple[re.Pattern[str], str]] = [
      "SDS Technologies propose conseil et audit, développement web, mobile, SaaS et API, cloud et DevOps "
      "(Docker, Kubernetes, CI/CD), cybersécurité, data, BI et IA générative, ainsi que maintenance et support."),
     (re.compile(r"[ée]quipe|direction|directeur|dirigeant|ing[ée]nieur|cdo|qui ", re.I),
-     "SDS compte 20 ingénieurs, chacun avec une spécialité. La direction : Adama Coulibaly (Directeur Général), "
-     "Bandé Hamadoum Yidi Gani (Directeur Exécutif), Sikirou Cherif (Directeur technique) "
-     "et Darame Bassekou (Chief Digital Officer, CDO)."),
+     "SDS compte 20 ingénieurs, chacun avec une spécialité. La direction : Bandé Hamadoum Yidi Gani (Directeur Exécutif), "
+     "Adama Coulibaly (Directeur Général), Sikirou Cherif (Directeur Technique), "
+     "Darame Bassekou (Chef Digital, CDO) et Malick Traoré (Responsable des contrats et partenariats)."),
     (re.compile(r"m[ée]thode|[ée]tape|d[ée]marche|comment travaill", re.I),
      "Cinq étapes, validées avec l’institution : cadrage, conception, développement, déploiement, exploitation."),
     (re.compile(r"pays|international|afrique|ivoire|cap-vert|comores|mozambique|niger|mali|burkina", re.I),

@@ -71,14 +71,17 @@ export const FALLBACK = {
   ],
 
   team: [
-    { id: 1, full_name: 'Adama Coulibaly', role: 'Directeur Général',
-      photo_url: '/images/team/adama-coulibaly.jpg', avatar_url: '/images/team/adama-coulibaly-avatar.jpg' },
+    // ordre de l'organigramme de direction
     { id: 2, full_name: 'Bandé Hamadoum Yidi Gani', role: 'Directeur Exécutif',
       photo_url: '/images/team/bande-hamadoum-yidi-gani.jpg', avatar_url: '/images/team/bande-hamadoum-yidi-gani-avatar.jpg' },
-    { id: 3, full_name: 'Sikirou Cherif', role: 'Directeur technique',
+    { id: 1, full_name: 'Adama Coulibaly', role: 'Directeur Général',
+      photo_url: '/images/team/adama-coulibaly.jpg', avatar_url: '/images/team/adama-coulibaly-avatar.jpg' },
+    { id: 3, full_name: 'Sikirou Cherif', role: 'Directeur Technique',
       photo_url: '/images/team/sikirou-cherif.jpg', avatar_url: '/images/team/sikirou-cherif-avatar.jpg' },
-    { id: 4, full_name: 'Darame Bassekou', role: 'Chief Digital Officer (CDO)',
+    { id: 4, full_name: 'Darame Bassekou', role: 'Chef Digital (CDO)',
       photo_url: '/images/team/darame-bassekou.jpg', avatar_url: '/images/team/darame-bassekou-avatar.jpg' },
+    { id: 5, full_name: 'Malick Traoré', role: 'Responsable des contrats et partenariats',
+      photo_url: '/images/team/malick-traore.svg', avatar_url: '/images/team/malick-traore-avatar.svg' },
   ],
 
   faq: [
