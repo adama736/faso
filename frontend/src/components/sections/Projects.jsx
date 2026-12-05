@@ -67,7 +67,7 @@ export default function Projects() {
           <div className="mini offers">
             {EUROPE_OFFERS.map((o) => (
               <div className="card" key={o.title}>
-                <span className="tag">Offre · Europe</span>
+                <span className="tag">Offre</span>
                 <h3>{o.title}</h3>
                 <p>{o.text}</p>
                 <div><a className="btn small" href="#contact">Prendre rendez-vous</a></div>
