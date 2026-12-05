@@ -35,4 +35,9 @@ SELECT 'Darame Bassekou', 'Chief Digital Officer (CDO)',
        '/images/team/darame-bassekou.jpg', '/images/team/darame-bassekou-avatar.jpg', 4
  WHERE NOT EXISTS (SELECT 1 FROM team_members WHERE full_name = 'Darame Bassekou');
 
+-- Pays : ajout du Niger comme zone d'intervention
+INSERT INTO countries (name, description, is_headquarters, position)
+VALUES ('Niger', 'Zone d’intervention. Positionnement sur demande.', FALSE, 7)
+ON CONFLICT (name) DO NOTHING;
+
 COMMIT;

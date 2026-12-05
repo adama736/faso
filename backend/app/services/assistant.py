@@ -29,9 +29,9 @@ _RULES: list[tuple[re.Pattern[str], str]] = [
      "et Darame Bassekou (Chief Digital Officer, CDO)."),
     (re.compile(r"m[ée]thode|[ée]tape|d[ée]marche|comment travaill", re.I),
      "Cinq étapes, validées avec l’institution : cadrage, conception, développement, déploiement, exploitation."),
-    (re.compile(r"pays|international|afrique|ivoire|cap-vert|comores|mozambique|mali|burkina", re.I),
+    (re.compile(r"pays|international|afrique|ivoire|cap-vert|comores|mozambique|niger|mali|burkina", re.I),
      "SDS est implantée au Burkina Faso (Ouagadougou) et au Mali (Bamako). Zones d’intervention : "
-     "Côte d’Ivoire, Cap-Vert, Comores et Mozambique."),
+     "Côte d’Ivoire, Niger, Cap-Vert, Comores et Mozambique."),
     (re.compile(r"service|expertise|offre|propos|faites|domaine|division|sds", re.I),
      "SDS a deux divisions : SDS Technologies (conseil, développement, cloud, cybersécurité, data et IA) et "
      "SDS FinTech (paiements, portefeuilles, Mobile Money, multidevises, conformité). Elle sert les "

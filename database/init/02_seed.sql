@@ -81,7 +81,8 @@ INSERT INTO countries (name, description, is_headquarters, position) VALUES
   ('Côte d’Ivoire', 'Zone d’intervention. Positionnement sur le numérique public et les paiements, sur demande.', FALSE, 3),
   ('Cap-Vert',      'Zone d’intervention. Positionnement sur demande.', FALSE, 4),
   ('Comores',       'Zone d’intervention. Positionnement sur demande.', FALSE, 5),
-  ('Mozambique',    'Zone d’intervention. Positionnement sur demande.', FALSE, 6);
+  ('Mozambique',    'Zone d’intervention. Positionnement sur demande.', FALSE, 6),
+  ('Niger',         'Zone d’intervention. Positionnement sur demande.', FALSE, 7);
 
 -- ---------- Équipe de direction ----------
 INSERT INTO team_members (full_name, role, photo_url, avatar_url, position) VALUES

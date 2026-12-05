@@ -67,6 +67,7 @@ export const FALLBACK = {
     { id: 4, name: 'Cap-Vert', description: 'Zone d’intervention. Positionnement sur demande.', is_headquarters: false },
     { id: 5, name: 'Comores', description: 'Zone d’intervention. Positionnement sur demande.', is_headquarters: false },
     { id: 6, name: 'Mozambique', description: 'Zone d’intervention. Positionnement sur demande.', is_headquarters: false },
+    { id: 7, name: 'Niger', description: 'Zone d’intervention. Positionnement sur demande.', is_headquarters: false },
   ],
 
   team: [
