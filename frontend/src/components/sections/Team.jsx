@@ -5,12 +5,22 @@ const PARTNERS = PARTNER_GROUPS.flatMap((g) => g.items.map((name) => ({ name, ic
 import { useContent } from '../../hooks/useContent';
 import Heading from '../common/Heading';
 
-function OrgNode({ m, top = false }) {
+// « Chief Technology Officer (CTO) » → intitulé + sigle affiché à part
+const splitRole = (role) => {
+  const m = role.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+  return m ? { title: m[1], code: m[2] } : { title: role, code: null };
+};
+
+function OrgNode({ m, level = 'kid' }) {
+  const { title, code } = splitRole(m.role);
   return (
-    <div className={'org-node' + (top ? ' top' : '')}>
-      <img src={m.avatar_url} width="360" height="360" alt={`Portrait de ${m.full_name}, ${m.role}`} loading="lazy" />
+    <div className={'org-node ' + level}>
+      <div className="org-ph">
+        <img src={m.avatar_url} width="360" height="360" alt={`Portrait de ${m.full_name}, ${m.role}`} loading="lazy" />
+        {code && <em className="org-code">{code}</em>}
+      </div>
       <b>{m.full_name}</b>
-      <span>{m.role}</span>
+      <span className="org-role">{title}</span>
     </div>
   );
 }
@@ -29,10 +39,10 @@ export default function Team() {
         </div>
         {/* organigramme : 1er = Directeur Exécutif, 2e = Directeur Général, les suivants lui sont rattachés */}
         <div className="org">
-          {team[0] && <OrgNode m={team[0]} top />}
+          {team[0] && <OrgNode m={team[0]} level="top" />}
           {team[1] && <>
             <span className="org-link" aria-hidden="true" />
-            <OrgNode m={team[1]} />
+            <OrgNode m={team[1]} level="lead" />
           </>}
           {team.length > 2 && <>
             <span className="org-link" aria-hidden="true" />

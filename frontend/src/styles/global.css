@@ -280,13 +280,22 @@ footer a.tel{display:inline-block}
 .org-head p{margin:0;color:var(--muted)}
 .org{--org-c:color-mix(in srgb,var(--muted) 45%,var(--line));--org-gap:1.6rem;display:flex;flex-direction:column;align-items:center}
 .org-link{width:2px;height:var(--org-gap);background:var(--org-c)}
-.org-node{width:15rem;max-width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.25rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1rem 1.1rem;transition:transform .3s,box-shadow .3s}
-.org-node:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,27,51,.14)}
-.org-node.top{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 14%,transparent)}
-.org-node img{width:4.8rem;height:4.8rem;border-radius:50%;object-fit:cover;object-position:50% 22%;border:3px solid var(--accent);padding:2px;background:var(--surface);margin-bottom:.55rem}
-.org-node.top img{width:5.4rem;height:5.4rem}
-.org-node b{font-family:var(--font-d);font-size:1rem;line-height:1.25}
-.org-node span{color:var(--muted);font-size:.86rem;line-height:1.35}
+/* cartes : barre de couleur en haut, portrait cerclé, poste en petites capitales, sigle en pastille */
+.org-node{width:15rem;max-width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.2rem;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.5rem 1rem 1.25rem;box-shadow:inset 0 3px 0 var(--accent),0 10px 28px rgba(11,27,51,.06);transition:transform .3s,box-shadow .3s}
+.org-node:hover{transform:translateY(-4px);box-shadow:inset 0 3px 0 var(--accent),0 20px 44px rgba(11,27,51,.16)}
+.org-ph{position:relative;margin-bottom:.75rem}
+.org-node img{display:block;width:5rem;height:5rem;border-radius:50%;object-fit:cover;object-position:50% 22%;border:3px solid var(--surface);box-shadow:0 0 0 2px var(--accent),0 8px 20px rgba(11,27,51,.18)}
+.org-code{position:absolute;right:-.9rem;bottom:-.25rem;padding:.12rem .5rem;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:700 .66rem/1.3 var(--font-b);font-style:normal;letter-spacing:.06em;border:2px solid var(--surface)}
+.org-node b{font:700 1.02rem/1.25 var(--font-d);letter-spacing:-.01em}
+.org-role{color:var(--accent);font:700 .7rem/1.4 var(--font-b);letter-spacing:.09em;text-transform:uppercase;text-wrap:balance}
+/* Directeur Exécutif : carte bleu nuit mise en avant */
+.org-node.top{width:17.5rem;background:linear-gradient(160deg,#0B1B33,#173a66);color:#F5F7FA;border-color:rgba(240,165,58,.5);box-shadow:0 18px 44px rgba(11,27,51,.28);--accent:#F0A53A;--accent-ink:#0B1B33;--surface:#0B1B33}
+.org-node.top:hover{box-shadow:0 24px 54px rgba(11,27,51,.34)}
+.org-node.top img{width:6rem;height:6rem}
+.org-node.top b{font-size:1.12rem}
+/* Directeur Général : bordure dorée */
+.org-node.lead{width:16.5rem;border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.org-node.lead img{width:5.5rem;height:5.5rem}
 .org-kids{display:flex;justify-content:center;gap:1.2rem;padding-top:var(--org-gap)}
 .org-kids{width:100%}
 .org-kids>.org-node{position:relative;flex:1 1 0;width:auto;min-width:0;max-width:15rem}
@@ -296,17 +305,19 @@ footer a.tel{display:inline-block}
 .org-kids>.org-node:last-child::after{right:50%}
 .org-kids>.org-node:only-child::after{display:none}
 .org-kids>.org-node:hover{transform:none}
-/* plus de 5 responsables, ou tablette et mobile : ils forment un groupe encadré (pas une chaîne verticale) */
-.org-kids.group{flex-wrap:wrap;gap:.8rem;padding:.9rem;border:2px dashed var(--org-c);border-radius:20px;background:color-mix(in srgb,var(--surface) 40%,transparent);max-width:56rem}
-.org-kids.group>.org-node{flex:0 1 calc(33.333% - .55rem);max-width:none}
+/* plus de 5 responsables, ou tablette et mobile : panneau « Comité de direction » (pas une chaîne verticale) */
+.org-kids.group{position:relative;flex-wrap:wrap;gap:1rem;padding:2rem 1.1rem 1.1rem;border:1px solid var(--line);border-radius:26px;background:color-mix(in srgb,var(--soft) 75%,transparent);max-width:58rem}
+.org-kids.group::before{content:"Comité de direction";position:absolute;top:0;left:50%;translate:-50% -50%;padding:.3rem .9rem;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font:700 .68rem/1.3 var(--font-b);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.org-kids.group>.org-node{flex:0 1 calc(33.333% - .67rem);max-width:none}
 .org-kids.group>.org-node::before,.org-kids.group>.org-node::after{display:none}
 @media(max-width:960px){
-  .org-kids{flex-wrap:wrap;gap:.8rem;padding:.9rem;border:2px dashed var(--org-c);border-radius:20px;background:color-mix(in srgb,var(--surface) 40%,transparent)}
-  .org-kids>.org-node{flex:0 1 calc(33.333% - .55rem);max-width:none;padding:1rem .7rem}
+  .org-kids{position:relative;flex-wrap:wrap;gap:.8rem;padding:1.9rem .8rem .8rem;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--soft) 75%,transparent)}
+  .org-kids::before{content:"Comité de direction";position:absolute;top:0;left:50%;translate:-50% -50%;padding:.3rem .9rem;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font:700 .66rem/1.3 var(--font-b);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+  .org-kids>.org-node{flex:0 1 calc(33.333% - .55rem);max-width:none;padding:1.2rem .6rem 1rem}
   .org-kids>.org-node::before,.org-kids>.org-node::after{display:none}
-  .org-kids>.org-node img{width:3.9rem;height:3.9rem}
+  .org-kids>.org-node img{width:4.2rem;height:4.2rem}
 }
-@media(max-width:600px){.org-kids>.org-node{flex-basis:calc(50% - .4rem)}.org-kids>.org-node b{font-size:.92rem}.org-kids>.org-node span{font-size:.8rem}}
+@media(max-width:600px){.org-kids,.org-kids.group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.org-kids>.org-node{width:auto}.org-kids>.org-node b{font-size:.92rem}.org-role{font-size:.64rem;letter-spacing:.07em}}
 .av.ph{width:4.6rem;height:4.6rem;padding:0;overflow:hidden;border:2px solid var(--accent);background:var(--soft)}.av.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
 /* diaporama */
 /* assistant */
