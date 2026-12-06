@@ -78,6 +78,8 @@ export const FALLBACK = {
       photo_url: '/images/team/adama-coulibaly.jpg', avatar_url: '/images/team/adama-coulibaly-avatar.jpg' },
     { id: 3, full_name: 'Sikirou Cherif', role: 'Directeur Technique',
       photo_url: '/images/team/sikirou-cherif.jpg', avatar_url: '/images/team/sikirou-cherif-avatar.jpg' },
+    { id: 6, full_name: 'Idie Ammine Ouedraogo', role: 'Chief Technology Officer (CTO)',
+      photo_url: '/images/team/idie-ammine-ouedraogo.jpg', avatar_url: '/images/team/idie-ammine-ouedraogo-avatar.jpg' },
     { id: 4, full_name: 'Darame Bassekou', role: 'Chef Digital (CDO)',
       photo_url: '/images/team/darame-bassekou.jpg', avatar_url: '/images/team/darame-bassekou-avatar.jpg' },
     { id: 5, full_name: 'Malick Traoré', role: 'Responsable des contrats et partenariats',

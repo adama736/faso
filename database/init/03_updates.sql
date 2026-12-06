@@ -51,6 +51,14 @@ UPDATE team_members
    SET photo_url = '/images/team/malick-traore.jpg', avatar_url = '/images/team/malick-traore-avatar.jpg'
  WHERE full_name = 'Malick Traoré' AND photo_url = '/images/team/malick-traore.svg';
 
+-- Direction : ajout d'Idie Ammine Ouedraogo (CTO) à côté du Directeur Technique
+INSERT INTO team_members (full_name, role, photo_url, avatar_url, position)
+SELECT 'Idie Ammine Ouedraogo', 'Chief Technology Officer (CTO)',
+       '/images/team/idie-ammine-ouedraogo.jpg', '/images/team/idie-ammine-ouedraogo-avatar.jpg', 4
+ WHERE NOT EXISTS (SELECT 1 FROM team_members WHERE full_name = 'Idie Ammine Ouedraogo');
+UPDATE team_members SET position = 5 WHERE full_name = 'Darame Bassekou' AND position <> 5;
+UPDATE team_members SET position = 6 WHERE full_name = 'Malick Traoré' AND position <> 6;
+
 -- Pays : ajout du Niger comme zone d'intervention
 INSERT INTO countries (name, description, is_headquarters, position)
 VALUES ('Niger', 'Zone d’intervention. Positionnement sur demande.', FALSE, 7)

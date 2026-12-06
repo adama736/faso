@@ -26,7 +26,7 @@ _RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"[ée]quipe|direction|directeur|dirigeant|ing[ée]nieur|cdo|qui ", re.I),
      "SDS compte 20 ingénieurs, chacun avec une spécialité. La direction : Bandé Hamadoum Yidi Gani (Directeur Exécutif), "
      "Adama Coulibaly (Directeur Général), Sikirou Cherif (Directeur Technique), "
-     "Darame Bassekou (Chef Digital, CDO) et Malick Traoré (Responsable des contrats et partenariats)."),
+     "Idie Ammine Ouedraogo (Chief Technology Officer, CTO), Darame Bassekou (Chef Digital, CDO) et Malick Traoré (Responsable des contrats et partenariats)."),
     (re.compile(r"m[ée]thode|[ée]tape|d[ée]marche|comment travaill", re.I),
      "Cinq étapes, validées avec l’institution : cadrage, conception, développement, déploiement, exploitation."),
     (re.compile(r"pays|international|afrique|ivoire|cap-vert|comores|mozambique|niger|mali|burkina", re.I),
