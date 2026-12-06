@@ -14,17 +14,24 @@ const ICONS = {
 // Couleurs des drapeaux nationaux
 const COUNTRIES = [
   { name: 'Côte d’Ivoire', colors: ['#F77F00', '#009E60'], apps: [
-    { name: 'Dabaly Express', icon: 'truck', text: 'Livraison et services express' },
-    { name: 'Ivoire Boutik', icon: 'bag', text: 'Marketplace de produits ivoiriens et africains' },
+    { name: 'Dabaly Express', icon: 'truck', tag: 'Livraison', logo: '/images/apps/dabaly-express.png',
+      text: 'Plateforme de livraison et de services express en Côte d’Ivoire.' },
+    { name: 'Ivoire Boutik', icon: 'bag', tag: 'E-commerce', logo: '/images/apps/ivoire-boutik.png',
+      text: 'Marketplace dédiée aux produits ivoiriens et africains.' },
   ] },
   { name: 'Cap-Vert', colors: ['#003893', '#CF2027'], apps: [
-    { name: 'KrioluPay', icon: 'wallet', text: 'Paiement digital et transfert d’argent' },
-    { name: 'IlhaMarket', icon: 'cart', text: 'E-commerce et services digitaux' },
+    { name: 'KrioluPay', icon: 'wallet', tag: 'Fintech', logo: '/images/apps/kriolupay.png',
+      text: 'Paiement digital, transfert d’argent et paiement de services.' },
+    { name: 'IlhaMarket', icon: 'cart', tag: 'E-commerce', logo: '/images/apps/ilhamarket.png',
+      text: 'Commerce en ligne et services digitaux pour entreprises et particuliers.' },
   ] },
   { name: 'Guinée-Bissau', colors: ['#CE1126', '#009E49'], apps: [
-    { name: 'e-Admin GB', icon: 'building', text: 'Digitalisation des services administratifs' },
-    { name: 'IdentiGB', icon: 'id', text: 'Identité numérique des citoyens' },
-    { name: 'BissauMarket', icon: 'store', text: 'Commerce en ligne pour les entreprises locales' },
+    { name: 'e-Admin GB', icon: 'building', tag: 'Services publics', logo: '/images/apps/e-admin-gb.png',
+      text: 'Digitalisation des services administratifs publics.' },
+    { name: 'IdentiGB', icon: 'id', tag: 'Identité numérique', logo: '/images/apps/identigb.png',
+      text: 'Identification numérique et gestion de l’identité citoyenne.' },
+    { name: 'BissauMarket', icon: 'store', tag: 'E-commerce', logo: '/images/apps/bissaumarket.png',
+      text: 'Commerce en ligne et mise en relation des entreprises locales.' },
   ] },
 ];
 
@@ -62,7 +69,10 @@ export default function Apps() {
               <ul className="pmarq-list" key={copy} aria-hidden={copy === 1 || undefined}>
                 {APPS.map((a) => (
                   <li className="app-card" key={a.name} style={{ '--c1': a.colors[0], '--c2': a.colors[1] }}>
-                    <AppLogo icon={a.icon} colors={a.colors} logo={a.logo} name={a.name} />
+                    <div className="app-top">
+                      <AppLogo icon={a.icon} colors={a.colors} logo={a.logo} name={a.name} />
+                      {a.tag && <span className="app-tag">{a.tag}</span>}
+                    </div>
                     <b>{a.name}</b>
                     <span className="app-text">{a.text}</span>
                     <span className="app-where"><span className="app-flag" aria-hidden="true" />{a.country}</span>
