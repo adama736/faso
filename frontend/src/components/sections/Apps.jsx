@@ -28,7 +28,13 @@ const COUNTRIES = [
   ] },
 ];
 
-function AppLogo({ icon, colors }) {
+// Pour mettre le vrai logo d'une application : déposer l'image dans
+// public/images/apps/ et renseigner « logo » (ex. logo: '/images/apps/kriolupay.png').
+// Sans logo, un pictogramme aux couleurs du pays est affiché.
+const APPS = COUNTRIES.flatMap((c) => c.apps.map((a) => ({ ...a, country: c.name, colors: c.colors })));
+
+function AppLogo({ icon, colors, logo, name }) {
+  if (logo) return <img className="app-logo img" src={logo} alt={`Logo ${name}`} loading="lazy" />;
   return (
     <svg className="app-logo" viewBox="0 0 64 64" aria-hidden="true">
       <defs>
@@ -50,20 +56,21 @@ export default function Apps() {
       <div className="wrap">
         <Heading eyebrow="Références" title="Ils nous font confiance"
           sub="Des solutions de paiement, de commerce en ligne et de services publics conçues par SDS, pays par pays." />
-        <div className="apps">
-          {COUNTRIES.map((c) => (
-            <article className="app-country" key={c.name} style={{ '--c1': c.colors[0], '--c2': c.colors[1] }}>
-              <h3><span className="app-flag" aria-hidden="true" />{c.name}</h3>
-              <ul>
-                {c.apps.map((a) => (
-                  <li key={a.name}>
-                    <AppLogo icon={a.icon} colors={c.colors} />
-                    <div><b>{a.name}</b><span>{a.text}</span></div>
+        <div className="pmarq amarq">
+          <div className="pmarq-track">
+            {[0, 1].map((copy) => (
+              <ul className="pmarq-list" key={copy} aria-hidden={copy === 1 || undefined}>
+                {APPS.map((a) => (
+                  <li className="app-card" key={a.name} style={{ '--c1': a.colors[0], '--c2': a.colors[1] }}>
+                    <AppLogo icon={a.icon} colors={a.colors} logo={a.logo} name={a.name} />
+                    <b>{a.name}</b>
+                    <span className="app-text">{a.text}</span>
+                    <span className="app-where"><span className="app-flag" aria-hidden="true" />{a.country}</span>
                   </li>
                 ))}
               </ul>
-            </article>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
