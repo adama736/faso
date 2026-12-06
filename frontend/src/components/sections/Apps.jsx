@@ -8,11 +8,16 @@ const ICONS = {
   cart: <><path d="M3 4h2.5l2.2 10.5h10.6L20.5 8H6.6" /><circle cx="9.5" cy="18.5" r="1.6" /><circle cx="16.5" cy="18.5" r="1.6" /></>,
   building: <><path d="M3 20h18" /><path d="M4 10h16L12 4z" /><path d="M7 10v8M12 10v8M17 10v8" /></>,
   id: <><rect x="3" y="5" width="18" height="14" rx="2.5" /><circle cx="9" cy="11" r="2.2" /><path d="M5.8 16.2a3.4 3.4 0 0 1 6.4 0" /><path d="M14.5 10h4M14.5 13.5h3" /></>,
+  monitor: <><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M9 20h6M12 16v4" /></>,
   store: <><path d="M4 9l1.5-5h13L20 9" /><path d="M4 9h16a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 9z" /><path d="M5.5 12v8h13v-8" /><path d="M10 20v-4.5h4V20" /></>,
 };
 
 // Couleurs des drapeaux nationaux
 const COUNTRIES = [
+  { name: 'Burkina Faso', colors: ['#EF2B2D', '#009E49'], apps: [
+    { name: 'Ministère de la Guerre et de la Défense patriotique', icon: 'monitor', tag: 'Prestation réalisée',
+      text: 'Fourniture d’équipements informatiques (IT).' },
+  ] },
   { name: 'Côte d’Ivoire', colors: ['#F77F00', '#009E60'], apps: [
     { name: 'Dabaly Express', icon: 'truck', tag: 'Livraison', logo: '/images/apps/dabaly-express.png',
       text: 'Plateforme de livraison et de services express en Côte d’Ivoire.' },
@@ -62,7 +67,7 @@ export default function Apps() {
     <section id="applications">
       <div className="wrap">
         <Heading eyebrow="Références" title="Ils nous font confiance"
-          sub="Des solutions de paiement, de commerce en ligne et de services publics conçues par SDS, pays par pays." />
+          sub="Institutions et applications pour lesquelles SDS a réalisé des prestations, pays par pays." />
         <div className="pmarq amarq">
           <div className="pmarq-track">
             {[0, 1].map((copy) => (

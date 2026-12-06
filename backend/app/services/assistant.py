@@ -12,8 +12,9 @@ _RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"t[ée]l[ée]phone|num[ée]ro|appel|joindre|contact|bureau|adresse|mail|whatsapp|ouagadougou|bamako", re.I),
      "Ouagadougou : +226 70 26 46 70 ou +226 76 24 52 72.\nBamako : +223 73 00 88 82.\n"
      "Vous pouvez aussi écrire sur WhatsApp au +226 70 26 46 70."),
-    (re.compile(r"(vos|les|quelles?) applications|applications? par pays|confiance|\bclients?\b|dabaly|boutik|kriolu|ilha|e-?admin|identigb|bissau", re.I),
-     "Applications conçues par SDS : en Côte d’Ivoire, Dabaly Express (livraison) et Ivoire Boutik (e-commerce) ; "
+    (re.compile(r"(vos|les|quelles?) applications|applications? par pays|confiance|\bclients?\b|minist[èe]re|d[ée]fense|dabaly|boutik|kriolu|ilha|e-?admin|identigb|bissau", re.I),
+     "Au Burkina Faso, SDS a fourni des équipements informatiques au Ministère de la Guerre et de la Défense "
+     "patriotique. Applications conçues par SDS : en Côte d’Ivoire, Dabaly Express (livraison) et Ivoire Boutik (e-commerce) ; "
      "au Cap-Vert, KrioluPay (paiement digital) et IlhaMarket (e-commerce) ; en Guinée-Bissau, e-Admin GB "
      "(services administratifs), IdentiGB (identité numérique) et BissauMarket (commerce en ligne)."),
     (re.compile(r"projet|r[ée]alisation|portfolio|r[ée]f[ée]rence|diaspora|consulaire|mission|mobilit", re.I),
