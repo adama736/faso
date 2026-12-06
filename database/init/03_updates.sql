@@ -59,6 +59,12 @@ SELECT 'Idie Ammine Ouedraogo', 'Chief Technology Officer (CTO)',
 UPDATE team_members SET position = 5 WHERE full_name = 'Darame Bassekou' AND position <> 5;
 UPDATE team_members SET position = 6 WHERE full_name = 'Malick Traoré' AND position <> 6;
 
+-- Direction : ajout de Warda Mounezero (Lead Software Engineer)
+INSERT INTO team_members (full_name, role, photo_url, avatar_url, position)
+SELECT 'Warda Mounezero', 'Lead Software Engineer',
+       '/images/team/warda-mounezero.jpg', '/images/team/warda-mounezero-avatar.jpg', 7
+ WHERE NOT EXISTS (SELECT 1 FROM team_members WHERE full_name = 'Warda Mounezero');
+
 -- Pays : ajout du Niger comme zone d'intervention
 INSERT INTO countries (name, description, is_headquarters, position)
 VALUES ('Niger', 'Zone d’intervention. Positionnement sur demande.', FALSE, 7)
