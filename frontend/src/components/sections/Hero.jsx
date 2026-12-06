@@ -4,39 +4,7 @@ import { useContent } from '../../hooks/useContent';
 import { prefersReducedMotion } from '../../hooks/usePageEffects';
 import { REFERENCE_COUNT } from './Apps';
 import HeroNetwork from './HeroNetwork';
-
-function HeroVisual() {
-  return (
-    <div className="hero-visual" aria-label="Illustration d’une interface de pilotage numérique SDS">
-      <div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" />
-      <div className="dashboard">
-        <div className="dash-top"><span className="dash-brand"><i /> SDS <small> DIGITAL SERVICES</small></span><span className="dash-dots">● ● ●</span></div>
-        <div className="dash-body">
-          <aside className="dash-side"><b>◈</b><i /><i /><i /><i /></aside>
-          <div className="dash-main">
-            <div className="dash-heading"><span>Vue de pilotage</span><small>APERÇU D’INTERFACE</small></div>
-            <div className="dash-cards">
-              <div><small>Services numériques</small><b>●</b><span>Plateformes</span></div>
-              <div><small>Interopérabilité</small><b>↔</b><span>API &amp; intégrations</span></div>
-              <div><small>Protection</small><b>✓</b><span>Sécurité</span></div>
-            </div>
-            <div className="dash-chart">
-              <div className="chart-title">Activité des services <span>•••</span></div>
-              <div className="chart-bars">
-                {[34, 52, 43, 72, 61, 88, 76, 96].map((h, i) => <i key={i} style={{ height: h + '%' }} />)}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="phone-card">
-        <div className="phone-notch" /><div className="phone-logo">SDS<span>✦</span></div>
-        <b>Solutions<br />digitales<br />&amp; financières</b><div className="phone-line" />
-        <small>Connecter · Simplifier · Sécuriser</small>
-      </div>
-    </div>
-  );
-}
+import HeroVisual from './HeroVisual';
 
 const TRUST = [
   { label: 'Conformité réglementaire', icon: <><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z" /><path d="M9 12l2 2 4-4" /></> },
