@@ -10,7 +10,7 @@ export const TICKER_WORDS = [
 // Ligne sous les boutons de l'accueil
 export const REACH = [
   { text: 'Ancrés au Sahel', strong: true },
-  { text: 'Ouverts à l’Afrique, à l’Europe et à l’Asie' },
+  { text: 'Ouverts à l’Afrique et à l’international' },
 ];
 
 // Offres proposées pour l'Europe : ce sont des offres, pas des réalisations.

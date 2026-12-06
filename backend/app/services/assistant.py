@@ -12,6 +12,10 @@ _RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"t[ée]l[ée]phone|num[ée]ro|appel|joindre|contact|bureau|adresse|mail|whatsapp|ouagadougou|bamako", re.I),
      "Ouagadougou : +226 70 26 46 70 ou +226 76 24 52 72.\nBamako : +223 73 00 88 82.\n"
      "Vous pouvez aussi écrire sur WhatsApp au +226 70 26 46 70."),
+    (re.compile(r"(vos|les|quelles?) applications|applications? par pays|confiance|\bclients?\b|dabaly|boutik|kriolu|ilha|e-?admin|identigb|bissau", re.I),
+     "Applications conçues par SDS : en Côte d’Ivoire, Dabaly Express (livraison) et Ivoire Boutik (e-commerce) ; "
+     "au Cap-Vert, KrioluPay (paiement digital) et IlhaMarket (e-commerce) ; en Guinée-Bissau, e-Admin GB "
+     "(services administratifs), IdentiGB (identité numérique) et BissauMarket (commerce en ligne)."),
     (re.compile(r"projet|r[ée]alisation|portfolio|r[ée]f[ée]rence|diaspora|consulaire|mission|mobilit", re.I),
      "Le portefeuille comprend une plateforme de paiement numérique, la gestion des missions administratives, "
      "une plateforme consulaire et diplomatique, e-diaspora, une plateforme de mobilité et AfriPub AI. Les projets "
@@ -30,9 +34,9 @@ _RULES: list[tuple[re.Pattern[str], str]] = [
      "Warda Mounezero (Lead Software Engineer) et Moussa Dembele (Architecte Logiciel)."),
     (re.compile(r"m[ée]thode|[ée]tape|d[ée]marche|comment travaill", re.I),
      "Cinq étapes, validées avec l’institution : cadrage, conception, développement, déploiement, exploitation."),
-    (re.compile(r"pays|international|afrique|ivoire|cap-vert|comores|mozambique|niger|mali|burkina", re.I),
+    (re.compile(r"pays|international|afrique|ivoire|cap-vert|comores|mozambique|niger|guin[ée]e|mali|burkina", re.I),
      "SDS est implantée au Burkina Faso (Ouagadougou) et au Mali (Bamako). Zones d’intervention : "
-     "Côte d’Ivoire, Niger, Cap-Vert, Comores et Mozambique."),
+     "Côte d’Ivoire, Niger, Cap-Vert, Guinée-Bissau, Comores et Mozambique."),
     (re.compile(r"service|expertise|offre|propos|faites|domaine|division|sds", re.I),
      "SDS a deux divisions : SDS Technologies (conseil, développement, cloud, cybersécurité, data et IA) et "
      "SDS FinTech (paiements, portefeuilles, Mobile Money, multidevises, conformité). Elle sert les "

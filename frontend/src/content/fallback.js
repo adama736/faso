@@ -63,11 +63,12 @@ export const FALLBACK = {
   countries: [
     { id: 1, name: 'Burkina Faso', description: 'Bureau à Ouagadougou. Pays d’implantation de SDS.', is_headquarters: true },
     { id: 2, name: 'Mali', description: 'Bureau à Bamako. Pays d’implantation de SDS.', is_headquarters: true },
-    { id: 3, name: 'Côte d’Ivoire', description: 'Zone d’intervention. Positionnement sur le numérique public et les paiements, sur demande.', is_headquarters: false },
-    { id: 4, name: 'Cap-Vert', description: 'Zone d’intervention. Positionnement sur demande.', is_headquarters: false },
+    { id: 3, name: 'Côte d’Ivoire', description: 'Applications : Dabaly Express (livraison) et Ivoire Boutik (e-commerce). Positionnement sur le numérique public et les paiements, sur demande.', is_headquarters: false },
+    { id: 4, name: 'Cap-Vert', description: 'Applications : KrioluPay (paiement digital et transfert d’argent) et IlhaMarket (e-commerce).', is_headquarters: false },
     { id: 5, name: 'Comores', description: 'Zone d’intervention. Positionnement sur demande.', is_headquarters: false },
     { id: 6, name: 'Mozambique', description: 'Zone d’intervention. Positionnement sur demande.', is_headquarters: false },
     { id: 7, name: 'Niger', description: 'Zone d’intervention. Positionnement sur demande.', is_headquarters: false },
+    { id: 8, name: 'Guinée-Bissau', description: 'Applications : e-Admin GB (services administratifs), IdentiGB (identité numérique) et BissauMarket (commerce en ligne).', is_headquarters: false },
   ],
 
   team: [

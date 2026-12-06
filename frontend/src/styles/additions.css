@@ -86,3 +86,16 @@ footer a.admin-link:hover,footer a.admin-link:focus-visible{opacity:1}
 .adm-meta{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;list-style:none;margin:0;padding:0;font-size:.9rem}
 .adm-meta a{color:inherit}
 .adm-msg{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Projets : sur mobile, 4 fiches puis un bouton pour tout afficher */
+.proj-more{display:none;margin:1.2rem auto 0;color:var(--ink)}
+@media(max-width:700px){
+  #vitrine .grid.collapsed>.proj:nth-child(n+5){display:none}
+  .proj-more{display:flex;width:100%;justify-content:center}
+}
+
+/* « Ce que SDS construit » : pictogramme au-dessus du texte sur grand écran, moins serré */
+@media(min-width:1001px){
+  .build-card{flex-direction:column;align-items:flex-start;padding:1.3rem 1.25rem}
+  .build-card h3{margin-top:.2rem}
+}

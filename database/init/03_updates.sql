@@ -76,4 +76,13 @@ INSERT INTO countries (name, description, is_headquarters, position)
 VALUES ('Niger', 'Zone d’intervention. Positionnement sur demande.', FALSE, 7)
 ON CONFLICT (name) DO NOTHING;
 
+-- Pays : Guinée-Bissau, et applications citées par pays
+INSERT INTO countries (name, description, is_headquarters, position)
+VALUES ('Guinée-Bissau', 'Applications : e-Admin GB (services administratifs), IdentiGB (identité numérique) et BissauMarket (commerce en ligne).', FALSE, 8)
+ON CONFLICT (name) DO NOTHING;
+UPDATE countries SET description = 'Applications : Dabaly Express (livraison) et Ivoire Boutik (e-commerce). Positionnement sur le numérique public et les paiements, sur demande.'
+ WHERE name = 'Côte d’Ivoire';
+UPDATE countries SET description = 'Applications : KrioluPay (paiement digital et transfert d’argent) et IlhaMarket (e-commerce).'
+ WHERE name = 'Cap-Vert';
+
 COMMIT;

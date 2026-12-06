@@ -36,6 +36,7 @@ export default function Projects() {
   const projects = useContent('projects');
   const [domain, setDomain] = useState(ALL);
   const [selected, setSelected] = useState(null);
+  const [expanded, setExpanded] = useState(false); // sur mobile : 4 projets, puis « Voir les projets »
 
   const domains = useMemo(() => [ALL, ...new Set(projects.map((p) => p.domain))], [projects]);
   const visible = projects.filter((p) => domain === ALL || p.domain === domain);
@@ -51,7 +52,7 @@ export default function Projects() {
               <button key={d} className="chip" aria-pressed={d === domain} onClick={() => setDomain(d)}>{d}</button>
             ))}
           </div>
-          <div className="grid">
+          <div className={'grid' + (expanded ? '' : ' collapsed')}>
             {visible.map((p) => (
               <button key={p.id} className="proj" onClick={() => setSelected(p)}>
                 <div className="pic" data-k={p.code} style={{ '--c1': p.colors[0], '--c2': p.colors[1] }} />
@@ -62,6 +63,11 @@ export default function Projects() {
               </button>
             ))}
           </div>
+          {!expanded && visible.length > 4 && (
+            <button className="btn ghost proj-more" onClick={() => setExpanded(true)}>
+              Voir les {visible.length} projets
+            </button>
+          )}
           <h3 className="offers-title">Offres proposées</h3>
           <p className="note offers-note">Solutions que SDS propose aux organisations et représentations.</p>
           <div className="mini offers">
@@ -74,7 +80,7 @@ export default function Projects() {
               </div>
             ))}
           </div>
-          <p className="note">Confidentialité : les noms des clients et des pays ne sont pas publiés. Visuels d’illustration, sans capture d’un système en production ; état d’avancement et références clients communiqués sur demande.</p>
+          <p className="note">Projets institutionnels confidentiels : visuels d’illustration, sans capture d’un système en production ; état d’avancement et références communiqués sur demande.</p>
           <div className="cta">
             <a className="btn" href={waLink(PORTFOLIO_MSG)}>Demander le portfolio</a>
             <a className="btn ghost" href={waLink()} style={{ color: 'var(--ink)' }}>En parler sur WhatsApp</a>
