@@ -21,7 +21,7 @@ export default function Approach() {
 
       <section id="solutions">
         <div className="wrap">
-          <Heading eyebrow="Solutions" title="Des services adaptés à chaque secteur servi" />
+          <Heading eyebrow="Solutions" title="Des solutions pour chaque secteur" />
           <Cards items={SECTORS} />
           <h2 style={{ marginTop: '3.5rem', fontSize: '1.5rem' }}>Cadre institutionnel</h2>
           <p className="sub">Quatre principes guident chaque projet, du cadrage à l’exploitation.</p>
