@@ -17,13 +17,23 @@ const DOMAINS = [
     icon: <><path d="M7 18a4.5 4.5 0 01-.6-9A6 6 0 0118 10a4 4 0 01-1 8z" /></> },
 ];
 
-const MODULES = ['Identité numérique', 'Paiements & API', 'Cybersécurité'];
+// icônes de la barre latérale : accueil, modules, statistiques, sécurité, réglages
+const SIDE = [
+  <><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /></>,
+  <><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></>,
+  <><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></>,
+  <><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z" /></>,
+  <><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" /></>,
+];
+
+const MODULES =['Identité numérique', 'Paiements & API', 'Cybersécurité'];
 
 export default function HeroVisual() {
   return (
     <div className="hero-visual" aria-label="Illustration : console de pilotage et application mobile SDS">
       <div className="hv-stage" aria-hidden="true">
         <div className="hv-glow" />
+        <div className="hv-floor" />
 
         {/* écran de pilotage */}
         <div className="hv-screen">
@@ -35,7 +45,7 @@ export default function HeroVisual() {
           <div className="hv-body">
             <aside className="hv-side">
               <b>SDS</b>
-              <i className="on" /><i /><i /><i /><i />
+              {SIDE.map((d, i) => <span key={i} className={i === 0 ? 'on' : undefined}><Icon d={d} /></span>)}
             </aside>
             <div className="hv-main">
               <div className="hv-head">
@@ -60,7 +70,7 @@ export default function HeroVisual() {
                 </div>
                 <div className="hv-chart">
                   <div className="hv-ct"><b>Activité des services</b></div>
-                  <svg viewBox="0 0 300 100" preserveAspectRatio="none">
+                  <svg className="hv-plot" viewBox="0 0 300 100" preserveAspectRatio="none">
                     <defs>
                       <linearGradient id="hvA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3cc4be" stopOpacity=".38" /><stop offset="1" stopColor="#3cc4be" stopOpacity="0" /></linearGradient>
                     </defs>
@@ -81,6 +91,7 @@ export default function HeroVisual() {
         <div className="hv-phone">
           <div className="hv-island" />
           <div className="hv-app">
+            <div className="hv-status"><span>9:41</span><span className="hv-sig"><i /><i /><i /><b /></span></div>
             <div className="hv-app-top">
               <span className="hv-logo">SDS</span>
               <span>Portefeuille</span>
@@ -101,6 +112,9 @@ export default function HeroVisual() {
               <p><i />Paiement QR<b>−8 500</b></p>
               <p><i />Facture<b>−12 000</b></p>
             </div>
+            <nav className="hv-tabs">
+              {SIDE.slice(0, 4).map((d, i) => <span key={i} className={i === 0 ? 'on' : undefined}><Icon d={d} /></span>)}
+            </nav>
           </div>
         </div>
 

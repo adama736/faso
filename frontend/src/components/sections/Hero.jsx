@@ -40,7 +40,7 @@ export default function Hero() {
         <div className="wrap">
           <div className="hero-copy">
             <div className="eyebrow">Technologie · Finance · Innovation</div>
-            <h1>Le numérique et la finance, <em>au service de l’avenir de l’Afrique.</em></h1>
+            <h1>Le numérique<br /> et la finance, <em>au service de l’avenir de l’Afrique.</em></h1>
             <p className="lead">Nous concevons, développons et exploitons des solutions numériques, financières et technologiques sécurisées pour les États, les institutions et les entreprises.</p>
             <div className="cta">
               <a className="btn" href="#contact">Parler à un expert</a>
