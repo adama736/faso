@@ -48,8 +48,8 @@ export default function Apps() {
   return (
     <section id="applications">
       <div className="wrap">
-        <Heading eyebrow="Applications" title="Nos applications par pays"
-          sub="Des solutions de paiement, de commerce en ligne et de services publics, conçues pour chaque pays." />
+        <Heading eyebrow="Références" title="Ils nous font confiance"
+          sub="Des solutions de paiement, de commerce en ligne et de services publics conçues par SDS, pays par pays." />
         <div className="apps">
           {COUNTRIES.map((c) => (
             <article className="app-country" key={c.name} style={{ '--c1': c.colors[0], '--c2': c.colors[1] }}>
