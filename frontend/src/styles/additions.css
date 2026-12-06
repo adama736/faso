@@ -42,12 +42,6 @@ form .btn[disabled]{opacity:.6;cursor:wait}
   .hero .phone-card{right:4px}
 }
 
-/* Diaporama : une colonne par membre de la direction (2 par ligne sur mobile au-delà de 3) */
-.pf{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
-.pf.many{gap:.6rem}
-.pf.many b{font-size:.78rem}
-.pf.many span{font-size:.68rem}
-@media(max-width:800px){.pf.many{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 

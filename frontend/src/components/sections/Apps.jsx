@@ -1,0 +1,71 @@
+import Heading from '../common/Heading';
+
+// Pictogrammes blancs (trait), dessinés sur une grille de 24 × 24
+const ICONS = {
+  truck: <><path d="M3 7h11v9H3z" /><path d="M14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.8" /><circle cx="17.5" cy="17.5" r="1.8" /></>,
+  bag: <><path d="M5 8h14l-1 12H6z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></>,
+  wallet: <><rect x="3" y="6" width="18" height="13" rx="2.5" /><path d="M3 10h18" /><path d="M15.5 14.5h2.5" /></>,
+  cart: <><path d="M3 4h2.5l2.2 10.5h10.6L20.5 8H6.6" /><circle cx="9.5" cy="18.5" r="1.6" /><circle cx="16.5" cy="18.5" r="1.6" /></>,
+  building: <><path d="M3 20h18" /><path d="M4 10h16L12 4z" /><path d="M7 10v8M12 10v8M17 10v8" /></>,
+  id: <><rect x="3" y="5" width="18" height="14" rx="2.5" /><circle cx="9" cy="11" r="2.2" /><path d="M5.8 16.2a3.4 3.4 0 0 1 6.4 0" /><path d="M14.5 10h4M14.5 13.5h3" /></>,
+  store: <><path d="M4 9l1.5-5h13L20 9" /><path d="M4 9h16a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 9z" /><path d="M5.5 12v8h13v-8" /><path d="M10 20v-4.5h4V20" /></>,
+};
+
+// Couleurs des drapeaux nationaux
+const COUNTRIES = [
+  { name: 'Côte d’Ivoire', colors: ['#F77F00', '#009E60'], apps: [
+    { name: 'Dabaly Express', icon: 'truck', text: 'Livraison et services express' },
+    { name: 'Ivoire Boutik', icon: 'bag', text: 'Marketplace de produits ivoiriens et africains' },
+  ] },
+  { name: 'Cap-Vert', colors: ['#003893', '#CF2027'], apps: [
+    { name: 'KrioluPay', icon: 'wallet', text: 'Paiement digital et transfert d’argent' },
+    { name: 'IlhaMarket', icon: 'cart', text: 'E-commerce et services digitaux' },
+  ] },
+  { name: 'Guinée-Bissau', colors: ['#CE1126', '#009E49'], apps: [
+    { name: 'e-Admin GB', icon: 'building', text: 'Digitalisation des services administratifs' },
+    { name: 'IdentiGB', icon: 'id', text: 'Identité numérique des citoyens' },
+    { name: 'BissauMarket', icon: 'store', text: 'Commerce en ligne pour les entreprises locales' },
+  ] },
+];
+
+function AppLogo({ icon, colors }) {
+  return (
+    <svg className="app-logo" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id={`g-${colors.join('-').replace(/#/g, '')}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={colors[0]} /><stop offset="1" stopColor={colors[1]} />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="16" fill={`url(#g-${colors.join('-').replace(/#/g, '')})`} />
+      <g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" strokeWidth="1.6"
+        strokeLinecap="round" strokeLinejoin="round">{ICONS[icon]}</g>
+    </svg>
+  );
+}
+
+/** Applications développées par SDS, regroupées par pays. */
+export default function Apps() {
+  return (
+    <section id="applications">
+      <div className="wrap">
+        <Heading eyebrow="Applications" title="Nos applications par pays"
+          sub="Des solutions de paiement, de commerce en ligne et de services publics, conçues pour chaque pays." />
+        <div className="apps">
+          {COUNTRIES.map((c) => (
+            <article className="app-country" key={c.name} style={{ '--c1': c.colors[0], '--c2': c.colors[1] }}>
+              <h3><span className="app-flag" aria-hidden="true" />{c.name}</h3>
+              <ul>
+                {c.apps.map((a) => (
+                  <li key={a.name}>
+                    <AppLogo icon={a.icon} colors={c.colors} />
+                    <div><b>{a.name}</b><span>{a.text}</span></div>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

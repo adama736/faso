@@ -45,7 +45,7 @@ export default function Projects() {
       <section id="vitrine" className="alt">
         <div className="wrap">
           <Heading eyebrow="Portefeuille" title="Projets stratégiques de digitalisation"
-            sub="Identité, paiements, administration, mobilité : filtrez par domaine et ouvrez chaque fiche pour le détail. Par engagement de confidentialité, les noms des clients et des pays ne sont pas communiqués ; détails fournis sur demande." />
+            sub="Identité, paiements, administration, mobilité : filtrez par domaine et ouvrez chaque fiche pour le détail." />
           <div className="chips" role="group" aria-label="Filtrer les projets">
             {domains.map((d) => (
               <button key={d} className="chip" aria-pressed={d === domain} onClick={() => setDomain(d)}>{d}</button>
@@ -74,7 +74,7 @@ export default function Projects() {
               </div>
             ))}
           </div>
-          <p className="note">Visuels d’illustration, sans capture d’un système en production. Ces projets relèvent du portefeuille de conception et de préparation de SDS ; leur état d’avancement et les références clients sont communiqués sur demande.</p>
+          <p className="note">Confidentialité : les noms des clients et des pays ne sont pas publiés. Visuels d’illustration, sans capture d’un système en production ; état d’avancement et références clients communiqués sur demande.</p>
           <div className="cta">
             <a className="btn" href={waLink(PORTFOLIO_MSG)}>Demander le portfolio</a>
             <a className="btn ghost" href={waLink()} style={{ color: 'var(--ink)' }}>En parler sur WhatsApp</a>

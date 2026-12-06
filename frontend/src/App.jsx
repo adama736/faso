@@ -5,6 +5,7 @@ import Header from './components/layout/Header';
 import ScrollExtras from './components/layout/ScrollExtras';
 import About from './components/sections/About';
 import Approach from './components/sections/Approach';
+import Apps from './components/sections/Apps';
 import Contact from './components/sections/Contact';
 import Divisions from './components/sections/Divisions';
 import Documents from './components/sections/Documents';
@@ -35,6 +36,7 @@ export default function App() {
         <Showcase />
         <About />
         <Projects />
+        <Apps />
         <Divisions />
         <Approach />
         <International />

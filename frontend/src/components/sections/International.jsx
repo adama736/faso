@@ -11,8 +11,8 @@ export default function International() {
   return (
     <section id="portfolio" className="alt">
       <div className="wrap two">
-        <Heading eyebrow="International" title="Réalisations et positionnement à l’international"
-          sub="Domaines sur lesquels SDS se positionne, pays par pays, pour les États et les institutions." />
+        <Heading eyebrow="International" title="Présence et zones d’intervention"
+          sub="Implantée au Burkina Faso et au Mali, SDS intervient pour les États et les institutions de plusieurs pays d’Afrique. Choisissez un pays pour en savoir plus." />
         <div>
           <div className="chips" role="group" aria-label="Pays">
             {countries.map((c) => (
