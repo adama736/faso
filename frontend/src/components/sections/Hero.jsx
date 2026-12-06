@@ -1,6 +1,8 @@
 import { useRef } from 'react';
-import { REACH, TICKER_WORDS } from '../../content/static';
+import { TICKER_WORDS } from '../../content/static';
+import { useContent } from '../../hooks/useContent';
 import { prefersReducedMotion } from '../../hooks/usePageEffects';
+import { REFERENCE_COUNT } from './Apps';
 import HeroNetwork from './HeroNetwork';
 
 function HeroVisual() {
@@ -46,6 +48,14 @@ const TRUST = [
 export default function Hero() {
   const heroRef = useRef(null);
   const reduce = prefersReducedMotion();
+  const countries = useContent('countries');
+  const projects = useContent('projects');
+  const figures = [
+    { n: countries.length, label: 'pays d’intervention' },
+    { n: projects.length, label: 'projets stratégiques' },
+    { n: REFERENCE_COUNT, label: 'références' },
+    { n: 20, label: 'ingénieurs' },
+  ];
 
   // halo qui suit le pointeur
   const onPointerMove = reduce ? undefined : (e) => {
@@ -62,18 +72,16 @@ export default function Hero() {
         <div className="wrap">
           <div className="hero-copy">
             <div className="eyebrow">Technologie · Finance · Innovation</div>
-            <h1>Le numérique et la finance, <em>construits pour le Sahel.</em></h1>
-            <p className="lead">Nous concevons, intégrons et exploitons des solutions sécurisées pour les administrations, les institutions financières et les entreprises.</p>
+            <h1>Le numérique et la finance, <em>au service de l’avenir de l’Afrique.</em></h1>
+            <p className="lead">Nous concevons, développons et exploitons des solutions numériques, financières et technologiques sécurisées pour les États, les institutions et les entreprises.</p>
             <div className="cta">
-              <a className="btn" href="#contact">Prendre rendez-vous</a>
-              <a className="btn ghost" href="#vitrine">Découvrir nos projets</a>
+              <a className="btn" href="#contact">Parler à un expert</a>
+              <a className="btn ghost" href="#vitrine">Nos réalisations →</a>
             </div>
-            {/* le conteneur masque le séparateur « · » placé en début de ligne quand le texte passe à la ligne */}
-            <div className="zones-line">
-              <ul>
-                {REACH.map((r) => <li key={r.text} className={r.strong ? 'hq' : undefined}>{r.text}</li>)}
-              </ul>
-            </div>
+            {/* chiffres clés : uniquement des valeurs vérifiables, tirées du contenu du site */}
+            <dl className="hero-stats">
+              {figures.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.n}</dd></div>)}
+            </dl>
           </div>
           <HeroVisual />
         </div>

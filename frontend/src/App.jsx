@@ -32,11 +32,11 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
+        <Apps />
         <Expertises />
         <Showcase />
         <About />
         <Projects />
-        <Apps />
         <Divisions />
         <Approach />
         <International />

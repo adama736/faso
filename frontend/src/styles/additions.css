@@ -99,3 +99,10 @@ footer a.admin-link:hover,footer a.admin-link:focus-visible{opacity:1}
   .build-card{flex-direction:column;align-items:flex-start;padding:1.3rem 1.25rem}
   .build-card h3{margin-top:.2rem}
 }
+
+/* Accueil : chiffres clés sous les boutons */
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem 1.4rem;max-width:560px;margin:1.9rem 0 0;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.14)}
+.hero-stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.hero-stats dd{margin:0;font:800 2rem/1 var(--font-d);color:#F0A53A;letter-spacing:-.02em}
+.hero-stats dt{margin-top:.35rem;font-size:.72rem;line-height:1.35;letter-spacing:.04em;text-transform:uppercase;color:#C9D5E6}
+@media(max-width:520px){.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.hero-stats dd{font-size:1.7rem}}

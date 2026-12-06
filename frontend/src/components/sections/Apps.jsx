@@ -43,6 +43,8 @@ const COUNTRIES = [
 // Pour mettre le vrai logo d'une application : déposer l'image dans
 // public/images/apps/ et renseigner « logo » (ex. logo: '/images/apps/kriolupay.png').
 // Sans logo, un pictogramme aux couleurs du pays est affiché.
+export const REFERENCE_COUNT = COUNTRIES.reduce((n, c) => n + c.apps.length, 0);
+
 const APPS = COUNTRIES.flatMap((c) => c.apps.map((a) => ({ ...a, country: c.name, colors: c.colors })));
 
 function AppLogo({ icon, colors, logo, name }) {
