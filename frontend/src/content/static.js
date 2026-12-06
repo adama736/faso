@@ -95,12 +95,20 @@ export const PRINCIPLES = [
   { title: 'Transparence', text: 'Pilotage partagé avec l’institution concernée.' },
 ];
 
+// Uniquement les technologies déjà annoncées par SDS : en ajouter une seulement si elle est réellement maîtrisée.
 export const TECH_GROUPS = [
-  { icon: '☁', title: 'Cloud & infrastructure', text: 'Hébergement, conteneurs et automatisation', items: ['AWS', 'Azure', 'Google Cloud', 'Docker', 'Kubernetes', 'Linux', 'CI/CD'] },
-  { icon: '⌘', title: 'Développement & API', text: 'Web, mobile et intégrations', items: ['Java / Spring', 'Python', 'Node.js', 'React', 'Flutter', 'API REST'] },
-  { icon: '▤', title: 'Data & intelligence', text: 'Bases de données, BI et IA', items: ['PostgreSQL', 'Oracle', 'Redis', 'Kafka', 'BI & Data', 'IA générative'] },
-  { icon: '◈', title: 'Finance & conformité', text: 'Paiements, identité et lutte anti-fraude', items: ['Mobile Money', 'QR Code', 'KYC / KYB', 'AML / CFT', 'Anti-fraude'] },
-  { icon: '⛨', title: 'Sécurité', text: 'Authentification et normes', items: ['Keycloak', 'ISO 27001', 'Chiffrement', 'Zero Trust'] },
+  { icon: 'cloud', title: 'Cloud & infrastructure', text: 'Hébergement des plateformes et environnements serveurs.',
+    items: ['AWS', 'Azure', 'Google Cloud', 'Linux'] },
+  { icon: 'code', title: 'Développement & API', text: 'Applications web, mobiles, systèmes métiers et interopérabilité.',
+    items: ['Java / Spring', 'Python', 'Node.js', 'React', 'Flutter', 'API REST'] },
+  { icon: 'data', title: 'Data & intelligence artificielle', text: 'Gestion des données, analyse décisionnelle et automatisation intelligente.',
+    items: ['PostgreSQL', 'Oracle', 'Redis', 'Kafka', 'BI & Data', 'IA générative'] },
+  { icon: 'finance', title: 'Finance & conformité', text: 'Paiements numériques, identité, transactions et conformité.',
+    items: ['Mobile Money', 'QR Code', 'KYC / KYB', 'AML / CFT', 'Anti-fraude'] },
+  { icon: 'shield', title: 'Cybersécurité', text: 'Protection des systèmes, gestion des accès et sécurité des données.',
+    items: ['Keycloak', 'Référentiel ISO 27001', 'Chiffrement', 'Zero Trust'] },
+  { icon: 'devops', title: 'DevOps & automatisation', text: 'Conteneurs, intégration et déploiement continus, orchestration.',
+    items: ['Docker', 'Kubernetes', 'CI/CD'] },
 ];
 
 // Types de partenaires (pas de noms de sociétés tant qu'aucun partenariat n'est signé et publiable)
