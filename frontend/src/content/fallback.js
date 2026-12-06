@@ -86,6 +86,8 @@ export const FALLBACK = {
       photo_url: '/images/team/malick-traore.jpg', avatar_url: '/images/team/malick-traore-avatar.jpg' },
     { id: 7, full_name: 'Warda Mounezero', role: 'Lead Software Engineer',
       photo_url: '/images/team/warda-mounezero.jpg', avatar_url: '/images/team/warda-mounezero-avatar.jpg' },
+    { id: 8, full_name: 'Moussa Dembele', role: 'Architecte Logiciel',
+      photo_url: '/images/team/moussa-dembele.jpg', avatar_url: '/images/team/moussa-dembele-avatar.jpg' },
   ],
 
   faq: [

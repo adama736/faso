@@ -36,7 +36,7 @@ export default function Team() {
           </>}
           {team.length > 2 && <>
             <span className="org-link" aria-hidden="true" />
-            <div className="org-kids">
+            <div className={'org-kids' + (team.length - 2 > 5 ? ' group' : '')}>
               {team.slice(2).map((m) => <OrgNode m={m} key={m.id} />)}
             </div>
           </>}

@@ -65,6 +65,12 @@ SELECT 'Warda Mounezero', 'Lead Software Engineer',
        '/images/team/warda-mounezero.jpg', '/images/team/warda-mounezero-avatar.jpg', 7
  WHERE NOT EXISTS (SELECT 1 FROM team_members WHERE full_name = 'Warda Mounezero');
 
+-- Direction : ajout de Moussa Dembele (Architecte Logiciel)
+INSERT INTO team_members (full_name, role, photo_url, avatar_url, position)
+SELECT 'Moussa Dembele', 'Architecte Logiciel',
+       '/images/team/moussa-dembele.jpg', '/images/team/moussa-dembele-avatar.jpg', 8
+ WHERE NOT EXISTS (SELECT 1 FROM team_members WHERE full_name = 'Moussa Dembele');
+
 -- Pays : ajout du Niger comme zone d'intervention
 INSERT INTO countries (name, description, is_headquarters, position)
 VALUES ('Niger', 'Zone d’intervention. Positionnement sur demande.', FALSE, 7)
