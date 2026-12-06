@@ -11,7 +11,7 @@ export default function Footer({ onOpenChat }) {
         </div>
         <div>
           <h4>Navigation</h4>
-          <a href="#expertises">Expertises</a><a href="#vitrine">Projets</a><a href="#applications">Références</a><a href="#divisions">Divisions</a><a href="#approche">Méthode</a>
+          <a href="#expertises">Expertises</a><a href="#vitrine">Réalisations</a><a href="#applications">Références</a><a href="#divisions">Nos divisions</a><a href="#approche">Notre approche</a>
           <a href="#portfolio">International</a><a href="#equipe">Direction</a><a href="#faq">Questions fréquentes</a>
           <a href="#" onClick={(e) => { e.preventDefault(); onOpenChat(); }}>Poser une question à l’assistant</a>
           <a href="#contact">Contact</a>
