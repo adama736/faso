@@ -1,0 +1,46 @@
+/* Page de maintenance */
+.mnt{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;
+  padding:2rem 1.2rem;color:#F2F5FA;
+  background:radial-gradient(60rem 30rem at 85% -10%,rgba(60,196,190,.22),transparent 60%),
+             radial-gradient(50rem 30rem at -10% 110%,rgba(240,165,58,.18),transparent 60%),#0B1B33}
+.mnt-card{width:100%;max-width:560px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  padding:2.4rem 2rem;border-radius:22px;background:rgba(17,31,54,.72);border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 30px 80px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+.mnt-brand{margin:.2rem 0 1rem;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#A9BBD2}
+.mnt-ic{display:grid;place-items:center;width:3.2rem;height:3.2rem;border-radius:50%;color:#F0A53A;
+  background:rgba(240,165,58,.12);border:1px solid rgba(240,165,58,.35);animation:mntPulse 2.6s ease-in-out infinite}
+.mnt-ic svg{width:1.6rem;height:1.6rem}
+.mnt h1{margin:.8rem 0 .2rem;font-family:var(--font-d);font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.15;color:#fff}
+.mnt-msg{margin:.4rem 0 0;font-size:1.05rem;line-height:1.6;color:#DCE5F1;white-space:pre-line}
+.mnt-sub{margin:1.4rem 0 .4rem;font-size:.92rem;color:#A9BBD2}
+.mnt-actions .btn{background:#F0A53A;color:#0A1424}
+.mnt-offices{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2rem;font-size:.92rem}
+.mnt-offices li{display:flex;flex-direction:column;gap:.15rem}
+.mnt-offices b{color:#fff}
+.mnt-offices a{color:#A9BBD2;text-decoration:none}
+.mnt-offices a:hover{color:#3CC4BE}
+.mnt-thanks{margin:1.4rem 0 0;font-size:.85rem;color:#7F93AE}
+.mnt-preview{margin:0;max-width:560px;text-align:center;padding:.5rem 1rem;border-radius:999px;font-size:.85rem;background:rgba(240,165,58,.15);color:#F0A53A}
+.mnt-preview a{color:#fff}
+@keyframes mntPulse{50%{box-shadow:0 0 0 10px rgba(240,165,58,0)}0%,100%{box-shadow:0 0 0 0 rgba(240,165,58,.35)}}
+@media (prefers-reduced-motion:reduce){.mnt-ic{animation:none}}
+
+/* Bandeau visible par l'administrateur connecté quand la maintenance est active */
+.mnt-adminbar{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:90;display:flex;gap:.8rem;align-items:center;
+  padding:.55rem 1rem;border-radius:999px;font-size:.85rem;background:#7a4a00;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.mnt-adminbar a{color:#FFD79A}
+
+/* Administration : panneau Maintenance */
+.adm-mnt{max-width:720px;display:flex;flex-direction:column;gap:1rem;border:1px solid var(--line)}
+.adm-mnt h2{font-family:var(--font-d);margin:0;font-size:1.3rem}
+.adm-mnt-state{display:flex;align-items:center;gap:.7rem;font-weight:600}
+.adm-mnt-dot{width:.75rem;height:.75rem;border-radius:50%;background:var(--teal)}
+.adm-mnt-state.on .adm-mnt-dot{background:#D9480F;box-shadow:0 0 0 4px rgba(217,72,15,.18)}
+.adm-switch{display:flex;align-items:center;gap:.8rem;cursor:pointer;font-weight:600}
+.adm-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.adm-switch .trk{flex:none;position:relative;width:3.1rem;height:1.7rem;border-radius:999px;background:var(--line);transition:background .2s}
+.adm-switch .trk::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.3rem;height:1.3rem;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.adm-switch input:checked+.trk{background:#D9480F}
+.adm-switch input:checked+.trk::after{transform:translateX(1.4rem)}
+.adm-switch input:focus-visible+.trk{outline:2px solid var(--accent);outline-offset:2px}

@@ -54,6 +54,8 @@ export const api = {
   faq: () => cachedGet('/faq'),
   documents: () => cachedGet('/documents'),
   publications: () => cachedGet('/publications'),
+  // Sans cache : l'état doit être relu à chaque chargement.
+  status: (timeout = 60000) => request('/status', { timeout, cache: 'no-store' }),
   sendContact: (data) => request('/contact', { method: 'POST', body: JSON.stringify(data), timeout: 60000 }),
   chat: (message) => request('/chat', { method: 'POST', body: JSON.stringify({ message }), timeout: 60000 }),
 
@@ -68,5 +70,7 @@ export const api = {
         { method: id ? 'PUT' : 'POST', headers: auth(token), body: JSON.stringify(pub) }),
     deletePublication: (token, id) =>
       request(`/admin/publications/${id}`, { method: 'DELETE', headers: auth(token) }),
+    setMaintenance: (token, maintenance, message) =>
+      request('/admin/maintenance', { method: 'PUT', headers: auth(token), body: JSON.stringify({ maintenance, message }) }),
   },
 };

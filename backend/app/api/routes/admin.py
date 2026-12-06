@@ -5,9 +5,9 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import require_admin
 from app.db.session import get_db
-from app.models import ContactRequest, Publication
+from app.models import ContactRequest, Publication, SiteStatus
 from app.schemas.contact import ContactRequestAdminOut, ContactStatusIn, RequestStatus
-from app.schemas.content import PublicationAdminOut, PublicationIn
+from app.schemas.content import PublicationAdminOut, PublicationIn, SiteStatusIn, SiteStatusOut
 
 router = APIRouter(prefix="/admin", tags=["administration"], dependencies=[Depends(require_admin)])
 
@@ -72,3 +72,18 @@ def delete_publication(pub_id: int, db: Session = Depends(get_db)):
     db.delete(_get_or_404(db, Publication, pub_id))
     db.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+# ---------- Mode maintenance ----------
+
+@router.put("/maintenance", response_model=SiteStatusOut)
+def set_maintenance(payload: SiteStatusIn, db: Session = Depends(get_db)):
+    row = db.get(SiteStatus, 1)
+    if row is None:
+        row = SiteStatus(id=1)
+        db.add(row)
+    row.maintenance = payload.maintenance
+    row.message = payload.message
+    db.commit()
+    db.refresh(row)
+    return SiteStatusOut.model_validate(row, from_attributes=True)

@@ -4,7 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from app.db.session import get_db
-from app.models import Country, Division, Document, FaqItem, Project, Publication, TeamMember
+from app.models import Country, Division, Document, FaqItem, Project, Publication, SiteStatus, TeamMember
 from app.schemas.content import (
     CountryOut,
     DivisionOut,
@@ -12,6 +12,7 @@ from app.schemas.content import (
     FaqItemOut,
     ProjectOut,
     PublicationOut,
+    SiteStatusOut,
     TeamMemberOut,
 )
 
@@ -66,3 +67,10 @@ def list_publications(limit: int = Query(default=12, ge=1, le=50), db: Session =
         .limit(limit)
     )
     return db.scalars(stmt).all()
+
+
+@router.get("/status", response_model=SiteStatusOut)
+def site_status(db: Session = Depends(get_db)):
+    """Mode maintenance : lu par le site à chaque chargement (sans cache)."""
+    row = db.get(SiteStatus, 1)
+    return SiteStatusOut.model_validate(row, from_attributes=True) if row else SiteStatusOut()

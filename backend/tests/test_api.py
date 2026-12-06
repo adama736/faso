@@ -155,3 +155,22 @@ def test_admin_update_validation(client, admin_headers):
     rid = client.post("/api/contact", json=CONTACT).json()["id"]
     assert client.patch(f"/api/admin/contacts/{rid}", json={"status": "archive"},
                         headers=admin_headers).status_code == 422
+
+
+# ---------- Mode maintenance ----------
+
+def test_maintenance_toggle(client, admin_headers):
+    assert client.get("/api/status").json()["maintenance"] is False
+    assert client.put("/api/admin/maintenance", json={"maintenance": True}).status_code == 401
+
+    r = client.put("/api/admin/maintenance", headers=admin_headers,
+                   json={"maintenance": True, "message": "  Retour vers 18 h.  "})
+    assert r.status_code == 200
+    status = client.get("/api/status").json()
+    assert status["maintenance"] is True
+    assert status["message"] == "Retour vers 18 h."
+
+    client.put("/api/admin/maintenance", headers=admin_headers, json={"maintenance": False, "message": ""})
+    status = client.get("/api/status").json()
+    assert status["maintenance"] is False
+    assert status["message"] is None

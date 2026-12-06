@@ -10,6 +10,7 @@ const STATUSES = [
 const TABS = [
   { id: 'contacts', label: 'Demandes de contact' },
   { id: 'publications', label: 'Publications' },
+  { id: 'maintenance', label: 'Maintenance' },
 ];
 const TOKEN_KEY = 'sds-admin-token';
 const WAKE_HINT = 'Chargement… (le serveur peut mettre jusqu’à une minute à sortir de veille)';
@@ -271,6 +272,82 @@ function PublicationsPanel({ token, onError, reloadKey }) {
   );
 }
 
+/* ---------- Maintenance ---------- */
+
+function MaintenancePanel({ token, onError, reloadKey }) {
+  const [loading, setLoading] = useState(true);
+  const [current, setCurrent] = useState(null); // état enregistré sur le serveur
+  const [on, setOn] = useState(false);
+  const [message, setMessage] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState('');
+
+  useEffect(() => {
+    let alive = true;
+    setLoading(true);
+    api.status()
+      .then((s) => {
+        if (!alive) return;
+        setCurrent(s);
+        setOn(!!s.maintenance);
+        setMessage(s.message || '');
+      })
+      .catch(onError)
+      .finally(() => { if (alive) setLoading(false); });
+    return () => { alive = false; };
+  }, [onError, reloadKey]);
+
+  const save = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+    setSaved('');
+    try {
+      const s = await api.admin.setMaintenance(token, on, message);
+      setCurrent(s);
+      try { localStorage.setItem('sds-maintenance', JSON.stringify({ maintenance: s.maintenance, message: s.message || '' })); } catch { /* */ }
+      setSaved(s.maintenance
+        ? 'Maintenance activée : les visiteurs voient maintenant la page de maintenance.'
+        : 'Maintenance désactivée : le site est de nouveau visible par tous.');
+    } catch (err) {
+      onError(err);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (loading) return <p className="note" role="status">{WAKE_HINT}</p>;
+
+  const live = !!current?.maintenance;
+  return (
+    <form className="adm-mnt card" onSubmit={save}>
+      <h2>Mode maintenance</h2>
+      <p className={'adm-mnt-state' + (live ? ' on' : '')} role="status">
+        <span className="adm-mnt-dot" aria-hidden="true" />
+        {live ? 'Le site est actuellement EN MAINTENANCE.' : 'Le site est actuellement EN LIGNE.'}
+        {current?.updated_at && <small className="note"> · modifié le {formatDate(current.updated_at)}</small>}
+      </p>
+      <p className="sub">
+        Quand la maintenance est activée, les visiteurs voient une page « Site en maintenance » avec vos coordonnées.
+        Vous seul (connecté ici) continuez de voir le site normal.
+      </p>
+      <label className="adm-switch">
+        <input type="checkbox" checked={on} onChange={(e) => setOn(e.target.checked)} />
+        <span className="trk" aria-hidden="true" />
+        {on ? 'Maintenance activée' : 'Maintenance désactivée'}
+      </label>
+      <label htmlFor="mm">Message affiché aux visiteurs (facultatif)
+        <textarea id="mm" rows={3} maxLength={500} value={message} onChange={(e) => setMessage(e.target.value)}
+          placeholder="Ex. : Notre site est en cours de mise à jour. Retour prévu ce soir à 18 h." />
+      </label>
+      {saved && <p className="form-status sent" role="status">{saved}</p>}
+      <div className="adm-actions">
+        <button className="btn" type="submit" disabled={saving}>{saving ? 'Enregistrement…' : 'Enregistrer'}</button>
+        <a className="btn ghost" href="#/maintenance">Voir l’aperçu</a>
+      </div>
+    </form>
+  );
+}
+
 /* ---------- Page ---------- */
 
 export default function AdminPage() {
@@ -318,9 +395,9 @@ export default function AdminPage() {
               ))}
             </div>
             {error && <p className="form-status error" role="alert">{error}</p>}
-            {tab === 'contacts'
-              ? <ContactsPanel token={token} onError={handleError} reloadKey={reloadKey} />
-              : <PublicationsPanel token={token} onError={handleError} reloadKey={reloadKey} />}
+            {tab === 'contacts' && <ContactsPanel token={token} onError={handleError} reloadKey={reloadKey} />}
+            {tab === 'publications' && <PublicationsPanel token={token} onError={handleError} reloadKey={reloadKey} />}
+            {tab === 'maintenance' && <MaintenancePanel token={token} onError={handleError} reloadKey={reloadKey} />}
           </>
         )}
       </main>

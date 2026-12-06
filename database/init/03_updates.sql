@@ -85,4 +85,13 @@ UPDATE countries SET description = 'Applications : Dabaly Express (livraison) et
 UPDATE countries SET description = 'Applications : KrioluPay (paiement digital et transfert d’argent) et IlhaMarket (e-commerce).'
  WHERE name = 'Cap-Vert';
 
+-- Mode maintenance du site public (une seule ligne, id = 1), piloté depuis l'administration
+CREATE TABLE IF NOT EXISTS site_status (
+    id           INTEGER PRIMARY KEY CHECK (id = 1),
+    maintenance  BOOLEAN      NOT NULL DEFAULT FALSE,
+    message      VARCHAR(500),
+    updated_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+INSERT INTO site_status (id, maintenance) VALUES (1, FALSE) ON CONFLICT (id) DO NOTHING;
+
 COMMIT;

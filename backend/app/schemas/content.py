@@ -102,3 +102,24 @@ class PublicationOut(ORMModel):
 class PublicationAdminOut(PublicationOut):
     is_published: bool
     created_at: datetime
+
+
+# ---------- Mode maintenance ----------
+
+class SiteStatusIn(BaseModel):
+    maintenance: bool
+    message: str | None = Field(default=None, max_length=500)
+
+    @field_validator("message", mode="before")
+    @classmethod
+    def _blank_to_none(cls, v):
+        if isinstance(v, str):
+            v = v.strip()
+            return v or None
+        return v
+
+
+class SiteStatusOut(BaseModel):
+    maintenance: bool = False
+    message: str | None = None
+    updated_at: datetime | None = None
