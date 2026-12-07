@@ -31,7 +31,7 @@
 
 /* visuel 1 : aperçu SDS FinTech (deux téléphones, voir fintech-phones.css) */
 .gx-slide.v-wallet{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
-.gx-visual.wallet{min-height:470px;overflow:hidden;padding-inline:1rem}
+.gx-visual.wallet{min-height:470px;overflow:hidden;padding:1.4rem 1rem 2.4rem}
 .gx-slide:not(.on) .fx-phone{animation-play-state:paused}
 
 /* visuel 2 : couches techniques (illustration) */
