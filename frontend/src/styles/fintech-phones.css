@@ -1,0 +1,119 @@
+/* =====================================================================
+   Aperçu SDS FinTech : deux smartphones (paiement marchand, KYC).
+   Toutes les tailles internes sont en em : le téléphone se met à l'échelle
+   avec --pw sans jamais se déformer.
+   ===================================================================== */
+.fx{--pw:226px;position:relative;width:100%;display:grid;place-items:center}
+.fx::before{content:"";position:absolute;inset:-6% -4%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(47,116,181,.28),transparent 75%)}
+.fx-pair{position:relative;display:flex;gap:calc(var(--pw) * .09);align-items:center}
+
+/* --- châssis : cadre métallique, boutons latéraux, île dynamique --- */
+.fx-phone{position:relative;flex:none;width:var(--pw);aspect-ratio:9/18.6;font-size:calc(var(--pw) / 21);padding:.42em;border-radius:3.4em;
+  background:linear-gradient(145deg,#C9D2E0 0%,#5A6782 18%,#2A3550 45%,#8D9AB2 70%,#3A465F 100%);
+  box-shadow:0 2.6em 4em -1em rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08) inset}
+.fx-phone.p1{animation:fx-float 7s ease-in-out infinite}
+.fx-phone.p2{animation:fx-float 7s ease-in-out -3.5s infinite;margin-top:1.6em}
+@keyframes fx-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-.55em)}}
+.fx-btn{position:absolute;width:.28em;border-radius:.2em;background:#6B7892}
+.fx-btn.l1{left:-.22em;top:18%;height:2.6em}.fx-btn.l2{left:-.22em;top:27%;height:4em}.fx-btn.r1{right:-.22em;top:24%;height:5.2em}
+.fx-screen{position:relative;height:100%;overflow:hidden;border-radius:3em;padding:.7em 1.05em 1.4em;color:#EAF0F8;
+  background:radial-gradient(18em 14em at 80% 0,rgba(47,116,181,.35),transparent 70%),linear-gradient(180deg,#0E2446 0%,#0A1A34 55%,#081529 100%);
+  display:flex;flex-direction:column;gap:.85em;line-height:1.25}
+.fx-island{position:absolute;top:.75em;left:50%;width:6.2em;height:1.75em;margin-left:-3.1em;border-radius:1em;background:#03070E}
+.fx-home{position:absolute;bottom:.55em;left:50%;width:7em;height:.28em;margin-left:-3.5em;border-radius:1em;background:rgba(255,255,255,.55)}
+.fx svg{display:block}
+.fx-i{width:1.35em;height:1.35em;flex:none;color:#DCE5F2}
+.fx-i.dark{color:#4A5A72}
+
+/* barre d'état et barre d'application */
+.fx-status{display:flex;justify-content:space-between;align-items:center;padding:.15em .6em 0;font-size:.9em;font-weight:600}
+.fx-sig{display:flex;align-items:center;gap:.3em}
+.fx-sig svg{height:.85em;width:auto;fill:#EAF0F8;color:#EAF0F8}
+.fx-bat{display:block;width:1.7em;height:.85em;border:1px solid rgba(255,255,255,.7);border-radius:.25em;padding:.1em}
+.fx-bat b{display:block;width:75%;height:100%;border-radius:.12em;background:#EAF0F8}
+.fx-bar{display:flex;align-items:center;gap:.6em;margin-top:.3em}
+.fx-brand{display:flex;align-items:center;gap:.35em;margin-right:auto;font-size:1.05em;color:#DCE5F2}
+.fx-brand svg{width:1.9em;height:1.9em}
+.fx-brand b{font-weight:800;color:#fff}
+.fx-bell{position:relative}
+.fx-bell i{position:absolute;top:0;right:0;width:.45em;height:.45em;border-radius:50%;background:#F0A53A}
+.fx-avatar{display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;background:#1A3560;border:1px solid rgba(255,255,255,.15)}
+.fx-avatar .fx-i{width:1.15em;height:1.15em}
+
+/* titre d'écran */
+.fx-title{display:flex;gap:.7em;align-items:flex-start}
+.fx-tic{display:grid;place-items:center;flex:none;width:2.4em;height:2.4em;border-radius:50%;border:1px solid #F0A53A;color:#F0A53A}
+.fx-tic svg{width:1.25em;height:1.25em}
+.fx-tic.round{border-color:rgba(255,255,255,.35);color:#fff}
+.fx-title h5{margin:0;font:700 1.5em/1.15 var(--font-d);color:#fff;letter-spacing:-.01em}
+.fx-title p{margin:.3em 0 0;font-size:.78em;color:#B6C3D6}
+
+/* écran 1 : paiement marchand */
+.fx-seg{display:grid;grid-template-columns:1fr 1fr;gap:.25em;padding:.25em;border-radius:1em;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.fx-seg span{display:flex;flex-direction:column;align-items:center;gap:.3em;padding:.55em .3em;border-radius:.8em;font-size:.78em;color:#C9D4E4}
+.fx-seg span svg{width:1.5em;height:1.5em}
+.fx-seg span.on{background:linear-gradient(180deg,#F6C46A,#E59E2E);color:#0B1B33;font-weight:700}
+.fx-scan{position:relative;align-self:center;width:13.4em;aspect-ratio:1;display:grid;place-items:center;margin:.2em 0}
+.fx-qr{width:78%;height:78%;border-radius:.6em;box-shadow:0 0 2.4em rgba(240,165,58,.18)}
+.fx-corner{position:absolute;width:2.2em;height:2.2em;border:.22em solid #F0A53A}
+.fx-corner.tl{top:0;left:0;border-right:0;border-bottom:0;border-top-left-radius:.9em}
+.fx-corner.tr{top:0;right:0;border-left:0;border-bottom:0;border-top-right-radius:.9em}
+.fx-corner.bl{bottom:0;left:0;border-right:0;border-top:0;border-bottom-left-radius:.9em}
+.fx-corner.br{bottom:0;right:0;border-left:0;border-top:0;border-bottom-right-radius:.9em}
+.fx-beam{position:absolute;left:4%;right:4%;top:34%;height:.18em;border-radius:1em;
+  background:linear-gradient(90deg,transparent,#FFD58A 30%,#fff 50%,#FFD58A 70%,transparent);box-shadow:0 0 1em .25em rgba(240,165,58,.55)}
+.fx-hint{margin:0;text-align:center;font-size:.78em;color:#C9D4E4}
+.fx-merchant{display:flex;align-items:center;gap:.7em;padding:.75em .8em;border-radius:1em;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.fx-merchant div{display:flex;flex-direction:column;margin-right:auto;min-width:0}
+.fx-merchant b{font-size:.95em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-merchant small{font-size:.72em;color:#B6C3D6}
+.fx-sq{display:grid;place-items:center;flex:none;width:2.4em;height:2.4em;border-radius:.6em;border:1px solid rgba(240,165,58,.6);color:#F0A53A}
+.fx-sq svg{width:1.35em;height:1.35em}
+.fx-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em;margin-top:auto}
+.fx-tiles span{display:flex;flex-direction:column;align-items:center;gap:.4em;padding:.7em .2em;border-radius:.9em;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:.72em;color:#DCE5F2}
+.fx-tiles svg{width:1.9em;height:1.9em}
+
+/* écran 2 : vérification KYC */
+.fx-steps{list-style:none;margin:.1em 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.fx-steps::before{content:"";position:absolute;top:1.05em;left:16.6%;right:16.6%;height:.14em;
+  background:linear-gradient(90deg,#F0A53A 0 62%,rgba(255,255,255,.18) 62%)}
+.fx-steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:.4em;font-size:.76em;color:#B6C3D6}
+.fx-steps span{display:grid;place-items:center;width:2.75em;height:2.75em;border-radius:50%;background:#132B52;border:.14em solid rgba(255,255,255,.25);
+  font-weight:700;color:#DCE5F2}
+.fx-steps span svg{width:1.4em;height:1.4em}
+.fx-steps li.done span{background:#F0A53A;border-color:#F0A53A;color:#0B1B33}
+.fx-steps li.cur span{background:#0B1B33;border-color:#F0A53A;color:#fff}
+.fx-steps li.done,.fx-steps li.cur{color:#F6C46A;font-weight:600}
+.fx-docs{list-style:none;margin:0;padding:.2em .7em;border-radius:1em;background:#F4F6FA;color:#0B1B33}
+.fx-docs li{display:flex;align-items:center;gap:.65em;padding:.7em 0}
+.fx-docs li+li{border-top:1px solid #DFE5EE}
+.fx-docs div{display:flex;flex-direction:column;margin-right:auto;min-width:0}
+.fx-docs b{font-size:.88em}
+.fx-docs small{font-size:.66em;color:#4A5A72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-dic{display:grid;place-items:center;flex:none;width:2.3em;height:2.3em;border-radius:.55em;background:#FBEBD0;color:#8A5200}
+.fx-dic svg{width:1.3em;height:1.3em}
+.fx-ok{display:grid;place-items:center;flex:none;width:1.5em;height:1.5em;border-radius:50%;background:#1E9E5A;color:#fff}
+.fx-ok svg{width:.95em;height:.95em}
+.fx-sec{display:flex;align-items:center;gap:.6em;padding:.8em .85em;border-radius:1em;background:rgba(47,116,181,.14);border:1px solid rgba(120,170,230,.25)}
+.fx-sec div{display:flex;flex-direction:column;gap:.35em;min-width:0}
+.fx-sec b{display:flex;align-items:center;gap:.45em;font-size:.9em;color:#fff}
+.fx-sec small{font-size:.7em;line-height:1.35;color:#C3CFDF}
+.fx-gold{width:1.4em;height:1.4em;color:#F0A53A}
+.fx-lock{display:grid;place-items:center;flex:none;width:3em;height:3em;border-radius:.8em;color:#7FC4FF;
+  background:radial-gradient(circle,rgba(80,160,255,.35),transparent 70%)}
+.fx-lock svg{width:2em;height:2em;filter:drop-shadow(0 0 .35em rgba(80,170,255,.9))}
+.fx-cta{display:flex;align-items:center;justify-content:center;gap:.6em;margin-top:auto;padding:.85em;border-radius:1em;
+  background:linear-gradient(180deg,#F6C46A,#E59E2E);color:#0B1B33;font-weight:700;font-size:1em}
+.fx-cta svg{width:1.2em;height:1.2em}
+
+/* tablette : téléphones un peu plus petits ; mobile : l'un sous l'autre */
+@media(max-width:1180px){.fx{--pw:200px}}
+@media(max-width:960px){.fx{--pw:236px}}
+@media(max-width:560px){
+  .fx{--pw:min(232px,70vw)}
+  .fx-pair{flex-direction:column;gap:1.4rem}
+  .fx-phone.p2{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){.fx-phone.p1,.fx-phone.p2{animation:none}}

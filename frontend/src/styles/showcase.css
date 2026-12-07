@@ -29,23 +29,10 @@
 .gx-visual figcaption{position:absolute;right:.9rem;bottom:.7rem;font-size:.66rem;letter-spacing:.06em;color:#7F91AA}
 .gx-ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.12);color:#F0A53A}
 
-/* visuel 1 : application de paiement (illustration) */
-.gx-phone{position:relative;width:236px;padding:10px;border-radius:30px;background:#060F1E;border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 20px 40px rgba(0,0,0,.35)}
-.gx-notch{position:absolute;top:14px;left:50%;width:54px;height:5px;margin-left:-27px;border-radius:4px;background:#1B2B45}
-.gx-scr{padding:1.3rem .85rem .9rem;border-radius:22px;background:#F6F8FB;color:#0B1B33}
-.gx-row{display:flex;align-items:center;justify-content:space-between;font-size:.8rem}
-.gx-pill{padding:.1rem .45rem;border-radius:999px;background:#0B1B33;color:#F0A53A;font-size:.6rem;font-weight:700}
-.gx-qr{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;width:96px;margin:.9rem auto .4rem;padding:6px;border-radius:8px;background:#fff;border:1px solid #D9E0EA}
-.gx-qr i{aspect-ratio:1;border-radius:1px;background:#E6EBF2}
-.gx-qr i.on{background:#0B1B33}
-.gx-cap{margin:0;text-align:center;font-size:.66rem;color:#4A5A72}
-.gx-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem;margin:.8rem 0}
-.gx-actions span{padding:.35rem 0;white-space:nowrap;border-radius:8px;background:#0B1B33;color:#fff;text-align:center;font-size:.6rem;font-weight:600}
-.gx-ops{list-style:none;margin:0;padding:0;display:grid;gap:.3rem}
-.gx-ops li{display:flex;align-items:center;gap:.4rem;padding:.38rem .45rem;border-radius:8px;background:#fff;border:1px solid #E3E8EF;font-size:.62rem;font-weight:600}
-.gx-ops svg{color:#A85F00;flex:none}
-.gx-ops em{margin-left:auto;white-space:nowrap;font-style:normal;font-weight:500;color:#4A5A72}
+/* visuel 1 : aperçu SDS FinTech (deux téléphones, voir fintech-phones.css) */
+.gx-slide.v-wallet{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.gx-visual.wallet{min-height:470px;overflow:hidden;padding-inline:1rem}
+.gx-slide:not(.on) .fx-phone{animation-play-state:paused}
 
 /* visuel 2 : couches techniques (illustration) */
 .gx-stack{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.7rem;width:100%;max-width:420px}
@@ -87,7 +74,7 @@
 
 /* tablette */
 @media(max-width:960px){
-  .gx-slide{grid-template-columns:1fr;align-content:start}
+  .gx-slide,.gx-slide.v-wallet{grid-template-columns:1fr;align-content:start}
   .gx-visual{min-height:280px}
 }
 /* mobile : texte puis visuel, le cadre suit la hauteur de la diapositive affichée */

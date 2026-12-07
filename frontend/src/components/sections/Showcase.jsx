@@ -3,6 +3,7 @@ import { SLIDES } from '../../content/static';
 import { useContent } from '../../hooks/useContent';
 import { prefersReducedMotion } from '../../hooks/usePageEffects';
 import Flag from '../common/Flag';
+import FintechPhones from '../common/FintechPhones';
 import '../../styles/showcase.css';
 
 const DURATION = 8000; // 8 s par diapositive : défilement modéré
@@ -21,29 +22,6 @@ const DOMAIN_ICONS = {
 };
 
 /* ---------- visuels (illustrations de présentation, pas des captures) ---------- */
-
-function WalletVisual() {
-  return (
-    <div className="gx-phone">
-      <div className="gx-notch" />
-      <div className="gx-scr">
-        <div className="gx-row"><b>Portefeuille</b><span className="gx-pill">FCFA</span></div>
-        <div className="gx-qr" aria-hidden="true">
-          {Array.from({ length: 49 }, (_, i) => <i key={i} className={(i * 37 + (i >> 2)) % 3 ? '' : 'on'} />)}
-        </div>
-        <p className="gx-cap">Paiement par QR Code</p>
-        <div className="gx-actions">
-          {['Payer', 'Recevoir', 'Transférer'].map((a) => <span key={a}>{a}</span>)}
-        </div>
-        <ul className="gx-ops">
-          <li><Svg size={14}><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M9 9h2v2H9zM13 13h2v2h-2z" /></Svg>Paiement marchand<em>QR Code</em></li>
-          <li><Svg size={14}><path d="M5 9h12l-3-3M19 15H7l3 3" /></Svg>Transfert<em>Mobile Money</em></li>
-          <li><Svg size={14}><path d="M12 3 19 6v5.5c0 4.3-3 7.5-7 9-4-1.5-7-4.7-7-9V6z" /><path d="m9.2 12 2 2 3.6-4" /></Svg>Vérification<em>KYC</em></li>
-        </ul>
-      </div>
-    </div>
-  );
-}
 
 function StackVisual() {
   const rows = [
@@ -141,7 +119,7 @@ export default function Showcase() {
   };
 
   const visual = (s) => {
-    if (s.visual === 'wallet') return <WalletVisual />;
+    if (s.visual === 'wallet') return <FintechPhones />;
     if (s.visual === 'stack') return <StackVisual />;
     if (s.visual === 'projects') return <ProjectsVisual projects={projects} />;
     return <CountriesVisual countries={countries} />;
@@ -166,7 +144,7 @@ export default function Showcase() {
             startX.current = null;
           }}>
           {SLIDES.map((s, k) => (
-            <article key={s.title} className={'gx-slide' + (k === index ? ' on' : '')} role="group" aria-roledescription="diapositive"
+            <article key={s.title} className={'gx-slide v-' + s.visual + (k === index ? ' on' : '')} role="group" aria-roledescription="diapositive"
               aria-label={`${k + 1} sur ${n} : ${s.tag}`} aria-hidden={k !== index} inert={k !== index ? '' : undefined}>
               <div className="gx-copy">
                 <span className="gx-tag">{s.tag}</span>
@@ -177,7 +155,8 @@ export default function Showcase() {
               </div>
               <figure className={'gx-visual ' + s.visual}>
                 {visual(s)}
-                {(s.visual === 'wallet' || s.visual === 'stack') && <figcaption>Illustration de présentation</figcaption>}
+                {s.visual === 'wallet' && <figcaption>Illustration de présentation · données fictives</figcaption>}
+                {s.visual === 'stack' && <figcaption>Illustration de présentation</figcaption>}
               </figure>
             </article>
           ))}
