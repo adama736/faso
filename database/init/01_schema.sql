@@ -95,9 +95,13 @@ CREATE TABLE contact_requests (
     organization  VARCHAR(160),
     email         VARCHAR(254),
     phone         VARCHAR(40),
-    request_type  VARCHAR(20)  NOT NULL
+    request_type  VARCHAR(60)  NOT NULL
         CONSTRAINT contact_requests_request_type_check
-        CHECK (request_type IN ('Rendez-vous', 'Informatique', 'FinTech', 'Partenariat', 'Devis')),
+        CHECK (request_type IN (
+            'Demande de partenariat', 'Projet de digitalisation', 'Développement d’une plateforme',
+            'Solution FinTech', 'Infrastructure et Cloud', 'Cybersécurité', 'Intelligence artificielle',
+            'Demande institutionnelle', 'Prise de rendez-vous', 'Autre demande',
+            'Rendez-vous', 'Informatique', 'FinTech', 'Partenariat', 'Devis')),
     preferred_at  TIMESTAMP,                -- date et heure souhaitées (heure locale du visiteur)
     message       TEXT         NOT NULL,
     status        VARCHAR(20)  NOT NULL DEFAULT 'nouveau'

@@ -23,9 +23,15 @@ CREATE INDEX IF NOT EXISTS ix_publications_date ON publications(published_on DES
 ALTER TABLE contact_requests ADD COLUMN IF NOT EXISTS email        VARCHAR(254);
 ALTER TABLE contact_requests ADD COLUMN IF NOT EXISTS phone        VARCHAR(40);
 ALTER TABLE contact_requests ADD COLUMN IF NOT EXISTS preferred_at TIMESTAMP;
+-- Objets du formulaire de contact (nouveaux) + anciens objets conservés pour l'historique
+ALTER TABLE contact_requests ALTER COLUMN request_type TYPE VARCHAR(60);
 ALTER TABLE contact_requests DROP CONSTRAINT IF EXISTS contact_requests_request_type_check;
 ALTER TABLE contact_requests ADD CONSTRAINT contact_requests_request_type_check
-    CHECK (request_type IN ('Rendez-vous', 'Informatique', 'FinTech', 'Partenariat', 'Devis'));
+    CHECK (request_type IN (
+        'Demande de partenariat', 'Projet de digitalisation', 'Développement d’une plateforme',
+        'Solution FinTech', 'Infrastructure et Cloud', 'Cybersécurité', 'Intelligence artificielle',
+        'Demande institutionnelle', 'Prise de rendez-vous', 'Autre demande',
+        'Rendez-vous', 'Informatique', 'FinTech', 'Partenariat', 'Devis'));
 
 UPDATE team_members SET role = 'Directeur Exécutif'
  WHERE full_name = 'Bandé Hamadoum Yidi Gani' AND role <> 'Directeur Exécutif';

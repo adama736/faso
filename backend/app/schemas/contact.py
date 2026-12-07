@@ -3,11 +3,20 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-RequestType = Literal["Rendez-vous", "Informatique", "FinTech", "Partenariat", "Devis"]
+# Objets proposés par le formulaire de contact actuel
+RequestType = Literal[
+    "Demande de partenariat", "Projet de digitalisation", "Développement d’une plateforme",
+    "Solution FinTech", "Infrastructure et Cloud", "Cybersécurité", "Intelligence artificielle",
+    "Demande institutionnelle", "Prise de rendez-vous", "Autre demande",
+]
+# Anciens objets, encore présents dans les demandes déjà enregistrées
+LegacyRequestType = Literal["Rendez-vous", "Informatique", "FinTech", "Partenariat", "Devis"]
 RequestStatus = Literal["nouveau", "en_cours", "traite"]
 
 EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
 PHONE_PATTERN = r"^\+?[0-9 ().-]{6,30}$"
+# Un humain met plus de quelques secondes à remplir le formulaire
+MIN_FILL_MS = 2500
 
 
 class ContactRequestIn(BaseModel):
@@ -18,6 +27,23 @@ class ContactRequestIn(BaseModel):
     request_type: RequestType
     preferred_at: datetime | None = None
     message: str = Field(min_length=5, max_length=3000)
+    # Protection anti-robots : champ invisible qui doit rester vide, et durée de saisie
+    website: str | None = Field(default=None, max_length=200)
+    elapsed_ms: int | None = Field(default=None, ge=0)
+
+    @field_validator("website")
+    @classmethod
+    def _honeypot_empty(cls, v):
+        if v and v.strip():
+            raise ValueError("Demande refusée.")
+        return None
+
+    @field_validator("elapsed_ms")
+    @classmethod
+    def _not_too_fast(cls, v):
+        if v is not None and v < MIN_FILL_MS:
+            raise ValueError("Formulaire envoyé trop rapidement.")
+        return v
 
     @field_validator("organization", "email", "phone", mode="before")
     @classmethod
@@ -46,7 +72,7 @@ class ContactRequestAdminOut(ContactRequestOut):
     organization: str | None
     email: str | None
     phone: str | None
-    request_type: RequestType
+    request_type: RequestType | LegacyRequestType
     preferred_at: datetime | None
     message: str
     status: RequestStatus

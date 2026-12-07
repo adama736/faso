@@ -21,7 +21,7 @@ chat_limiter = RateLimiter(limit=_settings.chat_rate_limit, window=60)
 @router.post("/contact", response_model=ContactRequestOut, status_code=status.HTTP_201_CREATED,
              dependencies=[Depends(contact_limiter)])
 def create_contact_request(payload: ContactRequestIn, db: Session = Depends(get_db)):
-    req = ContactRequest(**payload.model_dump())
+    req = ContactRequest(**payload.model_dump(exclude={"website", "elapsed_ms"}))
     db.add(req)
     db.commit()
     db.refresh(req)

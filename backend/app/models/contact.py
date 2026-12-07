@@ -14,7 +14,7 @@ class ContactRequest(Base):
     organization: Mapped[str | None] = mapped_column(String(160))
     email: Mapped[str | None] = mapped_column(String(254))
     phone: Mapped[str | None] = mapped_column(String(40))
-    request_type: Mapped[str] = mapped_column(String(20))
+    request_type: Mapped[str] = mapped_column(String(60))
     preferred_at: Mapped[datetime | None] = mapped_column(DateTime)  # date et heure souhaitées (heure locale)
     message: Mapped[str] = mapped_column(Text)
     status: Mapped[str] = mapped_column(String(20), default="nouveau")

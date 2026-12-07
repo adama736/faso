@@ -2,7 +2,7 @@ from app.models import ContactRequest
 
 CONTACT = {
     "full_name": "Awa Traoré", "organization": "Ministère", "email": "awa@example.org",
-    "request_type": "Devis", "message": "Nous souhaitons un devis.",
+    "request_type": "Projet de digitalisation", "message": "Nous souhaitons un devis.",
 }
 
 
@@ -54,11 +54,22 @@ def test_contact_request_is_stored(client, db_session):
 def test_contact_request_rejects_unknown_type(client):
     r = client.post("/api/contact", json={**CONTACT, "request_type": "Autre"})
     assert r.status_code == 422
+    # les anciens objets ne sont plus proposés aux visiteurs
+    assert client.post("/api/contact", json={**CONTACT, "request_type": "Devis"}).status_code == 422
+
+
+def test_contact_rejects_bots(client, db_session):
+    assert client.post("/api/contact", json={**CONTACT, "website": "http://spam"}).status_code == 422
+    assert client.post("/api/contact", json={**CONTACT, "elapsed_ms": 300}).status_code == 422
+    r = client.post("/api/contact", json={**CONTACT, "website": "", "elapsed_ms": 15000})
+    assert r.status_code == 201
+    with db_session() as s:
+        assert s.query(ContactRequest).count() == 1
 
 
 def test_appointment_request_with_date_and_phone(client, db_session):
     r = client.post("/api/contact", json={
-        **CONTACT, "email": "", "phone": "+226 70 26 46 70", "request_type": "Rendez-vous",
+        **CONTACT, "email": "", "phone": "+226 70 26 46 70", "request_type": "Prise de rendez-vous",
         "preferred_at": "2026-12-15T10:30",
     })
     assert r.status_code == 201
@@ -98,7 +109,7 @@ def test_admin_rejects_wrong_token(client, admin_headers):
 
 def test_admin_lists_and_updates_requests(client, admin_headers):
     first = client.post("/api/contact", json=CONTACT).json()["id"]
-    client.post("/api/contact", json={**CONTACT, "full_name": "Moussa Diallo", "request_type": "FinTech"})
+    client.post("/api/contact", json={**CONTACT, "full_name": "Moussa Diallo", "request_type": "Solution FinTech"})
 
     data = client.get("/api/admin/contacts", headers=admin_headers).json()
     assert [d["full_name"] for d in data] == ["Moussa Diallo", "Awa Traoré"]  # plus récentes d'abord

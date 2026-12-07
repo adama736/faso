@@ -111,18 +111,26 @@ export const PRINCIPLES = [
 ];
 
 // Uniquement les technologies déjà annoncées par SDS : en ajouter une seulement si elle est réellement maîtrisée.
+// « caps » : ce que SDS fait dans le domaine (capacités), « items » : technologies associées, les principales en premier.
+// ISO 27001 : référentiel de bonnes pratiques suivi, PAS une certification (ne pas écrire « certifié » sans preuve).
 export const TECH_GROUPS = [
-  { icon: 'cloud', title: 'Cloud & infrastructure', text: 'Hébergement des plateformes et environnements serveurs.',
+  { icon: 'cloud', title: 'Cloud & infrastructures', text: 'Hébergement des plateformes, environnements serveurs et haute disponibilité.',
+    caps: ['Concevoir des architectures numériques', 'Exploiter les infrastructures'],
     items: ['AWS', 'Azure', 'Google Cloud', 'Linux'] },
-  { icon: 'code', title: 'Développement & API', text: 'Applications web, mobiles, systèmes métiers et interopérabilité.',
-    items: ['Java / Spring', 'Python', 'Node.js', 'React', 'Flutter', 'API REST'] },
+  { icon: 'code', title: 'Ingénierie logicielle & API', text: 'Applications web et mobiles, systèmes métiers et interopérabilité.',
+    caps: ['Développer des applications et plateformes', 'Intégrer des systèmes et des API'],
+    items: ['Java / Spring', 'Python', 'React', 'API REST', 'Node.js', 'Flutter'] },
   { icon: 'data', title: 'Data & intelligence artificielle', text: 'Gestion des données, analyse décisionnelle et automatisation intelligente.',
-    items: ['PostgreSQL', 'Oracle', 'Redis', 'Kafka', 'BI & Data', 'IA générative'] },
-  { icon: 'finance', title: 'Finance & conformité', text: 'Paiements numériques, identité, transactions et conformité.',
+    caps: ['Analyser et valoriser les données', 'Automatiser avec l’IA générative'],
+    items: ['PostgreSQL', 'Kafka', 'BI & Data', 'IA générative', 'Oracle', 'Redis'] },
+  { icon: 'finance', title: 'FinTech & conformité', text: 'Paiements numériques, identité, transactions et conformité.',
+    caps: ['Intégrer les paiements numériques', 'Appliquer les contrôles KYC / AML'],
     items: ['Mobile Money', 'QR Code', 'KYC / KYB', 'AML / CFT', 'Anti-fraude'] },
   { icon: 'shield', title: 'Cybersécurité', text: 'Protection des systèmes, gestion des accès et sécurité des données.',
-    items: ['Keycloak', 'Référentiel ISO 27001', 'Chiffrement', 'Zero Trust'] },
+    caps: ['Sécuriser les environnements', 'Gérer les identités et les accès'],
+    items: ['Keycloak', 'Chiffrement', 'Zero Trust', 'Référentiel ISO 27001'] },
   { icon: 'devops', title: 'DevOps & automatisation', text: 'Conteneurs, intégration et déploiement continus, orchestration.',
+    caps: ['Automatiser les déploiements', 'Automatiser les processus'],
     items: ['Docker', 'Kubernetes', 'CI/CD'] },
 ];
 

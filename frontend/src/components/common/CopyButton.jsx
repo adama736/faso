@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export default function CopyButton({ value }) {
+export default function CopyButton({ value, className }) {
   const [label, setLabel] = useState('Copier');
 
   const copy = async () => {
@@ -13,5 +13,10 @@ export default function CopyButton({ value }) {
     setTimeout(() => setLabel('Copier'), 1800);
   };
 
-  return <button type="button" onClick={copy}>{label}</button>;
+  return (
+    <button type="button" className={className} onClick={copy}
+      aria-label={label === 'Copier' ? `Copier le numéro ${value}` : undefined} aria-live="polite">
+      {label}
+    </button>
+  );
 }
