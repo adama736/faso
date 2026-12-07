@@ -81,18 +81,32 @@ export const STEPS = [
   { title: 'Exploitation', text: 'Supervision, maintenance et support dans la durée.' },
 ];
 
+// Section « Solutions par secteur » : quatre catégories d'acteurs accompagnés
 export const SECTORS = [
-  { title: 'Administrations', text: 'Modernisation des systèmes d’information et des services numériques aux citoyens.' },
-  { title: 'Banques et établissements financiers', text: 'Paiements, portefeuilles, intégration API, conformité KYC/AML.' },
-  { title: 'Entreprises', text: 'Logiciels métiers, solutions marchands, data et BI.' },
-  { title: 'Organisations', text: 'Plateformes, applications mobiles et infrastructures sécurisées.' },
+  { icon: 'public', title: 'Secteur public et administrations',
+    text: 'Modernisation des systèmes d’information et des services numériques aux citoyens.',
+    items: ['Transformation numérique des administrations', 'Modernisation des systèmes d’information', 'Digitalisation des services publics', 'Gestion des plateformes institutionnelles'] },
+  { icon: 'finance', title: 'Banques et institutions financières',
+    text: 'Paiements, portefeuilles, intégration API et conformité.',
+    items: ['Solutions fintech', 'Systèmes de paiement numérique', 'Intégration des services financiers', 'Interopérabilité des systèmes', 'Solutions KYC / AML'] },
+  { icon: 'business', title: 'Entreprises et groupes privés',
+    text: 'Logiciels métiers, plateformes digitales, data et cloud.',
+    items: ['Logiciels métiers', 'Plateformes digitales', 'Intelligence artificielle et automatisation', 'Data et Business Intelligence', 'Infrastructures cloud'] },
+  { icon: 'network', title: 'Organisations et institutions',
+    text: 'Plateformes, applications mobiles et infrastructures sécurisées.',
+    items: ['Plateformes numériques', 'Systèmes de gestion', 'Applications mobiles', 'Solutions de cybersécurité', 'Interconnexion des systèmes'] },
 ];
 
+// Engagements et principes de gouvernance
 export const PRINCIPLES = [
-  { title: 'Conformité', text: 'Réglementation et commande publique applicables.' },
-  { title: 'Sécurité', text: 'Protection des données et continuité d’activité.' },
-  { title: 'Interopérabilité', text: 'Intégration avec banques, opérateurs et systèmes existants.' },
-  { title: 'Transparence', text: 'Pilotage partagé avec l’institution concernée.' },
+  { icon: 'compliance', title: 'Conformité réglementaire',
+    text: 'Respect des réglementations, des cadres juridiques et des procédures applicables.' },
+  { icon: 'security', title: 'Sécurité et confidentialité',
+    text: 'Protection des données, sécurisation des systèmes et continuité des services.' },
+  { icon: 'interop', title: 'Interopérabilité',
+    text: 'Intégration des plateformes, banques, opérateurs et systèmes existants.' },
+  { icon: 'governance', title: 'Transparence et gouvernance',
+    text: 'Traçabilité, suivi des projets, documentation et pilotage partagé avec les institutions concernées.' },
 ];
 
 // Uniquement les technologies déjà annoncées par SDS : en ajouter une seulement si elle est réellement maîtrisée.
