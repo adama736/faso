@@ -13,7 +13,6 @@ import Expertises from './components/sections/Expertises';
 import Faq from './components/sections/Faq';
 import Hero from './components/sections/Hero';
 import International from './components/sections/International';
-import Legal from './components/sections/Legal';
 import Projects from './components/sections/Projects';
 import Publications from './components/sections/Publications';
 import Showcase from './components/sections/Showcase';
@@ -46,7 +45,6 @@ export default function App() {
         <Documents />
         <Faq />
         <Contact />
-        <Legal />
       </main>
       <Footer onOpenChat={() => setChatOpen(true)} />
       <ChatAssistant open={chatOpen} onOpenChange={setChatOpen} />

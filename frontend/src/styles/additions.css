@@ -42,8 +42,6 @@ form .btn[disabled]{opacity:.6;cursor:wait}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- Espace administration (#/admin) ---------- */
-footer a.admin-link{display:inline-block;margin-left:.8rem;font-size:.75rem;opacity:.55}
-footer a.admin-link:hover,footer a.admin-link:focus-visible{opacity:1}
 .adm{min-height:100vh;background:var(--bg);color:var(--ink)}
 .adm-bar{background:var(--hero);color:var(--hero-ink);padding-block:.8rem}
 .adm-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}

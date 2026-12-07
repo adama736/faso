@@ -192,7 +192,7 @@ function ContactForm() {
 
       <p className="ct-privacy">
         Les informations transmises servent uniquement à traiter votre demande.{' '}
-        <a href="#legal">Politique de confidentialité</a>
+        <a href="#/confidentialite">Politique de confidentialité</a>
       </p>
 
       <div className="ct-actions">

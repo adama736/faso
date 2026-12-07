@@ -9,11 +9,15 @@ import './styles/home.css';
 
 // L'espace d'administration n'est chargé que si on l'ouvre (site/#/admin).
 const AdminPage = lazy(() => import('./components/admin/AdminPage'));
+// Pages dédiées : mentions légales, confidentialité, accessibilité (liens du pied de page)
+const LegalPage = lazy(() => import('./components/LegalPage'));
+const LEGAL = ['mentions-legales', 'confidentialite', 'accessibilite'];
 
 const route = () => {
   const h = window.location.hash;
   if (h.startsWith('#/admin')) return 'admin';
   if (h.startsWith('#/maintenance')) return 'preview'; // aperçu de la page de maintenance
+  if (LEGAL.includes(h.slice(2))) return 'legal:' + h.slice(2);
   return 'site';
 };
 
@@ -39,6 +43,17 @@ function Root() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
+  // Retour d'une page dédiée vers une section du site (#apropos…) : la section
+  // n'existait pas encore au moment du changement d'adresse, on y défile une fois affichée.
+  const [lastPage, setLastPage] = useState(page);
+  useEffect(() => {
+    if (page === lastPage) return;
+    setLastPage(page);
+    const h = window.location.hash;
+    if (page !== 'site' || !h || h.startsWith('#/')) return;
+    requestAnimationFrame(() => document.getElementById(decodeURIComponent(h.slice(1)))?.scrollIntoView());
+  }, [page, lastPage]);
+
   useEffect(() => {
     if (FORCED) return;
     let alive = true;
@@ -61,6 +76,13 @@ function Root() {
     );
   }
   if (page === 'preview') return <MaintenancePage message={status.message} preview />;
+  if (page.startsWith('legal:') && !(FORCED || status.maintenance)) {
+    return (
+      <Suspense fallback={<p className="note" style={{ padding: '2rem' }}>Chargement…</p>}>
+        <LegalPage slug={page.slice(6)} />
+      </Suspense>
+    );
+  }
 
   if (FORCED || status.maintenance) {
     // L'administrateur connecté (même onglet) continue de voir le site, avec un bandeau.
