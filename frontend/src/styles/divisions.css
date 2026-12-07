@@ -1,0 +1,36 @@
+/* =====================================================================
+   « Deux divisions complémentaires » : deux grands blocs côte à côte,
+   l'un clair (Technologies), l'autre bleu nuit (FinTech).
+   ===================================================================== */
+#divisions::before,#approche::before{display:none} /* pas de grand numéro décoratif */
+
+.dv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;align-items:stretch}
+.dv-block{display:flex;flex-direction:column;padding:clamp(1.6rem,3.5vw,2.6rem);border-radius:18px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px rgba(11,27,51,.04);
+  transition:border-color .25s,box-shadow .25s}
+.dv-block:hover{border-color:color-mix(in srgb,#C98A1B 35%,var(--line));box-shadow:0 14px 34px rgba(11,27,51,.08)}
+
+.dv-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.6rem}
+.dv-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);color:#C98A1B}
+.dv-ic svg{width:24px;height:24px}
+.dv-n{font:600 .7rem/1 var(--font-b);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.dv-block h3{margin:0;font:700 clamp(1.45rem,2.4vw,1.8rem)/1.15 var(--font-d);letter-spacing:-.02em;color:var(--ink)}
+.dv-text{margin:.7rem 0 0;max-width:44ch;font-size:1rem;line-height:1.65;color:var(--muted)}
+.dv-sub{margin:1.8rem 0 .4rem;font:600 .7rem/1.3 var(--font-b);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dv-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.6rem}
+.dv-list li{position:relative;padding:.7rem 0 .7rem 1rem;border-top:1px solid var(--line);font-size:.92rem;line-height:1.45;color:var(--ink)}
+.dv-list li::before{content:"";position:absolute;left:0;top:1.25rem;width:5px;height:5px;border-radius:50%;background:#C98A1B}
+.dv-note{margin:auto 0 0;padding-top:1.4rem;font-size:.8rem;line-height:1.5;color:var(--muted)}
+
+/* SDS FinTech : bloc bleu nuit, même structure */
+.dv-block.fintech{background:#0B1B33;border-color:rgba(255,255,255,.08);box-shadow:0 14px 34px rgba(11,27,51,.18)}
+.dv-block.fintech:hover{border-color:rgba(240,165,58,.35)}
+.dv-block.fintech .dv-ic{border-color:rgba(255,255,255,.14);color:#F0A53A}
+.dv-block.fintech h3{color:#fff}
+.dv-block.fintech .dv-text,.dv-block.fintech .dv-n,.dv-block.fintech .dv-sub,.dv-block.fintech .dv-note{color:#A9B8CC}
+.dv-block.fintech .dv-list li{color:#E6ECF4;border-top-color:rgba(255,255,255,.1)}
+.dv-block.fintech .dv-list li::before{background:#F0A53A}
+
+@media(max-width:1000px){.dv-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.dv-list{grid-template-columns:1fr}.dv-top{margin-bottom:1.2rem}}
+@media(prefers-reduced-motion:reduce){.dv-block{transition:none}}

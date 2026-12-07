@@ -1,39 +1,48 @@
-import { useRef, useState } from 'react';
 import { useContent } from '../../hooks/useContent';
 import Heading from '../common/Heading';
+import '../../styles/divisions.css';
+
+// Présentation éditoriale de chaque division (les domaines viennent de l'API / de la base)
+const META = {
+  technologies: {
+    icon: <><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /><path d="M9.5 8.5 7.5 10l2 1.5M14.5 8.5l2 1.5-2 1.5" /></>,
+    text: 'Ingénierie informatique, développement logiciel, cloud, infrastructures, cybersécurité et data.',
+  },
+  fintech: {
+    icon: <><rect x="3" y="5.5" width="18" height="13" rx="2.5" /><path d="M3 10h18" /><path d="M7 14.5h4" /><circle cx="16.5" cy="14.5" r="1.5" /></>,
+    text: 'Technologies financières, paiements numériques, intégrations financières et solutions digitales.',
+  },
+};
 
 export default function Divisions() {
   const divisions = useContent('divisions');
-  const [current, setCurrent] = useState(0);
-  const tabRefs = useRef([]);
-
-  const onKeyDown = (e, i) => {
-    const n = divisions.length;
-    const next = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
-    if (next === undefined) return;
-    e.preventDefault();
-    setCurrent(next);
-    tabRefs.current[next]?.focus();
-  };
 
   return (
-    <section id="divisions">
+    <section id="divisions" className="dv">
       <div className="wrap">
         <Heading eyebrow="Domaines d’expertise" title="Deux divisions complémentaires"
           sub="Pour couvrir l’ingénierie informatique et les technologies financières." />
-        <div className="tabs" role="tablist" aria-label="Divisions">
-          {divisions.map((d, i) => (
-            <button key={d.id} ref={(el) => { tabRefs.current[i] = el; }} className="tab" role="tab"
-              id={`t${i}`} aria-selected={i === current} aria-controls={`p${i}`} tabIndex={i === current ? 0 : -1}
-              onClick={() => setCurrent(i)} onKeyDown={(e) => onKeyDown(e, i)}>{d.name}</button>
-          ))}
+        <div className="dv-grid">
+          {divisions.map((d, i) => {
+            const meta = META[d.slug] || {};
+            return (
+              <article className={'dv-block rv ' + (d.slug || '')} key={d.id} aria-labelledby={`dv-${d.id}`}
+                style={{ transitionDelay: `${i * 100}ms` }}>
+                <div className="dv-top">
+                  <span className="dv-ic" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{meta.icon}</svg>
+                  </span>
+                  <span className="dv-n">Division {String(i + 1).padStart(2, '0')}</span>
+                </div>
+                <h3 id={`dv-${d.id}`}>{d.name}</h3>
+                {meta.text && <p className="dv-text">{meta.text}</p>}
+                <h4 className="dv-sub">Principaux domaines d’intervention</h4>
+                <ul className="dv-list">{d.services.map((s) => <li key={s}>{s}</li>)}</ul>
+                {d.regulatory_note && <p className="dv-note">{d.regulatory_note}</p>}
+              </article>
+            );
+          })}
         </div>
-        {divisions.map((d, i) => (
-          <div key={d.id} role="tabpanel" id={`p${i}`} aria-labelledby={`t${i}`} hidden={i !== current}>
-            <ul className="svc">{d.services.map((s) => <li key={s}>{s}</li>)}</ul>
-            {d.regulatory_note && <p className="reg">{d.regulatory_note}</p>}
-          </div>
-        ))}
       </div>
     </section>
   );

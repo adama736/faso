@@ -26,8 +26,17 @@ export default function Approach() {
       <section id="approche" className="alt">
         <div className="wrap">
           <Heading eyebrow="Méthode" title="Du cadrage à l’exploitation" sub="Cinq étapes, validées avec l’institution à chaque passage." />
-          <ol className="steps rv">
-            {STEPS.map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>)}
+          {/* frise : horizontale sur ordinateur, verticale sur mobile */}
+          <ol className="tl">
+            {STEPS.map((s, i) => (
+              <li className="tl-step rv" key={s.title} style={{ transitionDelay: `${i * 90}ms` }}>
+                <span className="tl-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <div className="tl-body">
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))}
           </ol>
         </div>
       </section>
