@@ -43,6 +43,7 @@ const PAGES = {
       ['Services tiers', [
         'Les polices de caractères sont chargées depuis Google Fonts : votre navigateur contacte alors les serveurs de Google, qui reçoivent votre adresse IP.',
         'Le site et le serveur qui reçoit les demandes de contact sont hébergés par Render.',
+        'Certaines vidéos publiées par SDS sont hébergées par YouTube (mode confidentialité renforcée) ou Vimeo. Le lecteur ne se charge que lorsque vous cliquez sur « Lire la vidéo » : à ce moment seulement, votre navigateur contacte ce service, qui reçoit votre adresse IP et peut appliquer ses propres règles (dont des cookies ou un stockage local).',
       ]],
     ],
   },

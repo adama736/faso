@@ -18,6 +18,11 @@ CREATE TABLE IF NOT EXISTS publications (
     created_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS ix_publications_date ON publications(published_on DESC);
+-- Types de publication : annonce, vidéo, image (les publications existantes deviennent des annonces)
+ALTER TABLE publications ADD COLUMN IF NOT EXISTS kind      VARCHAR(10) NOT NULL DEFAULT 'annonce';
+ALTER TABLE publications ADD COLUMN IF NOT EXISTS video_url VARCHAR(500);
+ALTER TABLE publications DROP CONSTRAINT IF EXISTS publications_kind_check;
+ALTER TABLE publications ADD CONSTRAINT publications_kind_check CHECK (kind IN ('annonce', 'video', 'image'));
 
 -- Formulaire de rendez-vous : coordonnées, date souhaitée, type « Rendez-vous »
 ALTER TABLE contact_requests ADD COLUMN IF NOT EXISTS email        VARCHAR(254);

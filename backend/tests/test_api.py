@@ -160,6 +160,27 @@ def test_publication_validation(client, admin_headers):
                        headers=admin_headers).status_code == 422
 
 
+def test_publication_kinds(client, admin_headers):
+    post = lambda body: client.post("/api/admin/publications", json=body, headers=admin_headers)  # noqa: E731
+    # sans type : annonce, sans lien vidéo
+    assert post(PUBLICATION).json()["kind"] == "annonce"
+    # une vidéo exige un lien vidéo, une image exige une image
+    assert post({**PUBLICATION, "kind": "video"}).status_code == 422
+    assert post({**PUBLICATION, "kind": "image", "image_url": ""}).status_code == 422
+    assert post({**PUBLICATION, "kind": "inconnu"}).status_code == 422
+    assert post({**PUBLICATION, "kind": "video", "video_url": "javascript:alert(1)"}).status_code == 422
+
+    video = post({**PUBLICATION, "kind": "video", "video_url": "https://youtu.be/abcdefghijk"})
+    assert video.status_code == 201 and video.json()["video_url"] == "https://youtu.be/abcdefghijk"
+    image = post({**PUBLICATION, "kind": "image", "image_url": "/images/photo.jpg"})
+    assert image.status_code == 201
+    # un lien vidéo n'est gardé que pour une vidéo
+    assert post({**PUBLICATION, "video_url": "https://youtu.be/abcdefghijk"}).json()["video_url"] is None
+
+    kinds = {p["kind"] for p in client.get("/api/publications").json()}
+    assert kinds == {"annonce", "video", "image"}
+
+
 def test_admin_update_validation(client, admin_headers):
     assert client.patch("/api/admin/contacts/999", json={"status": "traite"},
                         headers=admin_headers).status_code == 404

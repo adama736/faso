@@ -77,11 +77,13 @@ CREATE TABLE documents (
 
 CREATE TABLE publications (
     id            SERIAL PRIMARY KEY,
+    kind          VARCHAR(10)  NOT NULL DEFAULT 'annonce' CHECK (kind IN ('annonce', 'video', 'image')),
     title         VARCHAR(200) NOT NULL,
     published_on  DATE         NOT NULL,
     summary       TEXT         NOT NULL,
     link_url      VARCHAR(500),
     image_url     VARCHAR(500),
+    video_url     VARCHAR(500),
     is_published  BOOLEAN      NOT NULL DEFAULT TRUE,
     created_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );

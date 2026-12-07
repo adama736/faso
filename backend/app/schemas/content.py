@@ -1,6 +1,7 @@
 from datetime import date, datetime
+from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class ORMModel(BaseModel):
@@ -72,16 +73,22 @@ class DocumentOut(ORMModel):
 
 URL_PATTERN = r"^(https?://|/)\S+$"  # lien complet, ou chemin du site (/images/…)
 
+# annonce : texte (image facultative) ; video : lien YouTube, Vimeo ou fichier vidéo ;
+# image : photo mise en avant avec sa légende
+PublicationKind = Literal["annonce", "video", "image"]
+
 
 class PublicationIn(BaseModel):
+    kind: PublicationKind = "annonce"
     title: str = Field(min_length=3, max_length=200)
     published_on: date
     summary: str = Field(min_length=10, max_length=2000)
     link_url: str | None = Field(default=None, max_length=500, pattern=URL_PATTERN)
     image_url: str | None = Field(default=None, max_length=500, pattern=URL_PATTERN)
+    video_url: str | None = Field(default=None, max_length=500, pattern=URL_PATTERN)
     is_published: bool = True
 
-    @field_validator("link_url", "image_url", mode="before")
+    @field_validator("link_url", "image_url", "video_url", mode="before")
     @classmethod
     def _blank_to_none(cls, v):
         if isinstance(v, str):
@@ -89,14 +96,26 @@ class PublicationIn(BaseModel):
             return v or None
         return v
 
+    @model_validator(mode="after")
+    def _media_required(self):
+        if self.kind == "video" and not self.video_url:
+            raise ValueError("Une vidéo doit avoir un lien vidéo.")
+        if self.kind == "image" and not self.image_url:
+            raise ValueError("Une image doit avoir une adresse d'image.")
+        if self.kind != "video":
+            self.video_url = None
+        return self
+
 
 class PublicationOut(ORMModel):
     id: int
+    kind: PublicationKind
     title: str
     published_on: date
     summary: str
     link_url: str | None
     image_url: str | None
+    video_url: str | None
 
 
 class PublicationAdminOut(PublicationOut):

@@ -140,18 +140,36 @@ function ContactsPanel({ token, onError, reloadKey }) {
 
 /* ---------- Publications ---------- */
 
+const PUB_KINDS = [
+  { value: 'annonce', label: 'Annonce', hint: 'Texte, avec une image facultative.' },
+  { value: 'video', label: 'Vidéo', hint: 'Lien YouTube ou Vimeo, ou adresse d’un fichier .mp4.' },
+  { value: 'image', label: 'Image', hint: 'Photo mise en avant ; le texte sert de légende.' },
+];
+const kindLabel = (k) => (PUB_KINDS.find((x) => x.value === k) || PUB_KINDS[0]).label;
+
 const emptyPublication = () => ({
-  title: '', published_on: today(), summary: '', link_url: '', image_url: '', is_published: true,
+  kind: 'annonce', title: '', published_on: today(), summary: '', link_url: '', image_url: '', video_url: '', is_published: true,
 });
 
 function PublicationForm({ initial, onSave, onCancel, saving, error }) {
-  const [pub, setPub] = useState(initial);
+  const [pub, setPub] = useState({ kind: 'annonce', video_url: '', ...initial });
   const set = (field) => (e) =>
     setPub((p) => ({ ...p, [field]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
+  const kind = PUB_KINDS.find((k) => k.value === pub.kind) || PUB_KINDS[0];
 
   return (
     <form className="adm-pubform" onSubmit={(e) => { e.preventDefault(); onSave(pub); }}>
       <h2>{initial.id ? 'Modifier la publication' : 'Nouvelle publication'}</h2>
+      <fieldset className="adm-kinds">
+        <legend>Type de publication</legend>
+        {PUB_KINDS.map((k) => (
+          <label key={k.value} className="adm-check">
+            <input type="radio" name="kind" value={k.value} checked={pub.kind === k.value} onChange={set('kind')} />
+            {k.label}
+          </label>
+        ))}
+        <small>{kind.hint}</small>
+      </fieldset>
       <label htmlFor="pt">Titre<input id="pt" required minLength={3} maxLength={200} value={pub.title} onChange={set('title')} /></label>
       <div className="form-row">
         <label htmlFor="pd">Date<input id="pd" type="date" required value={pub.published_on} onChange={set('published_on')} /></label>
@@ -160,12 +178,26 @@ function PublicationForm({ initial, onSave, onCancel, saving, error }) {
           Visible sur le site
         </label>
       </div>
-      <label htmlFor="ps">Texte<textarea id="ps" rows={5} required minLength={10} maxLength={2000} value={pub.summary} onChange={set('summary')} /></label>
-      <label htmlFor="pl">Lien « Lire la suite » (facultatif)
-        <input id="pl" type="url" placeholder="https://…" maxLength={500} value={pub.link_url || ''} onChange={set('link_url')} />
+      {pub.kind === 'video' && (
+        <label htmlFor="pvu">Lien de la vidéo : https://www.youtube.com/watch?v=…, https://youtu.be/…, https://vimeo.com/… ou fichier .mp4
+          <input id="pvu" required maxLength={500} pattern="(https?://|/)\S+" placeholder="https://youtu.be/…"
+            value={pub.video_url || ''} onChange={set('video_url')} />
+        </label>
+      )}
+      <label htmlFor="pi">
+        {pub.kind === 'image' ? 'Image : adresse https://… ou chemin /images/…'
+          : pub.kind === 'video' ? 'Image d’aperçu (facultatif) : adresse https://… ou chemin /images/…'
+            : 'Image (facultatif) : adresse https://… ou chemin /images/…'}
+        <input id="pi" required={pub.kind === 'image'} maxLength={500} pattern="(https?://|/)\S+" value={pub.image_url || ''} onChange={set('image_url')} />
       </label>
-      <label htmlFor="pi">Image (facultatif) : adresse https://… ou chemin /images/…
-        <input id="pi" maxLength={500} pattern="(https?://|/)\S+" value={pub.image_url || ''} onChange={set('image_url')} />
+      {pub.image_url && /^(https?:\/\/|\/)\S+$/.test(pub.image_url) && (
+        <img className="adm-preview" src={pub.image_url} alt="Aperçu de l’image" />
+      )}
+      <label htmlFor="ps">{pub.kind === 'image' ? 'Légende' : 'Texte'}
+        <textarea id="ps" rows={5} required minLength={10} maxLength={2000} value={pub.summary} onChange={set('summary')} />
+      </label>
+      <label htmlFor="pl">Lien « En savoir plus » (facultatif)
+        <input id="pl" type="url" placeholder="https://…" maxLength={500} value={pub.link_url || ''} onChange={set('link_url')} />
       </label>
       {error && <p className="form-status error" role="alert">{error}</p>}
       <div className="adm-actions">
@@ -206,7 +238,7 @@ function PublicationsPanel({ token, onError, reloadKey }) {
       });
       setEditing(null);
     } catch (e) {
-      if (e.status === 422) setFormError('Vérifiez les champs : titre (3 caractères min.), texte (10 min.), liens au format https://…');
+      if (e.status === 422) setFormError('Vérifiez les champs : titre (3 caractères min.), texte (10 min.), liens au format https://… ; une vidéo exige un lien vidéo, une image exige une image.');
       else if (e.status === 401 || e.status === 503) onError(e);
       else setFormError(e.message);
     } finally {
@@ -245,7 +277,7 @@ function PublicationsPanel({ token, onError, reloadKey }) {
           <article key={p.id} className={'adm-req card ' + (p.is_published ? 'st-traite' : 'st-brouillon')}>
             <header>
               <b>{p.title}</b>
-              <span className="tag">{p.is_published ? 'Visible' : 'Masquée'}</span>
+              <span className="tag">{kindLabel(p.kind)} · {p.is_published ? 'Visible' : 'Masquée'}</span>
             </header>
             <p className="adm-msg">{p.summary}</p>
             <div className="adm-foot">

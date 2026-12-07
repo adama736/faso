@@ -88,16 +88,18 @@ class FaqItem(Base):
 
 
 class Publication(Base):
-    """Actualités publiées depuis l'espace d'administration."""
+    """Annonces, vidéos et images publiées depuis l'espace d'administration."""
 
     __tablename__ = "publications"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    kind: Mapped[str] = mapped_column(String(10), default="annonce", server_default="annonce")
     title: Mapped[str] = mapped_column(String(200))
     published_on: Mapped[date] = mapped_column(Date)
     summary: Mapped[str] = mapped_column(Text)
     link_url: Mapped[str | None] = mapped_column(String(500))
     image_url: Mapped[str | None] = mapped_column(String(500))
+    video_url: Mapped[str | None] = mapped_column(String(500))
     is_published: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 

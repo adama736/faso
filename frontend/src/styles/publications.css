@@ -1,0 +1,63 @@
+/* =====================================================================
+   Publications : annonces, vidéos et images gérées depuis l'administration.
+   Grille de cartes sobres ; les vidéos YouTube/Vimeo ne se chargent
+   qu'après un clic ; les images s'agrandissent dans une visionneuse.
+   ===================================================================== */
+.pb-filters{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.4rem}
+.pb-filters button{all:unset;box-sizing:border-box;cursor:pointer;padding:.4rem .9rem;border:1px solid var(--line);border-radius:999px;
+  font-size:.85rem;color:var(--ink);background:var(--surface);transition:border-color .2s,background .2s,color .2s}
+.pb-filters button:hover{border-color:#C98A1B}
+.pb-filters button[aria-pressed="true"]{background:#0B1B33;border-color:#0B1B33;color:#fff}
+.pb-filters button:focus-visible{outline:2px solid #C98A1B;outline-offset:2px}
+
+.pb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1.2rem;align-items:start}
+.pb-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--surface);
+  box-shadow:0 6px 18px rgba(11,27,51,.06)}
+
+/* média : image, vidéo ou lecteur, toujours au format 16/9 */
+.pb-media{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#0B1B33;overflow:hidden}
+.pb-media img,.pb-media video,.pb-media iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}
+.pb-media video{object-fit:contain;background:#000}
+.k-image .pb-media{aspect-ratio:4/3}
+
+.pb-play,.pb-zoom{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/9;
+  background:radial-gradient(circle at 50% 40%,#1B3A66,#0B1B33 70%);color:#fff;text-decoration:none}
+.k-image .pb-zoom{aspect-ratio:4/3;background:#0B1B33}
+.pb-play img,.pb-zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.pb-play img{opacity:.7}
+.pb-play-ic{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#F0A53A;color:#0B1B33;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .2s}
+.pb-play-ic svg{margin-left:3px}
+.pb-play small{position:absolute;left:.8rem;right:.8rem;bottom:.6rem;font-size:.72rem;color:#DCE5F2;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.pb-play:hover .pb-play-ic{transform:scale(1.06)}
+.pb-zoom:hover img{transform:scale(1.03)}
+.pb-play:focus-visible,.pb-zoom:focus-visible{outline:3px solid #F0A53A;outline-offset:-3px}
+
+/* texte */
+.pb-body{display:flex;flex-direction:column;gap:.55rem;padding:1.1rem 1.2rem 1.3rem}
+.pb-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;margin:0;font-size:.78rem;color:var(--muted)}
+.pb-kind{padding:.12rem .55rem;border-radius:999px;background:rgba(201,138,27,.12);color:#9A6510;font-weight:600;font-size:.7rem;
+  letter-spacing:.06em;text-transform:uppercase}
+.pb-card h3{margin:0;font:700 1.08rem/1.3 var(--font-d);color:var(--ink)}
+.pb-text{margin:0;color:var(--muted);font-size:.92rem;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.pb-link{align-self:flex-start;margin-top:.2rem;color:var(--ink);font-size:.88rem;font-weight:600;text-decoration:none;
+  border-bottom:1px solid rgba(201,138,27,.6);padding-bottom:1px}
+.pb-link:hover{color:#C98A1B}
+.pb-link:focus-visible{outline:2px solid #C98A1B;outline-offset:3px}
+
+/* visionneuse d'image */
+.pb-box{max-width:min(1100px,94vw);max-height:92vh;padding:0;border:0;border-radius:14px;background:#0B1B33;color:#E6ECF4;overflow:auto}
+.pb-box::backdrop{background:rgba(4,10,22,.82)}
+.pb-box figure{margin:0}
+.pb-box img{display:block;max-width:100%;max-height:76vh;margin:0 auto;object-fit:contain}
+.pb-box figcaption{display:flex;flex-direction:column;gap:.3rem;padding:1rem 1.2rem 1.2rem;font-size:.9rem;line-height:1.5;white-space:pre-line}
+.pb-box figcaption b{font-family:var(--font-d);font-size:1.05rem;color:#fff}
+.pb-close{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;top:.6rem;right:.6rem;display:grid;place-items:center;width:40px;height:40px;
+  border-radius:50%;background:rgba(11,27,51,.8);color:#fff;font-size:1.6rem;line-height:1}
+.pb-close:focus-visible{outline:2px solid #F0A53A;outline-offset:2px}
+
+@media(max-width:560px){
+  .pb-body{padding:1rem 1rem 1.1rem}
+  .pb-play-ic{width:50px;height:50px}
+}
+@media(prefers-reduced-motion:reduce){.pb-play img,.pb-zoom img,.pb-play-ic{transition:none}}

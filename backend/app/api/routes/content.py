@@ -59,7 +59,7 @@ def list_documents(db: Session = Depends(get_db)):
 
 
 @router.get("/publications", response_model=list[PublicationOut])
-def list_publications(limit: int = Query(default=12, ge=1, le=50), db: Session = Depends(get_db)):
+def list_publications(limit: int = Query(default=24, ge=1, le=50), db: Session = Depends(get_db)):
     stmt = (
         select(Publication)
         .where(Publication.is_published.is_(True))
