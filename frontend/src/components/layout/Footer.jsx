@@ -1,10 +1,6 @@
-import { OFFICES, telLink } from '../../config/site';
 import { prefersReducedMotion } from '../../hooks/usePageEffects';
-import Flag from '../common/Flag';
 import Logo from '../common/Logo';
 import '../../styles/footer.css';
-
-const COUNTRY = { Ouagadougou: 'Burkina Faso', Bamako: 'Mali' };
 
 // Pages dédiées (routes #/…), affichées par main.jsx
 export const LEGAL_LINKS = [
@@ -13,10 +9,12 @@ export const LEGAL_LINKS = [
   { href: '#/accessibilite', label: 'Accessibilité' },
 ];
 
+// Liens de navigation uniquement : les coordonnées (téléphones, bureaux)
+// figurent dans la section Contact et ne sont pas répétées ici.
 const COLUMNS = [
   { title: 'Entreprise', links: [
     { href: '#apropos', label: 'À propos' },
-    { href: '#approche', label: 'Notre approche' },
+    { href: '#equipe', label: 'Gouvernance' },
     { href: '#divisions', label: 'Nos divisions' },
     { href: '#portfolio', label: 'International' },
   ] },
@@ -24,14 +22,13 @@ const COLUMNS = [
     { href: '#technologies', label: 'Technologies' },
     { href: '#divisions', label: 'FinTech' },
     { href: '#expertises', label: 'Cybersécurité' },
-    { href: '#vitrine', label: 'Nos réalisations' },
-    { href: '#applications', label: 'Nos références' },
+    { href: '#vitrine', label: 'Réalisations et références' },
   ] },
-  { title: 'Assistance', links: [
+  { title: 'Ressources', links: [
     { href: '#faq', label: 'Questions fréquentes' },
-    { chat: true, label: 'Poser une question' },
+    { chat: true, label: 'Assistance' },
+    { href: '#f', label: 'Partenariats' },
     { href: '#contact', label: 'Contact' },
-    { href: '#f', label: 'Demander un rendez-vous' },
   ] },
 ];
 
@@ -59,30 +56,13 @@ export default function Footer({ onOpenChat }) {
                     {l.chat
                       ? (onOpenChat
                         ? <button type="button" className="ft-link" onClick={onOpenChat}>{l.label}</button>
-                        : <a className="ft-link" href="#contact">{l.label}</a>)
+                        : <a className="ft-link" href="#faq">{l.label}</a>)
                       : <a className="ft-link" href={l.href}>{l.label}</a>}
                   </li>
                 ))}
               </ul>
             </nav>
           ))}
-
-          <div className="ft-col ft-offices">
-            <h2>Nos bureaux</h2>
-            {OFFICES.map((o) => (
-              <div className="ft-office" key={o.city}>
-                <p className="ft-city">
-                  <Flag country={COUNTRY[o.city]} className="ft-flag" />
-                  <span>{o.city}<span className="sr-comma">, </span><small>{COUNTRY[o.city]}</small></span>
-                </p>
-                <ul>
-                  {o.phones.map((p) => (
-                    <li key={p}><a className="ft-link ft-tel" href={telLink(p)} aria-label={`Appeler le ${p}`}>{p}</a></li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
         </div>
 
         <div className="ft-bottom">
