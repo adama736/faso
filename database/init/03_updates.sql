@@ -100,4 +100,31 @@ CREATE TABLE IF NOT EXISTS site_status (
 );
 INSERT INTO site_status (id, maintenance) VALUES (1, FALSE) ON CONFLICT (id) DO NOTHING;
 
+-- FAQ : nouvelles questions (administrations, banques, entreprises, partenaires).
+-- Les trois anciennes questions sont retirées ; leur contenu est repris dans les nouvelles réponses.
+DELETE FROM faq_items WHERE question IN (
+    'SDS exerce-t-elle des activités financières réglementées ?',
+    'Pouvez-vous intégrer Mobile Money et les banques ?',
+    'Comment demander un devis ?');
+INSERT INTO faq_items (question, answer, position)
+SELECT v.question, v.answer, v.position FROM (VALUES
+  ('Quels types de projets SDS accompagne-t-elle ?',
+   'SDS accompagne la digitalisation des services publics (registres, identité, titres, immatriculation, démarches en ligne), les solutions de paiement et de finance numérique (portefeuilles électroniques, paiement mobile, QR Code, interopérabilité), ainsi que le développement d’applications web et mobiles, les infrastructures cloud, la cybersécurité et les projets data et intelligence artificielle.', 1),
+  ('SDS intervient-elle auprès des administrations et des banques ?',
+   'Oui. SDS accompagne les administrations, les institutions financières et les entreprises. Pour les services financiers, SDS conçoit et intègre les technologies ; les activités réglementées sont réalisées dans le respect des autorisations applicables, directement ou via des partenaires agréés.', 2),
+  ('Comment se déroule un projet de digitalisation ?',
+   'En cinq étapes, validées avec l’institution à chaque passage : le cadrage (besoin, périmètre, cadre réglementaire), la conception (architecture, parcours utilisateurs, sécurité, interopérabilité), le développement (logiciel, mobile, API et intégrations, par sprints), le déploiement (cloud, intégration et déploiement continus, formation des équipes, mise en service), puis l’exploitation (supervision, maintenance et support).', 3),
+  ('Quelles technologies SDS utilise-t-elle ?',
+   'Les équipes travaillent notamment avec Java / Spring, Python, Node.js, React et Flutter pour le développement ; PostgreSQL, Oracle, Redis et Kafka pour les données ; Docker, Kubernetes et l’intégration et le déploiement continus (CI/CD) ; ainsi que les environnements cloud AWS, Azure et Google Cloud. Les choix techniques dépendent des contraintes de chaque projet et des systèmes déjà en place.', 4),
+  ('Comment obtenir une proposition technique et financière ?',
+   'Présentez votre besoin par le formulaire de contact en précisant le contexte, les objectifs et les délais envisagés, ou écrivez-nous sur WhatsApp ou par téléphone. Après un échange pour préciser le périmètre, l’équipe établit une proposition technique et financière adaptée.', 5),
+  ('Comment demander un partenariat avec SDS ?',
+   'Choisissez l’objet « Demande de partenariat » dans le formulaire de contact, en présentant votre organisation et le type de collaboration envisagée. SDS étudie les collaborations avec les acteurs de la finance et du paiement, du cloud et de la technologie, ainsi qu’avec les institutions et les investisseurs.', 6),
+  ('SDS peut-elle intégrer des systèmes existants ?',
+   'Oui. L’interopérabilité est prise en compte dès la conception : les nouvelles solutions sont reliées aux systèmes en place par des API, y compris avec les opérateurs Mobile Money et les banques, sous réserve des accords commerciaux, techniques et réglementaires avec chaque établissement.', 7),
+  ('Comment contacter les équipes SDS ?',
+   'Par le formulaire de contact de ce site, sur WhatsApp, ou par téléphone : à Ouagadougou au +226 70 26 46 70 ou au +226 76 24 52 72, à Bamako au +223 73 00 88 82.', 8)
+) AS v(question, answer, position)
+WHERE NOT EXISTS (SELECT 1 FROM faq_items f WHERE f.question = v.question);
+
 COMMIT;

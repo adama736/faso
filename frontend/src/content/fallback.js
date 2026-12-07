@@ -92,12 +92,23 @@ export const FALLBACK = {
   ],
 
   faq: [
-    { id: 1, question: 'SDS exerce-t-elle des activités financières réglementées ?',
-      answer: 'SDS conçoit et intègre des technologies financières. Les activités réglementées sont réalisées dans le respect des autorisations applicables, directement ou via des partenaires agréés.' },
-    { id: 2, question: 'Pouvez-vous intégrer Mobile Money et les banques ?',
-      answer: 'Oui, sous réserve des accords commerciaux, techniques et réglementaires avec chaque opérateur ou établissement.' },
-    { id: 3, question: 'Comment demander un devis ?',
-      answer: 'Utilisez le formulaire de contact, écrivez-nous sur WhatsApp ou appelez-nous en précisant votre type de projet : informatique, FinTech ou partenariat.' },
+    // Doit rester identique aux questions de database/init/03_updates.sql
+    { id: 1, question: 'Quels types de projets SDS accompagne-t-elle ?',
+      answer: 'SDS accompagne la digitalisation des services publics (registres, identité, titres, immatriculation, démarches en ligne), les solutions de paiement et de finance numérique (portefeuilles électroniques, paiement mobile, QR Code, interopérabilité), ainsi que le développement d’applications web et mobiles, les infrastructures cloud, la cybersécurité et les projets data et intelligence artificielle.' },
+    { id: 2, question: 'SDS intervient-elle auprès des administrations et des banques ?',
+      answer: 'Oui. SDS accompagne les administrations, les institutions financières et les entreprises. Pour les services financiers, SDS conçoit et intègre les technologies ; les activités réglementées sont réalisées dans le respect des autorisations applicables, directement ou via des partenaires agréés.' },
+    { id: 3, question: 'Comment se déroule un projet de digitalisation ?',
+      answer: 'En cinq étapes, validées avec l’institution à chaque passage : le cadrage (besoin, périmètre, cadre réglementaire), la conception (architecture, parcours utilisateurs, sécurité, interopérabilité), le développement (logiciel, mobile, API et intégrations, par sprints), le déploiement (cloud, intégration et déploiement continus, formation des équipes, mise en service), puis l’exploitation (supervision, maintenance et support).' },
+    { id: 4, question: 'Quelles technologies SDS utilise-t-elle ?',
+      answer: 'Les équipes travaillent notamment avec Java / Spring, Python, Node.js, React et Flutter pour le développement ; PostgreSQL, Oracle, Redis et Kafka pour les données ; Docker, Kubernetes et l’intégration et le déploiement continus (CI/CD) ; ainsi que les environnements cloud AWS, Azure et Google Cloud. Les choix techniques dépendent des contraintes de chaque projet et des systèmes déjà en place.' },
+    { id: 5, question: 'Comment obtenir une proposition technique et financière ?',
+      answer: 'Présentez votre besoin par le formulaire de contact en précisant le contexte, les objectifs et les délais envisagés, ou écrivez-nous sur WhatsApp ou par téléphone. Après un échange pour préciser le périmètre, l’équipe établit une proposition technique et financière adaptée.' },
+    { id: 6, question: 'Comment demander un partenariat avec SDS ?',
+      answer: 'Choisissez l’objet « Demande de partenariat » dans le formulaire de contact, en présentant votre organisation et le type de collaboration envisagée. SDS étudie les collaborations avec les acteurs de la finance et du paiement, du cloud et de la technologie, ainsi qu’avec les institutions et les investisseurs.' },
+    { id: 7, question: 'SDS peut-elle intégrer des systèmes existants ?',
+      answer: 'Oui. L’interopérabilité est prise en compte dès la conception : les nouvelles solutions sont reliées aux systèmes en place par des API, y compris avec les opérateurs Mobile Money et les banques, sous réserve des accords commerciaux, techniques et réglementaires avec chaque établissement.' },
+    { id: 8, question: 'Comment contacter les équipes SDS ?',
+      answer: 'Par le formulaire de contact de ce site, sur WhatsApp, ou par téléphone : à Ouagadougou au +226 70 26 46 70 ou au +226 76 24 52 72, à Bamako au +223 73 00 88 82.' },
   ],
 
   // Les publications sont gérées depuis l'espace admin : rien à afficher sans l'API.

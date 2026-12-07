@@ -4,6 +4,7 @@ import { api } from '../../services/api';
 import CopyButton from '../common/CopyButton';
 import Flag from '../common/Flag';
 import '../../styles/contact.css';
+import '../../styles/faq.css';
 
 // Doit rester identique à la liste RequestType du serveur (schemas/contact.py)
 const TYPES = [
@@ -216,9 +217,15 @@ function ContactForm() {
 export default function Contact() {
   return (
     <>
-      <div className="cta-band"><div className="wrap">
-        <div><h2>Un projet numérique ou financier ?</h2><p>Parlons de votre besoin : notre équipe d’ingénieurs vous répond sous 24 h ouvrées.</p></div>
-        <a className="btn" href={waLink('Bonjour SDS, j’ai un projet à discuter.')}>Discuter de mon projet →</a>
+      {/* bandeau final (styles dans faq.css, à la suite de la FAQ) */}
+      <div className="fin"><div className="wrap">
+        <div className="fin-box">
+          <div>
+            <h2>Un projet numérique ou financier ?</h2>
+            <p>Présentez-nous vos objectifs. Notre équipe étudiera votre besoin et vous accompagnera dans la concrétisation de votre projet.</p>
+          </div>
+          <a className="fin-btn" href="#contact">Présenter mon projet <span aria-hidden="true">→</span></a>
+        </div>
       </div></div>
 
       <section id="contact" className="contact">
