@@ -42,7 +42,7 @@ UPDATE team_members SET role = 'Directeur Exécutif'
  WHERE full_name = 'Bandé Hamadoum Yidi Gani' AND role <> 'Directeur Exécutif';
 
 INSERT INTO team_members (full_name, role, photo_url, avatar_url, position)
-SELECT 'Darame Bassekou', 'Chief Digital Officer (CDO)',
+SELECT 'Darame Bassekou', 'Data Scientist',
        '/images/team/darame-bassekou.jpg', '/images/team/darame-bassekou-avatar.jpg', 4
  WHERE NOT EXISTS (SELECT 1 FROM team_members WHERE full_name = 'Darame Bassekou');
 
@@ -51,8 +51,8 @@ UPDATE team_members SET position = 1 WHERE full_name = 'Bandé Hamadoum Yidi Gan
 UPDATE team_members SET position = 2 WHERE full_name = 'Adama Coulibaly' AND position <> 2;
 UPDATE team_members SET role = 'Directeur Technique'
  WHERE full_name = 'Sikirou Cherif' AND role <> 'Directeur Technique';
-UPDATE team_members SET role = 'Chef Digital (CDO)'
- WHERE full_name = 'Darame Bassekou' AND role <> 'Chef Digital (CDO)';
+UPDATE team_members SET role = 'Data Scientist'
+ WHERE full_name = 'Darame Bassekou' AND role <> 'Data Scientist';
 INSERT INTO team_members (full_name, role, photo_url, avatar_url, position)
 SELECT 'Malick Traoré', 'Responsable des contrats et partenariats',
        '/images/team/malick-traore.jpg', '/images/team/malick-traore-avatar.jpg', 5

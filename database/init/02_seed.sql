@@ -94,7 +94,7 @@ INSERT INTO team_members (full_name, role, photo_url, avatar_url, position) VALU
      '/images/team/sikirou-cherif.jpg', '/images/team/sikirou-cherif-avatar.jpg', 3),
   ('Idie Ammine Ouedraogo', 'Chief Technology Officer (CTO)',
      '/images/team/idie-ammine-ouedraogo.jpg', '/images/team/idie-ammine-ouedraogo-avatar.jpg', 4),
-  ('Darame Bassekou', 'Chef Digital (CDO)',
+  ('Darame Bassekou', 'Data Scientist',
      '/images/team/darame-bassekou.jpg', '/images/team/darame-bassekou-avatar.jpg', 5),
   ('Malick Traoré', 'Responsable des contrats et partenariats',
      '/images/team/malick-traore.jpg', '/images/team/malick-traore-avatar.jpg', 6),
