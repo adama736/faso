@@ -145,7 +145,7 @@
 .cx-screen{animation:cxIn .9s cubic-bezier(.2,.7,.2,1) .1s both,cxFloat 9s ease-in-out 1.2s infinite}
 .cx-phone{animation:cxIn .9s cubic-bezier(.2,.7,.2,1) .35s both,cxFloat 7s ease-in-out 1.4s infinite reverse}
 .cx-badge{animation:cxIn .9s cubic-bezier(.2,.7,.2,1) .6s both,cxFloat 6s ease-in-out 1.8s infinite}
-.cx-plot,.cx-spark{animation:cxDraw 1.5s ease-out .8s both}
+.cx-plot,.cx-spark{animation:cxDraw 1.1s ease-out .1s both}
 @keyframes cxIn{from{opacity:0;translate:0 2.2em}to{opacity:1;translate:0 0}}
 @keyframes cxFloat{0%,100%{translate:0 0}50%{translate:0 -.7em}}
 @keyframes cxDraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
@@ -155,3 +155,102 @@
 
 .cx-app>*{flex-shrink:0}
 .cx-row>*,.cx-domains>*,.cx-metrics>*{min-width:0;overflow:hidden}
+
+/* =====================================================================
+   Démonstration animée : modules synchronisés (couleur du module : --mc)
+   ===================================================================== */
+.cx-top{position:relative}
+.cx-prog{position:absolute;left:0;bottom:0;width:100%;height:.18em;background:var(--mc);opacity:.9;transform-origin:left;animation:cxProg linear both}
+@keyframes cxProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.cx-tools>i.dot::after{animation:cxPing 1.2s ease-out .8s 2}
+@keyframes cxPing{0%{box-shadow:0 0 0 .15em #0E2547,0 0 0 0 rgba(240,165,58,.7)}100%{box-shadow:0 0 0 .15em #0E2547,0 0 0 .8em rgba(240,165,58,0)}}
+
+.cx-nav span{transition:background .4s,color .4s,box-shadow .4s}
+.cx-nav span.on{background:linear-gradient(90deg,var(--mc),color-mix(in srgb,var(--mc) 70%,#0B1B33));box-shadow:0 .4em 1.2em color-mix(in srgb,var(--mc) 35%,transparent)}
+.cx-head strong{font-size:1.5em;white-space:nowrap}
+
+.cx-fade{animation:cxFadeIn .5s ease both}
+@keyframes cxFadeIn{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
+
+/* indicateurs : jauge animée */
+.cx-metrics u{background:#E3E9F1;overflow:hidden}
+.cx-metrics u s{display:block;height:100%;border-radius:inherit;background:#16A34A;transition:width 1s cubic-bezier(.2,.7,.2,1);animation:cxGrow 1.1s ease-out .3s backwards}
+@keyframes cxGrow{from{width:0}}
+.cx-metrics b{font-variant-numeric:tabular-nums}
+.cx-donut circle{transition:stroke-dasharray .9s ease,stroke-dashoffset .9s ease}
+
+/* ---------- téléphone : écrans successifs ---------- */
+.cx-app>.cx-scr{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;animation:cxScr .55s ease both}
+@keyframes cxScr{from{opacity:0;transform:translateX(1.2em)}to{opacity:1;transform:none}}
+.cx-scr>*{flex-shrink:0}
+.cx-demo{margin-left:auto;align-self:flex-start;padding:.3em .65em;border-radius:99em;font-style:normal;font-size:.58em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#DCE6F2;background:rgba(255,255,255,.12)}
+.cx-bal{background:linear-gradient(140deg,color-mix(in srgb,var(--mc) 40%,#1A4A8A),#0D2A55)}
+.cx-bal::after{background:radial-gradient(closest-side,color-mix(in srgb,var(--mc) 75%,transparent),transparent)}
+.cx-bal b.sm{font-size:1.22em;white-space:normal}
+.cx-bal small.cx-to{display:block;margin-top:.35em;font-size:.72em;color:#A9BBD2}
+.cx-scr>.cx-bal+.cx-ops{margin-top:.9em}
+.cx-ops p em.wait{color:#D98A18}.cx-ops p em.new{color:#2F74B5}
+
+/* démarches : étapes */
+.cx-steps{display:grid;grid-template-columns:repeat(4,1fr);padding:1em .7em .8em}
+.cx-steps span{position:relative;display:flex;flex-direction:column;align-items:center;gap:.4em;font-size:.64em;font-weight:600;color:#8592A6}
+.cx-steps span:not(:first-child)::before{content:"";position:absolute;top:1.3em;right:50%;width:100%;height:.16em;background:#E3E9F1}
+.cx-steps span.done:not(:first-child)::before{background:var(--mc)}
+.cx-steps i{position:relative;z-index:1;width:2.6em;height:2.6em;display:grid;place-items:center;border-radius:50%;font-style:normal;font-weight:700;color:#8592A6;background:#fff;box-shadow:inset 0 0 0 .15em #E3E9F1}
+.cx-steps span.done{color:#33435A}
+.cx-steps span.done i{color:#fff;background:var(--mc);box-shadow:none}
+.cx-steps i svg{width:1.7em;height:1.7em}
+
+/* analyse IA : barres + conseil */
+.cx-sbar{display:grid;grid-template-columns:5.8em 1fr 2.6em;align-items:center;gap:.5em;padding:.5em 0;border-top:1px solid #EEF2F7;font-size:.72em;color:#33435A}
+.cx-sbar u{display:block;height:.55em;border-radius:1em;background:#EEF2F7;overflow:hidden}
+.cx-sbar s{display:block;height:100%;border-radius:inherit;animation:cxGrow .9s ease-out .25s backwards}
+.cx-sbar b{text-align:right;color:#0B1B33}
+.cx-tip{display:flex;align-items:flex-start;gap:.6em;margin:.7em .8em 0;padding:.7em .8em;border-radius:1em;font-size:.72em;line-height:1.35;color:#33435A;
+  background:color-mix(in srgb,var(--mc) 10%,#fff);box-shadow:inset 0 0 0 .1em color-mix(in srgb,var(--mc) 28%,#fff)}
+.cx-tip i{flex:none;width:2.4em;height:2.4em;display:grid;place-items:center;border-radius:.8em;color:#fff;background:var(--mc)}
+.cx-tip i svg{width:1.4em;height:1.4em}
+.cx-tip b{display:block;margin-bottom:.15em;color:#0B1B33}
+
+/* transfert : suivi en temps réel */
+.cx-line p i{color:var(--mc);background:color-mix(in srgb,var(--mc) 13%,#fff)}
+.cx-btn{display:block;margin:.8em .8em 0;padding:.8em;border-radius:1em;text-align:center;font-size:.82em;font-weight:700;color:#fff;background:var(--mc);box-shadow:0 .6em 1.4em color-mix(in srgb,var(--mc) 35%,transparent)}
+
+/* sécurité : empreinte + code */
+.cx-fp{display:flex;flex-direction:column;align-items:center;gap:.55em;padding:1.3em 0 .7em}
+.cx-fp i{width:5em;height:5em;display:grid;place-items:center;border-radius:50%;color:var(--mc);background:#fff;
+  box-shadow:0 .4em 1.2em rgba(11,27,51,.12),0 0 0 .45em color-mix(in srgb,var(--mc) 14%,transparent);animation:cxPulse 1.8s ease-in-out infinite}
+.cx-fp svg{width:2.7em;height:2.7em}
+.cx-fp small{font-size:.72em;color:#5B6B80}
+@keyframes cxPulse{50%{box-shadow:0 .4em 1.2em rgba(11,27,51,.12),0 0 0 .9em color-mix(in srgb,var(--mc) 6%,transparent)}}
+.cx-otp{margin:0 .8em;padding:.7em .8em;border-radius:1em;text-align:center;background:#fff;box-shadow:0 .3em 1em rgba(11,27,51,.07)}
+.cx-otp small{font-size:.68em;color:#8592A6}
+.cx-otp span{display:flex;justify-content:center;gap:.35em;margin-top:.45em}
+.cx-otp i{width:1.9em;height:2.3em;display:grid;place-items:center;border-radius:.5em;font-style:normal;font-weight:800;font-size:.95em;color:#B7C2D2;background:#F3F6FB}
+.cx-otp i.on{color:#0B1B33;background:color-mix(in srgb,var(--mc) 12%,#fff);box-shadow:inset 0 0 0 .1em var(--mc)}
+.cx-safe{display:flex;align-items:center;justify-content:center;gap:.4em;margin:.75em .8em 0;font-size:.68em;color:#5B6B80}
+.cx-safe svg{flex:none;width:1.4em;height:1.4em;color:var(--mc)}
+
+/* reçu de paiement */
+.cx-rcpt p{justify-content:space-between;padding:.55em 0}
+.cx-rcpt p small{font-size:.7em}
+.cx-rcpt p b{display:inline;margin-left:auto;font-size:.76em}
+
+/* notification de transaction */
+.cx-note{position:absolute;z-index:5;top:2.9em;left:.6em;right:.6em;display:flex;align-items:center;gap:.6em;padding:.65em .7em;border-radius:1.1em;color:#0B1B33;
+  background:rgba(255,255,255,.97);box-shadow:0 1em 2em rgba(0,0,0,.3);animation:cxNote 4s cubic-bezier(.2,.7,.2,1) .7s both}
+.cx-note i{flex:none;width:2.4em;height:2.4em;display:grid;place-items:center;border-radius:.75em;color:#fff;background:var(--mc)}
+.cx-note i svg{width:1.4em;height:1.4em}
+.cx-note span{flex:1;min-width:0}
+.cx-note b{display:block;font-size:.78em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-note small{font-size:.66em;color:#5B6B80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-note time{align-self:flex-start;font-size:.56em;color:#8592A6}
+@keyframes cxNote{0%{opacity:0;transform:translateY(-130%)}10%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-130%)}}
+
+/* pause (survol, hors écran) */
+.paused .cx-prog,.paused .cx-note,.paused .cx-fp i{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.cx-fade,.cx-scr,.cx-prog,.cx-note,.cx-fp i,.cx-metrics u s,.cx-sbar s{animation:none}.cx-nav span,.cx-donut circle,.cx-metrics u s{transition:none}}
+/* titres du téléphone et libellés : une seule ligne */
+.cx-app-head>span:not(.cx-logo){min-width:0}
+.cx-app-head b,.cx-app-head small,.cx-metrics small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-app-head b{font-size:1.15em}
