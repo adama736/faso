@@ -3,8 +3,8 @@
 // vient de l'API / PostgreSQL ; ici ne figurent que les textes de mise en page.
 
 export const TICKER_WORDS = [
-  'Paiements', 'Identité numérique', 'Mobile Money', 'Cloud & DevOps', 'Cybersécurité',
-  'Data & IA', 'KYC / AML', 'Multidevises', 'Administration digitale',
+  'Cybersécurité', 'Data et intelligence artificielle', 'KYC / AML', 'Multidevises', 'Administration digitale',
+  'Paiements', 'Identité numérique', 'Mobile Money', 'Cloud et DevOps',
 ];
 
 // Ligne sous les boutons de l'accueil

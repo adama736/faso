@@ -56,7 +56,7 @@ export default function Hero() {
       </div>
 
       <div className="ticker" aria-hidden="true">
-        <div>{[...TICKER_WORDS, ...TICKER_WORDS].map((w, i) => <span key={i}>{w} ◆</span>)}</div>
+        <div>{[...TICKER_WORDS, ...TICKER_WORDS].map((w, i) => <span key={i}>{w}</span>)}</div>
       </div>
 
       <div className="trust"><div className="wrap">

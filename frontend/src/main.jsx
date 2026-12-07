@@ -5,6 +5,7 @@ import MaintenancePage from './components/MaintenancePage';
 import { api } from './services/api';
 import './styles/global.css';
 import './styles/additions.css';
+import './styles/home.css';
 
 // L'espace d'administration n'est chargé que si on l'ouvre (site/#/admin).
 const AdminPage = lazy(() => import('./components/admin/AdminPage'));

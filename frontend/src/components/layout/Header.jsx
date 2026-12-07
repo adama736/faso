@@ -62,15 +62,22 @@ export default function Header() {
               </div>
             ))}
           </nav>
-          <a className="nav-cta" href="#contact">✉ <span>Contact</span></a>
+          <a className="nav-cta" href="#contact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M4 7l8 6 8-6" />
+            </svg>
+            <span>Contact</span>
+          </a>
           <div className="tools">
             <div className="tool-group" role="group" aria-label="Affichage">
               <button onClick={decreaseFont} aria-label="Réduire la taille du texte">A−</button>
               <button onClick={increaseFont} aria-label="Augmenter la taille du texte">A+</button>
               <button onClick={toggleTheme} aria-label="Changer de thème clair ou sombre">◐</button>
             </div>
-            <button className="burger" aria-label="Ouvrir le menu" aria-expanded={menuOpen} aria-controls="mob"
-              onClick={() => setMenuOpen((o) => !o)}>{menuOpen ? '✕' : '☰'}</button>
+            <button className="burger" aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={menuOpen} aria-controls="mob"
+              onClick={() => setMenuOpen((o) => !o)}>
+              <span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" />
+            </button>
           </div>
         </div>
       </header>
@@ -82,7 +89,7 @@ export default function Header() {
               {l.children.map((c) => <a key={c.href + c.label} href={c.href} className="mob-sub">{c.label}</a>)}
             </div>
           : <a key={l.href} href={l.href}>{l.label}</a>))}
-        <a className="mob-cta" href="#contact">✉ Contact</a>
+        <a className="mob-cta" href="#contact">Nous contacter</a>
       </nav>
     </>
   );

@@ -19,7 +19,7 @@ export default function HeroNetwork() {
       W = r.width; H = r.height;
       cv.width = W * dpr; cv.height = H * dpr;
       x.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(70, (W * H) / 14000));
+      const n = Math.round(Math.min(55, (W * H) / 19000)); // réseau discret : moins de points
       N = Array.from({ length: n }, () => ({
         x: Math.random() * W, y: Math.random() * H,
         vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
@@ -39,13 +39,13 @@ export default function HeroNetwork() {
         for (let j = i + 1; j < N.length; j++) {
           const d = Math.hypot(N[i].x - N[j].x, N[i].y - N[j].y);
           if (d < 130) {
-            x.globalAlpha = (1 - d / 130) * 0.45; x.strokeStyle = t;
+            x.globalAlpha = (1 - d / 130) * 0.26; x.strokeStyle = t;
             x.beginPath(); x.moveTo(N[i].x, N[i].y); x.lineTo(N[j].x, N[j].y); x.stroke();
           }
         }
       }
-      x.globalAlpha = 0.9; x.fillStyle = a;
-      N.forEach((p, i) => { x.beginPath(); x.arc(p.x, p.y, i % 9 === 0 ? 3.2 : 1.8, 0, 7); x.fill(); });
+      x.globalAlpha = 0.55; x.fillStyle = a;
+      N.forEach((p, i) => { x.beginPath(); x.arc(p.x, p.y, i % 9 === 0 ? 2.4 : 1.5, 0, 7); x.fill(); });
       if (!reduce && run) id = requestAnimationFrame(draw);
     }
 
