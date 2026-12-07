@@ -4,23 +4,26 @@ import { PARTNER_GROUPS } from '../../content/static';
 const PARTNERS = PARTNER_GROUPS.flatMap((g) => g.items.map((name) => ({ name, icon: g.icon, family: g.title })));
 import { useContent } from '../../hooks/useContent';
 import Heading from '../common/Heading';
+import '../../styles/org.css';
 
-// « Chief Technology Officer (CTO) » → intitulé + sigle affiché à part
-const splitRole = (role) => {
-  const m = role.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
-  return m ? { title: m[1], code: m[2] } : { title: role, code: null };
-};
-
-function OrgNode({ m, level = 'kid' }) {
-  const { title, code } = splitRole(m.role);
+// Carte d'un dirigeant : portrait circulaire, nom, fonction complète (pas de pastille sur la photo).
+// Aucune biographie n'est publiée : la carte n'ouvre donc pas de fiche.
+function Person({ m, level }) {
   return (
-    <div className={'org-node ' + level}>
-      <div className="org-ph">
-        <img src={m.avatar_url} width="360" height="360" alt={`Portrait de ${m.full_name}, ${m.role}`} loading="lazy" />
-        {code && <em className="org-code">{code}</em>}
-      </div>
-      <b>{m.full_name}</b>
-      <span className="org-role">{title}</span>
+    <article className={'ox-card ' + level}>
+      <img className="ox-ph" src={m.avatar_url} width="360" height="360" alt={`Portrait de ${m.full_name}`}
+        loading="lazy" decoding="async" />
+      <h4 className="ox-name">{m.full_name}</h4>
+      <p className="ox-role">{m.role}</p>
+    </article>
+  );
+}
+
+function Level({ label, children, className = '' }) {
+  return (
+    <div className={'ox-level ' + className}>
+      <p className="ox-label">{label}</p>
+      {children}
     </div>
   );
 }
@@ -33,23 +36,25 @@ export default function Team() {
       <div className="wrap">
         <Heading eyebrow="Équipe" title="20 ingénieurs, 20 spécialités"
           sub="Une équipe pluridisciplinaire pour concevoir des plateformes nationales, des solutions FinTech, des applications mobiles et des infrastructures numériques pour les administrations et les entreprises." />
-        <div className="org-head">
+        <div className="ox-head">
           <h3>Direction</h3>
           <p>Organigramme de l’équipe dirigeante</p>
         </div>
         {/* organigramme : 1er = Directeur Exécutif, 2e = Directeur Général, les suivants lui sont rattachés */}
-        <div className="org">
-          {team[0] && <OrgNode m={team[0]} level="top" />}
-          {team[1] && <>
-            <span className="org-link" aria-hidden="true" />
-            <OrgNode m={team[1]} level="lead" />
-          </>}
-          {team.length > 2 && <>
-            <span className="org-link" aria-hidden="true" />
-            <div className={'org-kids' + (team.length - 2 > 5 ? ' group' : '')}>
-              {team.slice(2).map((m) => <OrgNode m={m} key={m.id} />)}
-            </div>
-          </>}
+        <div className="ox">
+          {team[0] && (
+            <Level label="Direction exécutive" className="l1"><Person m={team[0]} level="top" /></Level>
+          )}
+          {team[1] && (
+            <Level label="Direction générale" className="l2"><Person m={team[1]} level="lead" /></Level>
+          )}
+          {team.length > 2 && (
+            <Level label="Comité de direction" className="l3">
+              <ul className="ox-kids" style={{ '--n': team.length - 2 }}>
+                {team.slice(2).map((m) => <li key={m.id}><Person m={m} level="kid" /></li>)}
+              </ul>
+            </Level>
+          )}
         </div>
         <div className="partners-head">
           <h3>Partenaires institutionnels</h3>

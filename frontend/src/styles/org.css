@@ -1,0 +1,71 @@
+/* =====================================================================
+   Organigramme de la direction : trois niveaux, traits de liaison fins,
+   portraits circulaires uniformes, cartes sobres.
+   ===================================================================== */
+/* motif de points de la section, très atténué */
+#equipe.alt{background-image:radial-gradient(color-mix(in srgb,var(--ink) 3.5%,transparent) 1px,transparent 1.4px)}
+
+.ox-head{text-align:center;margin:0 0 2.2rem}
+.ox-head h3{margin:0 0 .35rem;font:700 1.6rem/1.2 var(--font-d);letter-spacing:-.01em}
+.ox-head p{margin:0;color:var(--muted)}
+
+.ox{--ox-line:color-mix(in srgb,var(--muted) 38%,transparent);--ox-gold:#C98A1B;
+  display:flex;flex-direction:column;align-items:center}
+.ox-level{position:relative;display:flex;flex-direction:column;align-items:center;width:100%}
+/* liaison verticale entre deux niveaux */
+.ox-level+.ox-level{padding-top:1.6rem}
+.ox-level+.ox-level::before{content:"";position:absolute;top:0;left:50%;width:1px;height:1.6rem;background:var(--ox-line)}
+.ox-label{margin:0;padding:.28rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);
+  font:600 .66rem/1.3 var(--font-b);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.ox-label::after{content:"";display:block;position:absolute;left:50%;width:1px;height:1rem;margin-top:.28rem;background:var(--ox-line)}
+.ox-label+*{margin-top:1rem}
+
+/* cartes */
+.ox-card{display:flex;flex-direction:column;align-items:center;text-align:center;height:100%;
+  padding:1.5rem 1rem 1.3rem;border-radius:14px;background:var(--surface);border:1px solid var(--line);
+  box-shadow:0 6px 18px rgba(11,27,51,.05);transition:border-color .25s,box-shadow .25s,transform .25s}
+.ox-card:hover{border-color:color-mix(in srgb,var(--ox-gold) 45%,var(--line));box-shadow:0 12px 30px rgba(11,27,51,.09);transform:translateY(-2px)}
+.ox-ph{display:block;width:5.25rem;height:5.25rem;border-radius:50%;object-fit:cover;object-position:50% 22%;
+  padding:3px;background:var(--surface);border:1px solid color-mix(in srgb,var(--ox-gold) 55%,var(--line))}
+.ox-name{margin:.95rem 0 0;font:700 1rem/1.3 var(--font-d);letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.ox-role{margin:.35rem 0 0;font-size:.82rem;line-height:1.4;color:var(--muted);text-wrap:balance}
+
+/* niveau 1 : Directeur Exécutif, carte bleu nuit */
+.ox-card.top{width:17rem;background:#0B1B33;border-color:rgba(255,255,255,.08);box-shadow:0 14px 36px rgba(11,27,51,.22)}
+.ox-card.top:hover{border-color:rgba(240,165,58,.45);box-shadow:0 18px 42px rgba(11,27,51,.28)}
+.ox-card.top .ox-ph{width:6rem;height:6rem;background:#0B1B33;border-color:rgba(240,165,58,.6)}
+.ox-card.top .ox-name{color:#fff;font-size:1.1rem}
+.ox-card.top .ox-role{color:#F0A53A;font-weight:500}
+/* niveau 2 : Directeur Général */
+.ox-card.lead{width:16rem}
+.ox-card.lead .ox-ph{width:5.6rem;height:5.6rem}
+.ox-card.lead .ox-role{color:var(--ink);font-weight:500}
+
+/* niveau 3 : comité de direction en grille horizontale, reliée par un rail fin */
+.ox-kids{--n:6;position:relative;list-style:none;margin:0;padding:1.1rem 0 0;width:100%;max-width:72rem;
+  display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:1rem}
+.ox-kids::before{content:"";position:absolute;top:0;height:1px;background:var(--ox-line);
+  left:calc((100% - (var(--n) - 1) * 1rem) / (2 * var(--n)));right:calc((100% - (var(--n) - 1) * 1rem) / (2 * var(--n)))}
+.ox-kids>li{position:relative;min-width:0}
+.ox-kids>li::before{content:"";position:absolute;left:50%;top:-1.1rem;width:1px;height:1.1rem;background:var(--ox-line)}
+.ox-level.l3 .ox-label+*{margin-top:1rem}
+.ox-kids .ox-card{padding:1.3rem .8rem 1.15rem}
+.ox-kids .ox-ph{width:4.6rem;height:4.6rem}
+.ox-kids .ox-name{font-size:.95rem}
+
+/* tablette : grille sur 3 colonnes, sans rail */
+@media(max-width:1100px){
+  .ox-kids{grid-template-columns:repeat(3,minmax(0,1fr));max-width:46rem;padding-top:0}
+  .ox-kids::before,.ox-kids>li::before{display:none}
+  .ox-level.l3 .ox-label+*{margin-top:1.4rem}
+}
+/* mobile : hiérarchie verticale, comité sur 2 colonnes */
+@media(max-width:600px){
+  .ox-card.top,.ox-card.lead{width:min(100%,17rem)}
+  .ox-kids{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+  .ox-kids .ox-card{padding:1.1rem .55rem 1rem}
+  .ox-kids .ox-ph{width:4rem;height:4rem}
+  .ox-kids .ox-name{font-size:.9rem}
+  .ox-role{font-size:.76rem}
+}
+@media(prefers-reduced-motion:reduce){.ox-card{transition:none}.ox-card:hover{transform:none}}
