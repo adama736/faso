@@ -10,7 +10,7 @@ export const FALLBACK = {
       services: [
         'Conseil, audit et transformation numérique',
         'Développement logiciel, web, mobile, SaaS, API',
-        'Cloud & DevOps : Docker, Kubernetes, CI/CD',
+        'Cloud & DevOps',
         'Cybersécurité et continuité d’activité',
         'Data, BI et IA générative',
         'Maintenance, supervision et support',

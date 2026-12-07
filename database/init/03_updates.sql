@@ -100,6 +100,10 @@ CREATE TABLE IF NOT EXISTS site_status (
 );
 INSERT INTO site_status (id, maintenance) VALUES (1, FALSE) ON CONFLICT (id) DO NOTHING;
 
+-- Division Technologies : les outils sont détaillés dans la section Technologies, pas ici
+UPDATE division_services SET label = 'Cloud & DevOps'
+ WHERE label = 'Cloud & DevOps : Docker, Kubernetes, CI/CD';
+
 -- FAQ : nouvelles questions (administrations, banques, entreprises, partenaires).
 -- Les trois anciennes questions sont retirées ; leur contenu est repris dans les nouvelles réponses.
 DELETE FROM faq_items WHERE question IN (

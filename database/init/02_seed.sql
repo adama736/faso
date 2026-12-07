@@ -13,7 +13,7 @@ INSERT INTO divisions (id, slug, name, regulatory_note, position) VALUES
 INSERT INTO division_services (division_id, label, position) VALUES
   (1, 'Conseil, audit et transformation numérique', 1),
   (1, 'Développement logiciel, web, mobile, SaaS, API', 2),
-  (1, 'Cloud & DevOps : Docker, Kubernetes, CI/CD', 3),
+  (1, 'Cloud & DevOps', 3),
   (1, 'Cybersécurité et continuité d’activité', 4),
   (1, 'Data, BI et IA générative', 5),
   (1, 'Maintenance, supervision et support', 6),
