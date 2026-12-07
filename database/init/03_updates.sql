@@ -70,11 +70,13 @@ SELECT 'Idie Ammine Ouedraogo', 'Chief Technology Officer (CTO)',
 UPDATE team_members SET position = 5 WHERE full_name = 'Darame Bassekou' AND position <> 5;
 UPDATE team_members SET position = 6 WHERE full_name = 'Malick Traoré' AND position <> 6;
 
--- Direction : ajout de Warda Mounezero (Lead Software Engineer)
+-- Direction : ajout de Warda Mounezero (Ingénieur FinTech)
 INSERT INTO team_members (full_name, role, photo_url, avatar_url, position)
-SELECT 'Warda Mounezero', 'Lead Software Engineer',
+SELECT 'Warda Mounezero', 'Ingénieur FinTech',
        '/images/team/warda-mounezero.jpg', '/images/team/warda-mounezero-avatar.jpg', 7
  WHERE NOT EXISTS (SELECT 1 FROM team_members WHERE full_name = 'Warda Mounezero');
+UPDATE team_members SET role = 'Ingénieur FinTech'
+ WHERE full_name = 'Warda Mounezero' AND role <> 'Ingénieur FinTech';
 
 -- Direction : ajout de Moussa Dembele (Architecte Logiciel)
 INSERT INTO team_members (full_name, role, photo_url, avatar_url, position)

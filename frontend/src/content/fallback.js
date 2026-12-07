@@ -85,7 +85,7 @@ export const FALLBACK = {
       photo_url: '/images/team/darame-bassekou.jpg', avatar_url: '/images/team/darame-bassekou-avatar.jpg' },
     { id: 5, full_name: 'Malick Traoré', role: 'Responsable des contrats et partenariats',
       photo_url: '/images/team/malick-traore.jpg', avatar_url: '/images/team/malick-traore-avatar.jpg' },
-    { id: 7, full_name: 'Warda Mounezero', role: 'Lead Software Engineer',
+    { id: 7, full_name: 'Warda Mounezero', role: 'Ingénieur FinTech',
       photo_url: '/images/team/warda-mounezero.jpg', avatar_url: '/images/team/warda-mounezero-avatar.jpg' },
     { id: 8, full_name: 'Moussa Dembele', role: 'Architecte Logiciel',
       photo_url: '/images/team/moussa-dembele.jpg', avatar_url: '/images/team/moussa-dembele-avatar.jpg' },
