@@ -76,7 +76,6 @@ h2{font-family:var(--font-d);font-weight:800;font-size:clamp(1.7rem,3.6vw,2.6rem
 .app-card b{font:700 1.08rem/1.25 var(--font-d)}
 .app-text{font-size:.88rem;line-height:1.45;color:var(--muted);min-height:4.35em}
 .app-where{display:flex;align-items:center;gap:.5rem;margin-top:.5rem;padding-top:.7rem;border-top:1px solid var(--line);width:100%;font-size:.82rem;font-weight:600}
-.app-flag{flex:none;width:1.4rem;height:.95rem;border-radius:3px;background:linear-gradient(90deg,var(--c1) 50%,var(--c2) 50%);box-shadow:0 0 0 1px var(--line)}
 @media(max-width:520px){.app-card{width:220px}}
 /* documents sur demande */
 .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem;margin-top:1.6rem}

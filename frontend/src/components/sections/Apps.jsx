@@ -1,3 +1,4 @@
+import Flag from '../common/Flag';
 import Heading from '../common/Heading';
 
 // Pictogrammes blancs (trait), dessinés sur une grille de 24 × 24
@@ -12,7 +13,7 @@ const ICONS = {
   store: <><path d="M4 9l1.5-5h13L20 9" /><path d="M4 9h16a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 9z" /><path d="M5.5 12v8h13v-8" /><path d="M10 20v-4.5h4V20" /></>,
 };
 
-// Couleurs des drapeaux nationaux
+// Couleurs nationales (pictogramme sans logo) ; le drapeau officiel est trouvé d'après le nom du pays.
 const COUNTRIES = [
   { name: 'Burkina Faso', colors: ['#EF2B2D', '#009E49'], apps: [
     { name: 'Ministère de la Guerre et de la Défense patriotique', icon: 'monitor', tag: 'Prestation réalisée',
@@ -82,7 +83,7 @@ export default function Apps() {
                     </div>
                     <b>{a.name}</b>
                     <span className="app-text">{a.text}</span>
-                    <span className="app-where"><span className="app-flag" aria-hidden="true" />{a.country}</span>
+                    <span className="app-where"><Flag country={a.country} />{a.country}</span>
                   </li>
                 ))}
               </ul>

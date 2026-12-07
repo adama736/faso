@@ -175,3 +175,10 @@ footer a.admin-link:hover,footer a.admin-link:focus-visible{opacity:1}
 #technologies .tg:hover .tg-tags li{border-color:rgba(60,196,190,.35)}
 @media(max-width:1000px){#technologies .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){#technologies .tgrid{grid-template-columns:1fr}}
+
+/* Drapeaux officiels (composant Flag, SVG flag-icons) : taille uniforme, coins arrondis */
+.flag{flex:none;display:inline-block;width:24px;height:18px;border-radius:2px;object-fit:cover;vertical-align:middle;
+  box-shadow:0 0 0 1px rgba(11,27,51,.14)}
+.chip:has(.flag){display:inline-flex;align-items:center;gap:.5rem}
+.chip[aria-pressed="true"] .flag{box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.flag-title{display:flex;align-items:center;gap:.6rem}

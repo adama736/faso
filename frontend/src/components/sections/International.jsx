@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { waLink } from '../../config/site';
 import { useContent } from '../../hooks/useContent';
+import Flag from '../common/Flag';
 import Heading from '../common/Heading';
 
 export default function International() {
@@ -16,11 +17,11 @@ export default function International() {
         <div>
           <div className="chips" role="group" aria-label="Pays">
             {countries.map((c) => (
-              <button key={c.id} className="chip" aria-pressed={c.id === current.id} onClick={() => setSelectedId(c.id)}>{c.name}</button>
+              <button key={c.id} className="chip" aria-pressed={c.id === current.id} onClick={() => setSelectedId(c.id)}><Flag country={c.name} />{c.name}</button>
             ))}
           </div>
           <div className="card">
-            <h3>{current.name}</h3>
+            <h3 className="flag-title"><Flag country={current.name} />{current.name}</h3>
             <p>{current.description}</p>
             <div>
               <a className="btn small" href={waLink(`Bonjour SDS, je souhaite en savoir plus sur votre positionnement : ${current.name}.`)}>Demander le détail</a>
