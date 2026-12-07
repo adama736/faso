@@ -39,30 +39,30 @@ export const EXPERTISES = [
   { icon: '♢', title: 'Cybersécurité & Conformité', text: 'Sécurisation des données, gestion des accès et conformité réglementaire.' },
 ];
 
+// Diaporama « SDS en un coup d'œil » : quatre diapositives, chacune avec son visuel (« visual »).
+// Réalisations et pays viennent du contenu du site (API / fallback) : rien n'est inventé ici.
 export const SLIDES = [
   {
-    tag: 'Administration', title: 'Des plateformes nationales pour l’État', colors: ['#0B1B33', '#1d4b8f'],
-    text: 'Missions administratives, services consulaires, e-diaspora, identité numérique : des services publics cadrés avec chaque institution.',
-    cta: { href: '#vitrine', label: 'Voir les projets' },
-    points: ['Gestion des missions administratives', 'Services consulaires en ligne', 'E-diaspora et identité numérique', 'Mobilité, transport et livraison'],
-  },
-  {
-    tag: 'SDS FinTech', title: 'Paiements et finance numérique', colors: ['#0B5C58', '#0B1B33'],
-    text: 'Paiement par QR Code, carte et mobile, portefeuilles électroniques, intégration Mobile Money et banques par API.',
+    tag: 'SDS FinTech', title: 'Paiements et finance numérique', visual: 'wallet',
+    text: 'Paiement par QR Code et mobile, portefeuilles électroniques, intégration Mobile Money et banques par API, avec les contrôles de conformité nécessaires.',
+    tags: ['Paiements QR Code', 'Mobile Money', 'Portefeuilles électroniques', 'Intégrations bancaires par API', 'KYC / KYB et conformité'],
     cta: { href: '#divisions', label: 'Découvrir la division' },
-    points: ['QR Code, carte et mobile', 'Mobile Money et banques par API', 'FCFA, Euro, USD, Yuan', 'KYC / KYB, AML / CFT, anti-fraude'],
   },
   {
-    tag: 'SDS Technologies', title: 'Cloud, sécurité et data', colors: ['#1d4b8f', '#0B1B33'],
-    text: 'Docker, Kubernetes, CI/CD, authentification Keycloak, ISO 27001, BI et IA générative, selon les contraintes de chaque client.',
-    cta: { href: '#technologies', label: 'Voir la pile technique' },
-    points: ['Cloud et DevOps', 'Cybersécurité et continuité d’activité', 'Data et BI', 'IA générative'],
+    tag: 'SDS Technologies', title: 'Ingénierie et transformation numérique', visual: 'stack',
+    text: 'Conception et développement de logiciels, d’applications web et mobiles, d’infrastructures cloud sécurisées et de solutions data et d’intelligence artificielle.',
+    tags: ['Développement logiciel', 'Applications web et mobiles', 'Cloud et infrastructures', 'Cybersécurité', 'Data et intelligence artificielle'],
+    cta: { href: '#technologies', label: 'Voir nos technologies' },
   },
   {
-    tag: 'Équipe', title: '20 ingénieurs, 20 spécialités', colors: ['#7a4a00', '#0B1B33'],
-    text: 'Une équipe pluridisciplinaire, installée à Ouagadougou et Bamako, au service des administrations et des entreprises.',
-    cta: { href: '#equipe', label: 'Rencontrer l’équipe' },
-    showTeam: true,
+    tag: 'Nos réalisations', title: 'Des plateformes au service des institutions', visual: 'projects',
+    text: 'Paiements, identité, administration, mobilité : des projets de digitalisation conçus avec chaque institution.',
+    cta: { href: '#vitrine', label: 'Voir tous les projets' },
+  },
+  {
+    tag: 'Présence internationale', title: 'Ancrés au Sahel, présents en Afrique', visual: 'countries',
+    text: 'Des bureaux à Ouagadougou et à Bamako, et des applications ou zones d’intervention dans plusieurs pays d’Afrique.',
+    cta: { href: '#portfolio', label: 'Voir nos implantations' },
   },
 ];
 
