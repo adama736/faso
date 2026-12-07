@@ -66,11 +66,12 @@ export const SLIDES = [
   },
 ];
 
+// Section « SDS en chiffres » : uniquement des chiffres vérifiés, ne pas en ajouter sans source.
 export const STATS = [
-  { n: 20, label: 'ingénieurs, chacun avec une spécialité' },
-  { n: 2, label: 'bureaux : Ouagadougou et Bamako' },
-  { n: 2, label: 'divisions : Technologies et FinTech' },
-  { n: 4, label: 'devises gérées : FCFA, Euro, USD, Yuan' },
+  { n: 20, label: 'Ingénieurs spécialisés', detail: 'Chacun avec une spécialité' },
+  { n: 2, label: 'Bureaux', detail: 'Ouagadougou et Bamako' },
+  { n: 2, label: 'Divisions', detail: 'Technologies et FinTech' },
+  { n: 4, label: 'Devises gérées', detail: 'FCFA, EUR, USD et CNY (yuan)' },
 ];
 
 export const STEPS = [

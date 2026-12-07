@@ -1,4 +1,5 @@
 import { STATS } from '../../content/static';
+import '../../styles/figures.css';
 
 export default function About() {
   return (
@@ -34,18 +35,22 @@ export default function About() {
         </div>
       </section>
 
-      <section id="presentation">
-        <div className="wrap two">
-          <div className="rv">
-            <div className="eyebrow">Présentation</div>
-            <h2>SDS en chiffres</h2>
-            <p className="sub" style={{ marginBottom: 0 }}>Du cadrage à l’exploitation, SDS accompagne les ministères, les banques et les entreprises dans la conception de plateformes nationales, de solutions FinTech, d’applications mobiles et d’infrastructures numériques.</p>
+      <section id="presentation" className="figs" aria-labelledby="figs-title">
+        <div className="wrap figs-in">
+          <div className="figs-copy rv">
+            <div className="eyebrow">SDS en chiffres</div>
+            <h2 id="figs-title">SDS, une expertise au service de la transformation numérique</h2>
+            <p>De la stratégie à l’exploitation, Sahel Digital Système mobilise des compétences technologiques et financières pour accompagner les administrations, les institutions et les entreprises dans leurs projets de transformation numérique.</p>
           </div>
-          <div className="stats rv" style={{ marginTop: 0 }}>
-            {STATS.map((s) => (
-              <div className="stat" key={s.label}><b data-n={s.n}>{s.n}</b><span>{s.label}</span></div>
+          {/* compteurs : [data-n] est animé à l'apparition par usePageEffects (désactivé si moins d'animations) */}
+          <dl className="figs-grid">
+            {STATS.map((s, i) => (
+              <div className="fig rv" key={s.label} style={{ transitionDelay: `${i * 90}ms` }}>
+                <dt>{s.label}<small>{s.detail}</small></dt>
+                <dd className="fig-n"><span data-n={s.n}>{s.n}</span></dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
     </>

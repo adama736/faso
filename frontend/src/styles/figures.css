@@ -1,0 +1,43 @@
+/* Section « SDS en chiffres » : bande bleu nuit, texte à gauche, indicateurs 2 × 2 à droite */
+.figs{color:#F2F5FA;padding-block:clamp(4rem,8vw,6.5rem);
+  background:radial-gradient(46rem 26rem at 100% 0,rgba(240,165,58,.09),transparent 60%),
+             radial-gradient(40rem 24rem at 0 100%,rgba(29,75,143,.35),transparent 60%),#0B1B33}
+#presentation::before{display:none} /* pas de grand numéro décoratif dans cette section */
+
+.figs-in{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(2.5rem,6vw,5rem);align-items:center}
+.figs-copy .eyebrow{color:#F0A53A}
+.figs-copy h2{margin:.7rem 0 1.2rem;max-width:18ch;color:#fff;font-size:clamp(1.85rem,3.4vw,2.6rem);line-height:1.15;letter-spacing:-.02em}
+.figs-copy h2::after{background:#F0A53A}
+.figs-copy p{margin:0;max-width:36em;font-size:1.04rem;line-height:1.75;color:#C3CFDF}
+
+/* indicateurs : cartes de même hauteur, bordures fines */
+.figs-grid{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:1rem}
+.fig{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem;min-height:11.5rem;padding:1.6rem 1.6rem 1.5rem;
+  border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);transition:border-color .3s,background .3s}
+.fig::before{content:"";position:absolute;top:-1px;left:1.6rem;width:2.2rem;height:2px;border-radius:2px;background:#F0A53A}
+.fig:hover{border-color:rgba(240,165,58,.35);background:rgba(255,255,255,.05)}
+.fig-n{order:-1;margin:0;font:700 clamp(3rem,5.4vw,4.2rem)/1 var(--font-d);letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}
+.fig-n span{background:linear-gradient(180deg,#fff 40%,#F7C873);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fig dt{font-weight:600;font-size:.95rem;color:#fff}
+.fig dt small{display:block;margin-top:.3rem;font-weight:400;font-size:.86rem;line-height:1.5;color:#9FB0C6}
+
+/* apparition douce (classes .rv / .pre gérées par usePageEffects) */
+.js .fig.rv.pre{opacity:0;transform:translateY(14px)}
+
+/* tablette : texte au-dessus, grille 2 × 2 */
+@media(max-width:1000px){
+  .figs-in{grid-template-columns:1fr;gap:2.4rem}
+  .figs-copy h2{max-width:22ch}
+}
+/* mobile */
+@media(max-width:560px){
+  .figs-grid{gap:.75rem}
+  .fig{min-height:9.5rem;padding:1.25rem 1.1rem 1.15rem;gap:1rem}
+  .fig::before{left:1.1rem}
+  .fig-n{font-size:2.6rem}
+  .fig dt{font-size:.88rem}
+  .fig dt small{font-size:.8rem}
+}
+@media(max-width:380px){.figs-grid{grid-template-columns:1fr;grid-auto-rows:auto}.fig{min-height:0}}
+@media(prefers-reduced-motion:reduce){.fig{transition:none}}
+.figs{border-top:1px solid rgba(255,255,255,.06)} /* séparation discrète avec la bande « À propos », elle aussi bleu nuit */
