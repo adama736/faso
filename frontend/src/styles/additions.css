@@ -6,10 +6,6 @@ form .btn{justify-content:center}
 form .btn[disabled]{opacity:.6;cursor:wait}
 .form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:.8rem}
 .form-hint{margin-top:-.4rem}
-.offers-title{font-family:var(--font-d);margin:2.6rem 0 0}
-.offers-note{margin-top:.4rem}
-.offers{margin-top:1rem}
-.offers .card p{margin:0;color:var(--muted)}
 /* ---------- En-tête : outils d'affichage regroupés ---------- */
 .tools{align-items:center}
 .tool-group{display:flex;border:1px solid rgba(255,255,255,.28);border-radius:10px;overflow:hidden}
@@ -87,12 +83,6 @@ footer a.admin-link:hover,footer a.admin-link:focus-visible{opacity:1}
 .adm-meta a{color:inherit}
 .adm-msg{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 
-/* Projets : sur mobile, 4 fiches puis un bouton pour tout afficher */
-.proj-more{display:none;margin:1.2rem auto 0;color:var(--ink)}
-@media(max-width:700px){
-  #vitrine .grid.collapsed>.proj:nth-child(n+5){display:none}
-  .proj-more{display:flex;width:100%;justify-content:center}
-}
 
 /* « Ce que SDS construit » : pictogramme au-dessus du texte sur grand écran, moins serré */
 @media(min-width:1001px){
