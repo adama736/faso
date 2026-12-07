@@ -1,0 +1,133 @@
+/* =====================================================================
+   En-tête SDS : barre fixe bleu nuit, menus déroulants, bouton Contact
+   doré, commandes d'affichage (A−, A+, thème) et menu mobile.
+   Seule source des styles de l'en-tête (ne pas en ajouter ailleurs).
+   ===================================================================== */
+:root{--hdr:80px}
+@media(max-width:1100px){:root{--hdr:70px}}
+@media(max-width:520px){:root{--hdr:62px}}
+
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;--accent:#F0A53A;--accent-ink:#0B1B33;
+  background:#0B1B33;color:#F2F5FA;border-bottom:1px solid rgba(255,255,255,.07);
+  transition:background-color .3s,box-shadow .3s}
+/* au défilement : légère transparence + ombre */
+header.nav.sc{background:rgba(11,27,51,.86);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:0 10px 30px -14px rgba(0,0,0,.55)}
+.nav .wrap{display:flex;align-items:center;gap:clamp(1rem,2vw,2rem);min-height:var(--hdr);padding-block:0}
+
+/* ---------- Identité ---------- */
+.brand{display:flex;align-items:center;gap:.9rem;flex:none;margin-right:auto;color:#fff;text-decoration:none}
+.brand .logo{flex:none;display:block;width:50px;height:50px}
+.brand .bt{display:flex;flex-direction:column;gap:.38rem;padding-left:.9rem;border-left:1px solid rgba(255,255,255,.14);
+  font:800 1.06rem/1 var(--font-d);letter-spacing:-.02em;white-space:nowrap}
+.brand .bt small{font:600 .58rem/1 var(--font-b);letter-spacing:.22em;text-transform:uppercase;color:#E9B45E}
+.brand:focus-visible{outline:2px solid #F0A53A;outline-offset:4px;border-radius:6px}
+
+/* ---------- Navigation ---------- */
+.links{display:flex;align-items:center;gap:clamp(1.2rem,2vw,2rem)}
+.nl{position:relative}
+.links .nl>a{position:relative;display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 0;white-space:nowrap;
+  font:500 .9rem/1 var(--font-b);color:rgba(242,245,250,.8);text-decoration:none;transition:color .2s}
+/* indicateur doré : au survol et sur la rubrique active */
+.links .nl>a::after{content:"";position:absolute;left:0;right:0;bottom:-.05rem;height:2px;border-radius:2px;background:#F0A53A;
+  transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.links .nl>a:hover,.links .nl>a:focus-visible,.links .nl>a.on,.has-dd:focus-within>a{color:#fff}
+.links .nl>a:hover::after,.links .nl>a.on::after{transform:scaleX(1)}
+.links .nl>a.on::after{background:#F0A53A}
+.links .nl>a:focus-visible{outline:2px solid #F0A53A;outline-offset:4px;border-radius:3px}
+.caret{width:.36rem;height:.36rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;opacity:.6;
+  transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.has-dd:hover .caret,.has-dd:focus-within .caret{transform:translateY(1px) rotate(225deg)}
+
+/* menus déroulants */
+.dd{position:absolute;top:calc(100% + 14px);left:50%;z-index:2;display:grid;gap:.1rem;min-width:15.5rem;padding:.5rem;
+  border-radius:14px;background:#0E213D;border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 24px 48px -12px rgba(0,0,0,.6);
+  opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .2s,transform .2s,visibility .2s}
+.dd::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px} /* passerelle de survol */
+.dd::after{content:"";position:absolute;top:-1px;left:1.2rem;right:1.2rem;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,#F0A53A,transparent);opacity:.8}
+.has-dd:hover .dd,.has-dd:focus-within .dd{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.dd a{display:flex;align-items:center;gap:.65rem;padding:.65rem .75rem;border-radius:9px;white-space:nowrap;
+  font:500 .86rem/1.2 var(--font-b);color:rgba(242,245,250,.82);text-decoration:none;transition:background .2s,color .2s}
+.dd a::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.22);transition:background .2s}
+.dd a:hover,.dd a:focus-visible{background:rgba(255,255,255,.05);color:#fff;outline:0}
+.dd a:focus-visible{box-shadow:inset 0 0 0 1.5px #F0A53A}
+.dd a:hover::before,.dd a:focus-visible::before,.dd a.on::before{background:#F0A53A}
+.dd a.on{color:#fff}
+
+/* ---------- Actions : affichage, Contact, menu ---------- */
+.nav-actions{display:flex;align-items:center;gap:.75rem;flex:none}
+.tool-group{display:flex;align-items:center;padding:3px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.03)}
+.tool-group button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;min-width:32px;height:30px;padding:0 .45rem;
+  border-radius:999px;font:600 .74rem/1 var(--font-b);color:rgba(242,245,250,.78);transition:background .2s,color .2s}
+.tool-group button svg{width:15px;height:15px}
+.tool-group button:hover{background:rgba(255,255,255,.08);color:#fff}
+.tool-group button:focus-visible{outline:2px solid #F0A53A;outline-offset:1px;color:#fff}
+
+.nav-cta{display:inline-flex;align-items:center;gap:.55rem;height:42px;padding:0 1.2rem;border-radius:10px;white-space:nowrap;
+  font:700 .87rem/1 var(--font-b);letter-spacing:.01em;text-decoration:none;color:#0B1B33;
+  background:linear-gradient(180deg,#F6BE62,#EC9F2E);box-shadow:0 8px 20px -10px rgba(240,165,58,.8),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .2s,box-shadow .2s,filter .2s}
+.nav-cta svg{width:16px;height:16px;flex:none}
+.nav-cta:hover{transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 12px 24px -10px rgba(240,165,58,.9),inset 0 1px 0 rgba(255,255,255,.4)}
+.nav-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* bouton du menu mobile : trois traits qui deviennent une croix */
+.burger{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:none;width:42px;height:42px;flex:none;
+  border:1px solid rgba(255,255,255,.16);border-radius:10px;color:#fff}
+.burger span{position:absolute;left:12px;right:12px;height:1.6px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:26px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.burger:focus-visible{outline:2px solid #F0A53A;outline-offset:2px}
+
+/* ---------- Menu mobile : panneau sous l'en-tête ---------- */
+.mob{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + var(--hdr));z-index:29;display:grid;align-content:start;
+  max-height:calc(100dvh - var(--hdr) - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;
+  padding:.4rem clamp(1.2rem,4vw,2rem) calc(1.6rem + env(safe-area-inset-bottom,0px));
+  background:#0B1B33;color:#F2F5FA;border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 24px 40px -16px rgba(0,0,0,.6);
+  visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility 0s linear .25s}
+.mob.open{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .25s,visibility 0s}
+.mob a{color:inherit;text-decoration:none}
+.mob>a{padding:1rem .2rem;font-weight:600;font-size:1rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.mob-group{display:grid;padding:.55rem 0 .35rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.mob-title{padding:.5rem .2rem .25rem;font:700 .66rem/1.2 var(--font-b);letter-spacing:.2em;text-transform:uppercase;color:#E9B45E}
+.mob a.mob-sub{display:flex;align-items:center;gap:.7rem;padding:.65rem .2rem .65rem .4rem;font-weight:500;font-size:.98rem;color:rgba(242,245,250,.86)}
+.mob a.mob-sub::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.25)}
+.mob a.on{color:#fff}.mob a.on::before{background:#F0A53A}
+.mob a:focus-visible{outline:2px solid #F0A53A;outline-offset:2px;border-radius:6px}
+.mob-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.2rem}
+.mob-foot .nav-cta{flex:1 1 220px;justify-content:center;height:48px;color:#0B1B33}
+.mob-foot .tool-group{flex:none}
+body.menu-open .btn.help{visibility:hidden} /* le bouton flottant ne recouvre pas le menu ouvert */
+
+/* ---------- Adaptations ---------- */
+@media(max-width:1240px){
+  .brand .bt small{display:none}
+  .brand .bt{gap:0}
+}
+@media(max-width:1100px){
+  .links,.nav-actions .tool-group{display:none}
+  .burger{display:block}
+  .brand .bt small{display:block}
+  .brand .bt{gap:.34rem}
+  .brand .logo{width:44px;height:44px}
+}
+@media(min-width:1101px){.mob{display:none}}
+@media(max-width:520px){
+  .nav .wrap{gap:.6rem}
+  .brand{gap:.6rem}
+  .brand .logo{width:38px;height:38px}
+  .brand .bt{padding-left:.6rem;font-size:.92rem}
+  .brand .bt small{font-size:.5rem;letter-spacing:.16em}
+  .nav-actions{gap:.5rem}
+  .nav-actions .nav-cta{width:42px;padding:0;justify-content:center}
+  .nav-actions .nav-cta span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media(max-width:360px){.brand .bt small{display:none}.brand .bt{font-size:.86rem}}
+
+@media(prefers-reduced-motion:reduce){
+  header.nav,.mob,.mob.open,.dd,.caret,.burger span,.links .nl>a::after,.nav-cta,.tool-group button{transition:none}
+}
